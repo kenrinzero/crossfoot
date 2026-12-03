@@ -43,3 +43,13 @@ uv run --locked --group benchmark python -m benchmark.fec scratchpad/fec-pilot -
 ```
 
 `source-audit.json` records each requested row on each page, including rows with only a state label, and compares each ruled cell with its reference coordinate. Differences retain both the printed text and the reference value. An unidentified header or missing or ambiguous row stops the export. This audit checks the reference against the PDF. Model scoring is a separate step.
+
+## HTML units (SEC 10-K and BLS CPI)
+
+The HTML exporter renders vendored `sec-10k` (`table.report`) and `bls-cpi` (`table.regular`) units offline in a pinned headless Chromium build (`chromium_headless_shell-1255`, `Google Chrome for Testing 159.0.8154.6`). External stylesheet and script links in the vendored files are not loaded; a small neutral stylesheet is recorded verbatim in `manifest.json` alongside the browser version, binary hash, selector and snapshot settings.
+
+```console
+uv run --locked --group benchmark python -m benchmark.html_export scratchpad/html-pilot --unit sec-10k/msft-fy2025-balance-sheet
+```
+
+`source-audit.json` checks header coverage, row coverage, label differences, re-anchored rows, unresolved placements and every occupied or blank cell against the vendored HTML table. Across all 19 HTML units, 18 resolve every row with zero mismatches; `sec-10k/aapl-fy2023-shareholders-equity` resolves all 28 numeric rows and flags two label-only `[Roll Forward]` rows (`r12`, `r22`) as unresolved because the unit JSON orders the per-share dividend rows ahead of those headings while the vendored EDGAR HTML prints the headings first.
