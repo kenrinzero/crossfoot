@@ -33,3 +33,13 @@ tolerance is 2,724, so both versions pass the relation.
 ```console
 uv run --locked --group benchmark pytest
 ```
+
+## FEC popular-vote composites
+
+The FEC exporter writes five full-page images from the held-out 2024 presidential general election results. Pages 2 through 6 repeat the state rows under different candidate headings. Choose composite part `a`, `b`, `c` or `d`.
+
+```console
+uv run --locked --group benchmark python -m benchmark.fec scratchpad/fec-pilot --part a
+```
+
+`source-audit.json` records each requested row on each page, including rows with only a state label, and compares each ruled cell with its reference coordinate. Differences retain both the printed text and the reference value. An unidentified header or missing or ambiguous row stops the export. This audit checks the reference against the PDF. Model scoring is a separate step.
