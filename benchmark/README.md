@@ -53,3 +53,23 @@ uv run --locked --group benchmark python -m benchmark.html_export scratchpad/htm
 ```
 
 `source-audit.json` checks header coverage, row coverage, label differences, re-anchored rows, unresolved placements and every occupied or blank cell against the vendored HTML table. Across all 19 HTML units, 18 resolve every row with zero mismatches; `sec-10k/aapl-fy2023-shareholders-equity` resolves all 28 numeric rows and flags two label-only `[Roll Forward]` rows (`r12`, `r22`) as unresolved because the unit JSON orders the per-share dividend rows ahead of those headings while the vendored EDGAR HTML prints the headings first.
+
+## Granite-Docling alignment adapter
+
+The release 1 baseline is IBM Granite-Docling-258M with its table instruction, `Convert table to OTSL.` The model reads one image at a time and receives no row or column labels. `benchmark/granite_adapter.py` therefore places the model's output on the published indices. The adapter is part of the baseline, and a number it misplaces counts as a baseline error. It reads each unit's `input.json` and the raw text saved for each image as `raw/<image name>.txt`. It reads no source document, manifest or reference value.
+
+```console
+uv run --locked --group baseline python -m benchmark.granite_adapter --inputs BUNDLE/inputs --bundle RUN
+```
+
+`RUN/predictions/<table_id>.json` holds the entries for the scorer. `RUN/alignment/<table_id>.json` records the decoded tables and, for each matched row, the decoded label, its similarity, the decoded slots and the placement rule. The `baseline` dependency group pins `docling-core==2.109.0`, which parses the OTSL markup.
+
+Rows are matched to the requested labels by text, in printed order and across a unit's images. A decoded row can borrow the one or two heading lines printed directly above it, so a wrapped label and a row under a nested heading can still match. A pair needs a similarity of at least 0.72. A short label such as `Other` matches only an identical decoded label, and repeated labels are told apart by order.
+
+Each matched row's cells are then assigned to columns by the first rule that applies:
+
+1. **Complete row.** A number claims a column, and so does a printed blank marker (dots, dashes or `(**)`). A cell the model left empty claims nothing, because the model keeps some blank columns and drops others. When a row has exactly one claim per requested column, the claims take the requested columns in order.
+2. **Decoded month headers.** In a table whose requested columns are consecutive months and two fiscal summaries, a row that is not complete keeps its decoded slots. The first slots are the requested months and slots 13 and 14 are the summaries. This rule needs one decoded header row that carries the twelve-month strip and both summary headings.
+3. **Decoded physical order.** Any other row keeps its decoded slots in the requested column order.
+
+One cell that spans several slots and holds as many or fewer numbers is read as adjacent cells before these rules apply. A number that lands on no requested column is emitted at an index past the last column, and the scorer counts it as an extra.

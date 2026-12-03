@@ -14,6 +14,10 @@ dev = ["pytest>=8"]
 #   uv run --group sourcecheck python tools/sourcecheck.py --all
 sourcecheck = ["pdfplumber>=0.11", "pypdfium2>=4.18"]
 benchmark = [{include-group = "sourcecheck"}, "pillow>=9.1"]
+# Optional: only benchmark/granite_adapter.py needs this (it parses the baseline
+# model's OTSL output). The pin is part of the baseline:
+#   uv run --locked --group baseline python -m benchmark.granite_adapter --help
+baseline = ["docling-core==2.109.0"]
 
 # script-style repo: reconcile.py at the root, no wheel to build
 [tool.uv]
