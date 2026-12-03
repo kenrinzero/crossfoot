@@ -307,6 +307,13 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+benchmark = [
+    { name = "pdfplumber", version = "0.11.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pdfplumber", version = "0.11.11", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "pypdfium2" },
+]
 dev = [
     { name = "pytest" },
 ]
@@ -320,6 +327,11 @@ sourcecheck = [
 requires-dist = [{ name = "jsonschema", specifier = ">=4.18" }]
 
 [package.metadata.requires-dev]
+benchmark = [
+    { name = "pdfplumber", specifier = ">=0.11" },
+    { name = "pillow", specifier = ">=9.1" },
+    { name = "pypdfium2", specifier = ">=4.18" },
+]
 dev = [{ name = "pytest", specifier = ">=8" }]
 sourcecheck = [
     { name = "pdfplumber", specifier = ">=0.11" },
