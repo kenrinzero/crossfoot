@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-defense-departmental",
+  "image": "2026-09-outlays-defense-departmental-p11.png",
+  "page": 11,
+  "image_sha256": "6830af2bc60bab6aa809e0e7831661ae1937beb94a34446cbc4eddde3a4dfc50",
+  "raw_sha256": "2b05d91fc92f9676679b27ff77f0aecb034d98251cb71a2c33b64a07448881b0",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 599,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 22.465659099980257,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

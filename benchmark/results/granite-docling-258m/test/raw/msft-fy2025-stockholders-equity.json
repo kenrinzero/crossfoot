@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/msft-fy2025-stockholders-equity",
+  "image": "msft-fy2025-stockholders-equity.png",
+  "page": null,
+  "image_sha256": "96c847a021e1f6db7d3530bf1b9f98ba72336fe77c4b8a6b0e7d6d8cb4ac724d",
+  "raw_sha256": "31fb150bb680368b83659c7d15ade803ddb556f5e17356a494f8ac2122169868",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 591,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 19.23612369998591,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

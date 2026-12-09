@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-nasa",
+  "image": "2026-10-outlays-nasa-p19.png",
+  "page": 19,
+  "image_sha256": "68b29a7c13e139c104bc58f2b4b19fda1f5153e6250d99d225f967cd021a1cc8",
+  "raw_sha256": "5e7872dd7d861ea6440333f46bf627e74d19f947c00df656d7de6337966ef6a5",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 352,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 13.81519410002511,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

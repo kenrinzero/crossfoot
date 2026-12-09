@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/msft-fy2025-comprehensive-income",
+  "image": "msft-fy2025-comprehensive-income.png",
+  "page": null,
+  "image_sha256": "5640b98af07d44244812ce7b134c0c1cfd74e0fe399fa172be2d1a9b1deacbe9",
+  "raw_sha256": "f566e965482125e3d6ed8367a472db2cfc0afd4d80d3f2a272464863aee72767",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 206,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 7.400278499990236,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table6-schedule-d-federal-funds",
+  "image": "2026-10-table6-schedule-d-federal-funds-p28.png",
+  "page": 28,
+  "image_sha256": "3705db6f2f2b030ecc7cda245d6d5945718ae2dc4cd516edbc5f5e2e86197f2c",
+  "raw_sha256": "b252dc5191b52ccbe246c5f7f80c4b6c2e6676a26a544c052590db125340819a",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 992,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 32.52089539996814,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1235222528
+}

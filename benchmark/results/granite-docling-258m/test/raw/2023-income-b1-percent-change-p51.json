@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-b1-percent-change",
+  "image": "2023-income-b1-percent-change-p51.png",
+  "page": 51,
+  "image_sha256": "849bf701889e6988d0f1ed553ccd19efa335a62a3754c17375b546c6f4c90b53",
+  "raw_sha256": "4d0551b5d6a908fef5857e568ea38a0ecc0f863e5f97c44520fbdbabad0c9800",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 4590,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 147.56997090001823,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1239416832
+}

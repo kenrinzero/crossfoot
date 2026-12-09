@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-hispanic-any-race-2023-2013",
+  "image": "2023-income-a2-hispanic-any-race-2023-2013-p34.png",
+  "page": 34,
+  "image_sha256": "390ff58fddece0f15b83742bd804a72e812e1d17ea10d091b279202f47871855",
+  "raw_sha256": "6bbfbfea1659137796dc91c9c1f041ee2460c1c406a91e5a4622e4ee79d87c02",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 100332,
+  "elapsed_seconds": 252.4808342999895,
+  "gpu_free_before_image_bytes": 6443499520,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

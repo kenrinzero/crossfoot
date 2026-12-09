@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-white-historical-2001-1989",
+  "image": "2023-income-a2-white-historical-2001-1989-p24.png",
+  "page": 24,
+  "image_sha256": "2b2646434157a19f2b2a068e374b95e3f75f8ec10b8a6e3d0dfc24260c3acd3f",
+  "raw_sha256": "b1a4c163992262bf6ce8a7a7fb0195f538fe448767b9f897df8bcf95b85b4a92",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 15,
+  "elapsed_seconds": 251.99920999997994,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

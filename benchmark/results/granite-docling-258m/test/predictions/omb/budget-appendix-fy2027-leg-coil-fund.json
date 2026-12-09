@@ -1,0 +1,182 @@
+[
+  {
+    "row": 3,
+    "col": 1,
+    "value": "6"
+  },
+  {
+    "row": 3,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 3,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 4,
+    "col": 1,
+    "value": "6"
+  },
+  {
+    "row": 4,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 4,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 5,
+    "col": 1,
+    "value": "7"
+  },
+  {
+    "row": 5,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 5,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 7,
+    "col": 1,
+    "value": "7"
+  },
+  {
+    "row": 7,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 7,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 8,
+    "col": 1,
+    "value": "-9"
+  },
+  {
+    "row": 8,
+    "col": 2,
+    "value": "-6"
+  },
+  {
+    "row": 8,
+    "col": 3,
+    "value": "-7"
+  },
+  {
+    "row": 9,
+    "col": 1,
+    "value": "2"
+  },
+  {
+    "row": 9,
+    "col": 2,
+    "value": "2"
+  },
+  {
+    "row": 9,
+    "col": 3,
+    "value": "2"
+  },
+  {
+    "row": 11,
+    "col": 1,
+    "value": "6"
+  },
+  {
+    "row": 11,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 11,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 12,
+    "col": 1,
+    "value": "3"
+  },
+  {
+    "row": 12,
+    "col": 2,
+    "value": "3"
+  },
+  {
+    "row": 12,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 13,
+    "col": 1,
+    "value": "9"
+  },
+  {
+    "row": 13,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 13,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 14,
+    "col": 1,
+    "value": "6"
+  },
+  {
+    "row": 14,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 14,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 15,
+    "col": 1,
+    "value": "9"
+  },
+  {
+    "row": 15,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 15,
+    "col": 3,
+    "value": "7"
+  },
+  {
+    "row": 17,
+    "col": 1,
+    "value": "6"
+  },
+  {
+    "row": 17,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 17,
+    "col": 3,
+    "value": "7"
+  }
+]

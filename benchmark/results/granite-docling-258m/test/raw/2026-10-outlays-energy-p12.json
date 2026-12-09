@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-energy",
+  "image": "2026-10-outlays-energy-p12.png",
+  "page": 12,
+  "image_sha256": "69016e25db164256884e000bd3c4cb41cd4fd7f8ff6f36160ae990f367178777",
+  "raw_sha256": "5e0659fae583f948c285c4bed5419724784aae788f49b59e5b7a1d5ed9aa390b",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 382,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 14.242859599995427,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/msft-fy2025-balance-sheet-parenthetical",
+  "image": "msft-fy2025-balance-sheet-parenthetical.png",
+  "page": null,
+  "image_sha256": "9ccab9fc7c08efc5b1a1c561d4f968e8f31bebf325af18a1e53b1cec7ec9a03a",
+  "raw_sha256": "585207c937d5553d54caef55e9f74bd188abf9ba7a242db6085a7ca0d0da5d9f",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 146,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 5.362066300003789,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

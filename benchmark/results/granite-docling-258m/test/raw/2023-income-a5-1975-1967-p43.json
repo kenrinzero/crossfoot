@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a5-1975-1967",
+  "image": "2023-income-a5-1975-1967-p43.png",
+  "page": 43,
+  "image_sha256": "a87f0690856c28035bfe24e28ae06b352300e79f0a85d2180f872aecc9e99f07",
+  "raw_sha256": "f0d02e3c20222b314da67d1c381df5e7232d2eb4f3e351cdd48198867b0cb7a0",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 742,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 25.56227650004439,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

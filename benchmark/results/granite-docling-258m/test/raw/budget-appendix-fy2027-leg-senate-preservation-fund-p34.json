@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-senate-preservation-fund",
+  "image": "budget-appendix-fy2027-leg-senate-preservation-fund-p34.png",
+  "page": 34,
+  "image_sha256": "c0d901d266a441f66032f925ab5e0bfdd18621a303a7653a13a33e4e3c848b98",
+  "raw_sha256": "379a8531eaf6425df5c5499abf22f9014c643ebab1e6e4f64faba5a91ee461e1",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 478,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.87933270004578,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a4a-2005-1996",
+  "image": "2023-income-a4a-2005-1996-p38.png",
+  "page": 38,
+  "image_sha256": "ec63a2622d580afb27f28264aedfcdbeabdd639db3918df55bd01b8437d80530",
+  "raw_sha256": "b8566579a4d5b5d1b703177f7ec76e6f4fef8d3569ec91069420f7e54a598a36",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 686,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 26.206358399998862,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

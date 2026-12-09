@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-senate-office-buildings",
+  "image": "budget-appendix-fy2027-leg-aoc-senate-office-buildings-p10.png",
+  "page": 10,
+  "image_sha256": "7eb8d7217d0bef60e6a3d85902e7a4b8dcf6b1c1d14f42cb58f931495c85ed12",
+  "raw_sha256": "94ba16239fbedfa7acabcc2b7f0927aa0c63462fa6891f23da2c4ca7980a879c",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 930,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 29.031840100011323,
+  "gpu_free_before_image_bytes": 6527385600,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-crs",
+  "image": "budget-appendix-fy2027-leg-loc-crs-p20.png",
+  "page": 20,
+  "image_sha256": "505c8d50f98768a1f3b6fd22410fe8af17fa048252d1ba3d9b8cfc4936e6d10c",
+  "raw_sha256": "d483b710748518db015fa52a2aecebe7cd3a6488417866c1b84339f682489618",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 821,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.26572969998233,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

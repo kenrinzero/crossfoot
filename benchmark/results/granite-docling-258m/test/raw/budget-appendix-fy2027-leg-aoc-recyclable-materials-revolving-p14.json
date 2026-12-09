@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-recyclable-materials-revolving",
+  "image": "budget-appendix-fy2027-leg-aoc-recyclable-materials-revolving-p14.png",
+  "page": 14,
+  "image_sha256": "fc6f1a698d0fb4aaf7b475304f5d6872717101e9e4e4e8dad5382254a8df1372",
+  "raw_sha256": "2dce776afbf5e1211dbffad24a97c839a4c9238fcc14fb0cebad967ad2c526de",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 160,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 5.6542024000082165,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-all-races-2016-2005",
+  "image": "2023-income-a2-all-races-2016-2005-p22.png",
+  "page": 22,
+  "image_sha256": "64c72896a7f7b4cde4c78282d0f43735bbce0cd2955b7c8219fa94bcfb94df76",
+  "raw_sha256": "5d1831edd6bd692069d78fda312c3c9c8771b90506e2c3090e837b67ee571fe2",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 3632,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 125.91691410000203,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 926941184
+}

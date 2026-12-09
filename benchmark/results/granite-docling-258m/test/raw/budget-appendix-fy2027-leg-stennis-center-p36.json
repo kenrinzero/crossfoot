@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-stennis-center",
+  "image": "budget-appendix-fy2027-leg-stennis-center-p36.png",
+  "page": 36,
+  "image_sha256": "77c4c0a34343cfbced8995cd168dc08881f1ad0d6d2f27bc66f16c8ae49ee6d0",
+  "raw_sha256": "7084ecb4bc6f517e69916a78dfd782d40dab54511967f78b36ca6f9cd3d63eda",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 730,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 24.155845400004182,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

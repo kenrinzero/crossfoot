@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-open-world-trust-fund",
+  "image": "budget-appendix-fy2027-leg-open-world-trust-fund-p37.png",
+  "page": 37,
+  "image_sha256": "3315654ef901241b6a6e3c04d5f002bf5c118072188c7731008bf3c06846d665",
+  "raw_sha256": "eb241f1bc08c3412e52078352168fd79376f5e792881826acfcf416952300d38",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 931,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 29.84837130003143,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

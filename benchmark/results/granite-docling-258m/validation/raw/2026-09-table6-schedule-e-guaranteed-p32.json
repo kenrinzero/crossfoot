@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table6-schedule-e-guaranteed",
+  "image": "2026-09-table6-schedule-e-guaranteed-p32.png",
+  "page": 32,
+  "image_sha256": "e8d63ad2ccac6dbf73846cc4b6930952c3319b3e9dc72cecdfd2bbe7be593282",
+  "raw_sha256": "28093d0f2abb66c2c171ea5ff6ea55a11c28f47f65fbf9fc7bf8f07694991f20",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 483,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.129409099987242,
+  "gpu_free_before_image_bytes": 6172966912,
+  "gpu_peak_allocated_bytes": 788625920,
+  "gpu_peak_reserved_bytes": 1235222528
+}

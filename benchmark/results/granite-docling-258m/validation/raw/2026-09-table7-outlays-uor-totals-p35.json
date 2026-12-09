@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table7-outlays-uor-totals",
+  "image": "2026-09-table7-outlays-uor-totals-p35.png",
+  "page": 35,
+  "image_sha256": "64ef7d1b4ac4c642b02bf0e533bc46caef9bd126e69f16f88b56a3e45513c486",
+  "raw_sha256": "09fc101c481b506cc69bc7a1aac9a4aea081d6ef434b68fff0c9bb2d24b826fd",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 1488,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 55.35230169998249,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1094713344
+}

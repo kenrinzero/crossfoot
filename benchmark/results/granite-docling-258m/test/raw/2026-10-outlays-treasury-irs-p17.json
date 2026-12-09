@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-treasury-irs",
+  "image": "2026-10-outlays-treasury-irs-p17.png",
+  "page": 17,
+  "image_sha256": "05899c795cd7750355d845061773603ce299d4da33a0177e65b8a2154405576d",
+  "raw_sha256": "fb0495962763a1f16a4aa0df9ceb3dd4816bb09ae156a0edfa2944a3a5de549c",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 503,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.880535300006159,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

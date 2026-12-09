@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-other-boards-commissions",
+  "image": "budget-appendix-fy2027-leg-other-boards-commissions-p36.png",
+  "page": 36,
+  "image_sha256": "68356a0511d13f7a44808bcf7e09e6d3254f21b74ba659f2eb8aeec162fdf7e3",
+  "raw_sha256": "7abc271379696dcc5f52a7dbbf3c8717b5cd05a62802ed979a6ad2c419182f2b",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 322,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 10.808097600005567,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1212153856
+}

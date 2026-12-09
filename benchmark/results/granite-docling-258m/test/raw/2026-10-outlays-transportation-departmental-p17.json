@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-transportation-departmental",
+  "image": "2026-10-outlays-transportation-departmental-p17.png",
+  "page": 17,
+  "image_sha256": "797161c553e8d2b749b9326d966372f141af0a43483991d56eb83f37062afcda",
+  "raw_sha256": "4c4dc227356e77bb9b51dccce0c21b0712bd1f194b831fb55da857af625c70b8",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 615,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 19.48925580002833,
+  "gpu_free_before_image_bytes": 6428819456,
+  "gpu_peak_allocated_bytes": 789608960,
+  "gpu_peak_reserved_bytes": 1092616192
+}

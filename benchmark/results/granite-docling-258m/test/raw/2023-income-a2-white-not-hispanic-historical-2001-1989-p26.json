@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-white-not-hispanic-historical-2001-1989",
+  "image": "2023-income-a2-white-not-hispanic-historical-2001-1989-p26.png",
+  "page": 26,
+  "image_sha256": "9028b6c5e85e028249551f0b9e620022b8964140a41320aaf52660559fb38822",
+  "raw_sha256": "febb24f96c2adb559ccbe0b424873d002ac1f41d9805248cd92cdd79cb8f33fd",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 100332,
+  "elapsed_seconds": 257.10540160001256,
+  "gpu_free_before_image_bytes": 6443499520,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

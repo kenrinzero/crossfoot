@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-tax-court-salaries",
+  "image": "budget-appendix-fy2027-leg-tax-court-salaries-p30.png",
+  "page": 30,
+  "image_sha256": "7ace1d25150b3f43cafbf913646bc781074ec77ab4de6b2a77aeab7205325c1d",
+  "raw_sha256": "83766627ef0bfb5dd97ffd557bd9243436db9e2526ea68b2966abd8269546737",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 162,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 5.370484499959275,
+  "gpu_free_before_image_bytes": 6336544768,
+  "gpu_peak_allocated_bytes": 788101632,
+  "gpu_peak_reserved_bytes": 1071644672
+}

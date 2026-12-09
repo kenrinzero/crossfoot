@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table7-outlays-edu-labor",
+  "image": "2026-09-table7-outlays-edu-labor-p34.png",
+  "page": 34,
+  "image_sha256": "2dfbc33b9704a916d51142e3a89b9f3b7d3faafc7cd3bcb5502e2b3c1b2e2612",
+  "raw_sha256": "2d3668201ae3a1540d714c4a40bb79eaaf0863fad75bac84411b1b92ff95e151",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 1209,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 45.383736599993426,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

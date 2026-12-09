@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-capitol-police-salaries",
+  "image": "budget-appendix-fy2027-leg-capitol-police-salaries-p5.png",
+  "page": 5,
+  "image_sha256": "bd8136245105c479dc2717398b6bcfd7fd611a63776873a6a73c62e96b10aaba",
+  "raw_sha256": "93566bc30d4552f60433db9483e4666340ca044c3553c7945169cc60049c6744",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 7315,
+  "finish": "token_limit",
+  "last_token_id": 19,
+  "elapsed_seconds": 231.94506910000928,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1098907648
+}

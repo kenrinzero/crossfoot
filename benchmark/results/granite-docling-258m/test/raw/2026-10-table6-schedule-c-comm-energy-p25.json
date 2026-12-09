@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table6-schedule-c-comm-energy",
+  "image": "2026-10-table6-schedule-c-comm-energy-p25.png",
+  "page": 25,
+  "image_sha256": "2e9a3b864f0d273f0df5939b32ab4a46df2e5a8a41ae6523e9df4ebf0ca160bf",
+  "raw_sha256": "2dd4a2bcf7c2aed2123873021785209724ed901dabf01c2c3d958634a74c6488",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 468,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.76484919997165,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

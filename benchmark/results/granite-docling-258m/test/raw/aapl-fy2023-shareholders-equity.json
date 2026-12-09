@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/aapl-fy2023-shareholders-equity",
+  "image": "aapl-fy2023-shareholders-equity.png",
+  "page": null,
+  "image_sha256": "46bea497726ea1eb1440b54c3e53147afb49dc411574b13ec88d53e71fcd895c",
+  "raw_sha256": "3ec8c05f5c2670f4b84ea1747721565376f3c7c29c1997bfb0c9b9b854b00c37",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 741,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 24.0845854000072,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1235222528
+}

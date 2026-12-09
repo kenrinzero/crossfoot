@@ -1,0 +1,16 @@
+{
+  "table_id": "bls-cpi/relative-importance-2024-special-aggregates",
+  "image": "relative-importance-2024-special-aggregates.png",
+  "page": null,
+  "image_sha256": "0f3f9ca952a6a8e197be67bb28c75dbf491b484a6806a71c396be22431724735",
+  "raw_sha256": "05a62eaf1c0a7958c1168b00de6eb9d4d45b526c8e869f5579c932fbc3217511",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 551,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.97998489998281,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

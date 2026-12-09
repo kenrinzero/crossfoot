@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-gpo-public-information",
+  "image": "budget-appendix-fy2027-leg-gpo-public-information-p27.png",
+  "page": 27,
+  "image_sha256": "0ee037ba22aaccb79c27801b20d85f8b8ffd32c02a0e42903ed39f13bc33fb57",
+  "raw_sha256": "1e7cf662f764ef9e6eacab5d212182086309b537c26c94e6cb568d09319f34c3",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 235,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 7.6776020000106655,
+  "gpu_free_before_image_bytes": 6193938432,
+  "gpu_peak_allocated_bytes": 901667328,
+  "gpu_peak_reserved_bytes": 1214251008
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-judicial",
+  "image": "2026-09-outlays-judicial-p10.png",
+  "page": 10,
+  "image_sha256": "95da426d6c7a203b4af1bf524abc245aa393721f0b54faaac8d2d8b31275fa49",
+  "raw_sha256": "b69b436f970313c9367c46c7a8bcfcf53b925f78c9c5b061066c307a986877ff",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 286,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 10.309351400006562,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 675191296,
+  "gpu_peak_reserved_bytes": 746586112
+}

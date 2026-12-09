@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-interior-departmental",
+  "image": "2026-10-outlays-interior-departmental-p15.png",
+  "page": 15,
+  "image_sha256": "df5948868cdc592b2d548ffb1c1c6c2732c754d66f4bae0123dee2549259d915",
+  "raw_sha256": "ab445eb6c0dafc72968a454ba4f38f54cc84e3c2346ed569de9e89b6f34292ec",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 589,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 21.56980910000857,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

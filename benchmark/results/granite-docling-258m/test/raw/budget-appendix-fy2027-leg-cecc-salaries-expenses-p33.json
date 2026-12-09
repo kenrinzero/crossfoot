@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-cecc-salaries-expenses",
+  "image": "budget-appendix-fy2027-leg-cecc-salaries-expenses-p33.png",
+  "page": 33,
+  "image_sha256": "a47ea244c5b1642da1f642adb276af68c20f01626e44049066adb0daa09b7e19",
+  "raw_sha256": "c71ec2e8f26eb6dd6fc89e929d36ea99f2bbaab83bc83e4c2345ad26f15d69c6",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 114,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 4.279059899970889,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-railroad-retirement",
+  "image": "2026-09-outlays-railroad-retirement-p21.png",
+  "page": 21,
+  "image_sha256": "4a23dbb45beacb7bc57e1daaf16088a1b6f51469fd94fbeafe5419880649c604",
+  "raw_sha256": "d4374d20157df8cd896202d0710c7e4925ed7d60f577be19b7ffa81da9cf66ef",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 318,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 10.209691800002474,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

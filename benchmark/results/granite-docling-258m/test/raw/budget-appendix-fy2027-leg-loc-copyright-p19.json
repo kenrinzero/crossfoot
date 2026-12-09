@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-copyright",
+  "image": "budget-appendix-fy2027-leg-loc-copyright-p19.png",
+  "page": 19,
+  "image_sha256": "d8c55f2b665a8eb8cbe74463a6059554d8ad7ab8885eb51d9d0159702a312060",
+  "raw_sha256": "5bd96dd71534e563d2eaef3d93e700fee4caf8d792be33ff944fb02ff6833059",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 876,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 29.238448700052686,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

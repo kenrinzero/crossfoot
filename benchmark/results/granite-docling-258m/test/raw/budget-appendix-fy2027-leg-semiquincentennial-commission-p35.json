@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-semiquincentennial-commission",
+  "image": "budget-appendix-fy2027-leg-semiquincentennial-commission-p35.png",
+  "page": 35,
+  "image_sha256": "ce9b7649e89ed30fa2f7ef2d75923b56d1712f340d802fb757be6a9b2f6b4a59",
+  "raw_sha256": "0ffc0302c6674352d4b9ff54e1f5e4c0dfb948363e8c6f26315dbf5ec0a709c8",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 813,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 26.80844039999647,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

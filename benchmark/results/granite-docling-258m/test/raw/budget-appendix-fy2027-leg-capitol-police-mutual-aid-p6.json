@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-capitol-police-mutual-aid",
+  "image": "budget-appendix-fy2027-leg-capitol-police-mutual-aid-p6.png",
+  "page": 6,
+  "image_sha256": "7a2f717e868308152b54d8e340bafe44b125e2e44f2630586b645e2a55d2e582",
+  "raw_sha256": "a8f477323d5793b2fc2bcf94576c04b14be03b0c5c36fcd8f4c56b5bb922adf8",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 516,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 16.71013890003087,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

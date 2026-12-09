@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-veterans-affairs",
+  "image": "2026-09-outlays-veterans-affairs-p18.png",
+  "page": 18,
+  "image_sha256": "eab3798b72cfaffff48669e3e8518c684a3bd13c71c340c598a0191c536aaff7",
+  "raw_sha256": "f553b8b7d9276679318916965d9042f255d16fe0849d7a76694c87293fa58eb9",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 1072,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 34.21330240002135,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1094713344
+}

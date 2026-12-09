@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a7-2014-2006",
+  "image": "2023-income-a7-2014-2006-p47.png",
+  "page": 47,
+  "image_sha256": "4e9d083e3c56416429a9194f62b5f815fd7fd20c50b71d249e3e69b91431645f",
+  "raw_sha256": "0a1a949e91978d8d8dfd4ff5f2ab0e41de097759fc7db7a86331e7a1aac1964e",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 7316,
+  "finish": "token_limit",
+  "last_token_id": 100332,
+  "elapsed_seconds": 235.35150649998104,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1098907648
+}

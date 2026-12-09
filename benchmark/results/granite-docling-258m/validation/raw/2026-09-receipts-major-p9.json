@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-receipts-major",
+  "image": "2026-09-receipts-major-p9.png",
+  "page": 9,
+  "image_sha256": "2cd20bf0df8379b242f1a3880e618bee7ffe316fc9d1dd0dccaa417243c8b6b0",
+  "raw_sha256": "0cb14d3857251b5143affa5f3011a082965bf7619ff3858891f26dc236de8ce1",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 673,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 20.436677400022745,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

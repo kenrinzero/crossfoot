@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/msft-fy2025-income",
+  "image": "msft-fy2025-income.png",
+  "page": null,
+  "image_sha256": "2ffbb23e71be52e8b58e703815a47543fe2565e66b105d2a31f07d79209b4665",
+  "raw_sha256": "f2030270276fd33e6edb09c0013c9a6f74b8d5227a27761cd9c7815b59c7c12e",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 436,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 14.29756430000998,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

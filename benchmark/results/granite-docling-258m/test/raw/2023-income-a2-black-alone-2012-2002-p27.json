@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-black-alone-2012-2002",
+  "image": "2023-income-a2-black-alone-2012-2002-p27.png",
+  "page": 27,
+  "image_sha256": "ea7a50d8af2571d5ffb1d9cdca20a86095833f3ab17f2f42978d91af79a98075",
+  "raw_sha256": "c8f1e6457ad1a02c7c4afa1d808efee098a83245d6beb1e5b827b9cd2d19d953",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7549,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 274.0176944999839,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824793600,
+  "gpu_peak_reserved_bytes": 964689920
+}

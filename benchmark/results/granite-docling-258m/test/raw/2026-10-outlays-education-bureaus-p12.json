@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-education-bureaus",
+  "image": "2026-10-outlays-education-bureaus-p12.png",
+  "page": 12,
+  "image_sha256": "cbe912d36565691300406a2ae46eaa85b8103222a5a3766fa057522b75294bf8",
+  "raw_sha256": "008c805e420bec4c43f1dbf83ad24812f2dce3c959d4320bebff455bd1bbf3b1",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 563,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 20.233805599971674,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

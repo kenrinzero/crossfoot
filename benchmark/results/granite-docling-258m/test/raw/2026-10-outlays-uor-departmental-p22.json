@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-uor-departmental",
+  "image": "2026-10-outlays-uor-departmental-p22.png",
+  "page": 22,
+  "image_sha256": "3767537865f0c6d1672cb0eec850e8ade4b42ff541733f75675ada0e65bfec22",
+  "raw_sha256": "7132249203583a4d1ebd0cf206f8da5fe8b0fda32d91cac5fa2923630cf463c9",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 1348,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 45.17071740003303,
+  "gpu_free_before_image_bytes": 6663700480,
+  "gpu_peak_allocated_bytes": 1015360512,
+  "gpu_peak_reserved_bytes": 1317011456
+}

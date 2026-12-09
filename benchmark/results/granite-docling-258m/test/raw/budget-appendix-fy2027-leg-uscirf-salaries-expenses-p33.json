@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-uscirf-salaries-expenses",
+  "image": "budget-appendix-fy2027-leg-uscirf-salaries-expenses-p33.png",
+  "page": 33,
+  "image_sha256": "bfa42c989f5ddfbdf8161afe2b4f1bace33c6462a19b48c3c7f502728c4b5f07",
+  "raw_sha256": "1e1a6f7ae6936dc709d318116c957c3964a2ac03439561a7188cee8137392dca",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 667,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 21.589668900007382,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

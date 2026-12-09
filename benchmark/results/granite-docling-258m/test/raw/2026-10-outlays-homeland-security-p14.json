@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-homeland-security",
+  "image": "2026-10-outlays-homeland-security-p14.png",
+  "page": 14,
+  "image_sha256": "5177eae5b3b2a99888f88cb59b2885011e6186e0932225503f03a3de2b27ac51",
+  "raw_sha256": "841c0d0e3fbfbc5228ab24d11d3ecaab26f1421f4b6803c0ab430e832c09e4c8",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 815,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 30.74720589997014,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-agriculture-departmental",
+  "image": "2026-10-outlays-agriculture-departmental-p11.png",
+  "page": 11,
+  "image_sha256": "805c22fe23c2e5b5000b00e6e8347ed9ef4ddfb54aa56f8e77344da0ba1f0b5e",
+  "raw_sha256": "47d049e228829e5ca8e130cbc2d7385549c0bf1418f9eeeb476c8ed526f88dd2",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 425,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 13.763285399996676,
+  "gpu_free_before_image_bytes": 6334447616,
+  "gpu_peak_allocated_bytes": 788101632,
+  "gpu_peak_reserved_bytes": 1073741824
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a6-people-2022",
+  "image": "2023-income-a6-people-2022-p45.png",
+  "page": 45,
+  "image_sha256": "3eed29875275ad217b71e95e5e27b0188745c1722c6631469f1561855779f48a",
+  "raw_sha256": "dc8782306c3937bf224aafd166a488e759d70b5c667b1783acbb098dc10bf80d",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 7316,
+  "finish": "token_limit",
+  "last_token_id": 15,
+  "elapsed_seconds": 239.1203687999514,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1098907648
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a3-equivalence-adjusted",
+  "image": "2023-income-a3-equivalence-adjusted-p37.png",
+  "page": 37,
+  "image_sha256": "a45073faaffec3325a7aeaf26a272176866fbe0edb26d0f05e0013ecb3742fd3",
+  "raw_sha256": "6ea4ac81771c1b851dac7ca51395e734866ade4487fc076b70f8058da2565bf3",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 632,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 22.281300200033,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

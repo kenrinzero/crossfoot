@@ -1,0 +1,16 @@
+{
+  "table_id": "fec/2024-presidential-general-popular-capstone-b",
+  "image": "2024-presidential-general-popular-capstone-b-p5.png",
+  "page": 5,
+  "image_sha256": "d6ff13fe766ca3d2edd3cdfacbe093248a8d18621bb389ae2fbd6cc3a6cbd0d6",
+  "raw_sha256": "d9a0b408fd121319a7a7d194a1ca10856e8e5a4834559e420027b119cc552b12",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 681,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 22.543925300007686,
+  "gpu_free_before_image_bytes": 6334447616,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1073741824
+}

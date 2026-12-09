@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-independent-a-n",
+  "image": "2026-10-outlays-independent-a-n-p20.png",
+  "page": 20,
+  "image_sha256": "63f837aa89a88629477bbd74f84d5d27111d7a195fb23a24df4d13ef9de25449",
+  "raw_sha256": "cb817c02cc8780efc45998cf7c64d880256936cfb1c72c4e689bcae8634cad47",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 489,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 18.093983999977354,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

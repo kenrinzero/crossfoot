@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a6-ft-pct-median",
+  "image": "2023-income-a6-ft-pct-median-p46.png",
+  "page": 46,
+  "image_sha256": "c608e9308817735f1fcf0e079a429019aebf7424a60a7acb402384ed9d0ffeb0",
+  "raw_sha256": "ce93ce9f33f17b4adf894a5d6dd6d0b204a60e9002ee8e9e457e209635550ba9",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 482,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 18.590128100011498,
+  "gpu_free_before_image_bytes": 6309281792,
+  "gpu_peak_allocated_bytes": 788101632,
+  "gpu_peak_reserved_bytes": 1098907648
+}

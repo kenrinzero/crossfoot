@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-blind",
+  "image": "budget-appendix-fy2027-leg-loc-blind-p21.png",
+  "page": 21,
+  "image_sha256": "63cec2569e4ecfa00e50ddfc67e26622fbeec1fb20f0b54272d3d8f42d4f29ad",
+  "raw_sha256": "4d3850b76ab0246d536d88eef74b8594e9e14ba952d0a2682e1dfe38b19b9a8b",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 807,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 26.65346940001473,
+  "gpu_free_before_image_bytes": 6527385600,
+  "gpu_peak_allocated_bytes": 901668864,
+  "gpu_peak_reserved_bytes": 1149239296
+}

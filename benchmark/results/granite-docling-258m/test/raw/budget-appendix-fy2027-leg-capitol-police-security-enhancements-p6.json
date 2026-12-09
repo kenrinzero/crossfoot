@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-capitol-police-security-enhancements",
+  "image": "budget-appendix-fy2027-leg-capitol-police-security-enhancements-p6.png",
+  "page": 6,
+  "image_sha256": "9089302020111a9c0ddda5069c1af553b5258432edeb314c611655abb1b2cee9",
+  "raw_sha256": "bc8e0a91aa611fd891e107e7a7151074b26827c0c4618185c5a5a2988554b3d6",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 189,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 6.564219899999443,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

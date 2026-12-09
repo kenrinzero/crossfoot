@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-gpo-congressional-publishing",
+  "image": "budget-appendix-fy2027-leg-gpo-congressional-publishing-p26.png",
+  "page": 26,
+  "image_sha256": "849c4402ee3c65ab5e28b65a54ec2edbcee7932b3b5bb4898729dece52129663",
+  "raw_sha256": "e767feef3fcb74b45aab39b5d250673ee53d4343984b508804f34e68284434be",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 475,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.704161300032865,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

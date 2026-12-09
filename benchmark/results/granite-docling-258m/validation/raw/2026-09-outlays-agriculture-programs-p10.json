@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-agriculture-programs",
+  "image": "2026-09-outlays-agriculture-programs-p10.png",
+  "page": 10,
+  "image_sha256": "a124e2fa655fa6c1a3224075f67d3b5a6a9864ae70e0d74205d9a1ba00278611",
+  "raw_sha256": "ac66feb6ba99745b678c989fd5ce6332d1294f1e05d856c30ff2b5f3d342985f",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 890,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 34.27293389994884,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

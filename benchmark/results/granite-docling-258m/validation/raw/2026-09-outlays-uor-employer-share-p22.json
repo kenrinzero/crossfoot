@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-uor-employer-share",
+  "image": "2026-09-outlays-uor-employer-share-p22.png",
+  "page": 22,
+  "image_sha256": "ea847313fed0038e7d026dd90770877ad37bb0a7bb74ca4c717ea6535c390c0a",
+  "raw_sha256": "892342ed7c91ecfdda9da46bcb3264ec9411d33d6d1f3db31358c795baf80bd8",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 707,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 22.387726499990094,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

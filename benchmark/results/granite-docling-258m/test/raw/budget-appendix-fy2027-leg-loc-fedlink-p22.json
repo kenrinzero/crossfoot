@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-fedlink",
+  "image": "budget-appendix-fy2027-leg-loc-fedlink-p22.png",
+  "page": 22,
+  "image_sha256": "2195cbf21d79f2ba4778ef9289224b52a3d22fc0e98f996ce582b4a1bcfae92b",
+  "raw_sha256": "69ede4210296f29ecf621db68210b9309704ba8e3a2d4827a5f1c5f8ba87a009",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 517,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 16.980917899985798,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

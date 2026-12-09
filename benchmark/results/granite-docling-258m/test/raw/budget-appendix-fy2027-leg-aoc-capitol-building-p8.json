@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-capitol-building",
+  "image": "budget-appendix-fy2027-leg-aoc-capitol-building-p8.png",
+  "page": 8,
+  "image_sha256": "b6cc9d5509ab7850a6dab8ebb09af27a7be62a6acc2f9bf63515e440875154ec",
+  "raw_sha256": "ec5e9ec6f2edc0aa9d8cbde61d0b282d02ff9b1081008a2e9ba0d626cecd1fb7",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 182,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 6.486566299980041,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1056964608
+}

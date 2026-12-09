@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table6-schedule-c-epa-ind",
+  "image": "2026-09-table6-schedule-c-epa-ind-p28.png",
+  "page": 28,
+  "image_sha256": "db708dcc0cc90d0102662b81bee2ee266e0b058775809d8e853b89af8dbe2a78",
+  "raw_sha256": "6d17cd4c982816dd8bb8e1bf24b525e1fae3e75ab913ce5f729d62ee276c5178",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 475,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.161636099976022,
+  "gpu_free_before_image_bytes": 6172966912,
+  "gpu_peak_allocated_bytes": 901667328,
+  "gpu_peak_reserved_bytes": 1235222528
+}

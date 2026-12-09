@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-state",
+  "image": "2026-09-outlays-state-p16.png",
+  "page": 16,
+  "image_sha256": "44bfa6c78cdf3d216ed7ebe87f3d5bf1b01d7c598cada9ea1b3df3da655d4210",
+  "raw_sha256": "73ae57a267be1fbe426157cd021640885513f90489f2ed0bc478196133aab573",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 776,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.047073899942916,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

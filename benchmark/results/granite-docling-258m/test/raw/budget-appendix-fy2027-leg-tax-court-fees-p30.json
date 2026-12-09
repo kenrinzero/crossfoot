@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-tax-court-fees",
+  "image": "budget-appendix-fy2027-leg-tax-court-fees-p30.png",
+  "page": 30,
+  "image_sha256": "835c7d7e2739a27b24a4d0ce0761c9443b6cf8585b59ef45d1be15a9dc356e9e",
+  "raw_sha256": "cbd2b23a6a0c94599e2fda04f6f05a049ce36d010abc406a7ae5afca7024ead1",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 440,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 14.750527800002601,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

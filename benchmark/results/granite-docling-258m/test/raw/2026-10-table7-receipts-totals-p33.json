@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table7-receipts-totals",
+  "image": "2026-10-table7-receipts-totals-p33.png",
+  "page": 33,
+  "image_sha256": "462e1981948e7a799df69f6aa54cb8557911bfb25b537d8df1df6de41d3426fd",
+  "raw_sha256": "200ed3eff08bd67288ed409ed94d7367ecacfaf4fbc80bd2442ab61b51681b15",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 220,
+  "elapsed_seconds": 255.91474330000347,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

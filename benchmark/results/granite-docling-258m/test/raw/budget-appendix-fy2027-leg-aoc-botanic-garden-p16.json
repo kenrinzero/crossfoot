@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-botanic-garden",
+  "image": "budget-appendix-fy2027-leg-aoc-botanic-garden-p16.png",
+  "page": 16,
+  "image_sha256": "6c78939874ac9dc9e528aa8aafddab66e30734930cfb66e4eaa9eb07e8ee0c33",
+  "raw_sha256": "35401c9c2562490f4874a7672a42b8c6d5fd31327019f1bf8fb3804c8a2bc00c",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 869,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.711801500001457,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

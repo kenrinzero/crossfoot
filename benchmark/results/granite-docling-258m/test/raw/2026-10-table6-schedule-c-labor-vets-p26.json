@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table6-schedule-c-labor-vets",
+  "image": "2026-10-table6-schedule-c-labor-vets-p26.png",
+  "page": 26,
+  "image_sha256": "97dba707e7977695cfad8f60f1b93696a26cd4fbe9230d7acfacf335575afe53",
+  "raw_sha256": "8825d890a1198a7318757784885f48af8e0fe28e9b32a461a552e980ea1d9e14",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 7316,
+  "finish": "token_limit",
+  "last_token_id": 220,
+  "elapsed_seconds": 251.09087020001607,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1098907648
+}

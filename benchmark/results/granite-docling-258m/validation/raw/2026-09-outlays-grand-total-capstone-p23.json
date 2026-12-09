@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-grand-total-capstone",
+  "image": "2026-09-outlays-grand-total-capstone-p23.png",
+  "page": 23,
+  "image_sha256": "c0324ad86591d83f41098cdeb0b71b8d5e30723ba0a23cfb0985128758a25bff",
+  "raw_sha256": "a713389c69d6bdd2946496845fe68980243bac76a115ccd7928d2d21ed7be3a9",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 194,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 6.920706800010521,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 675191296,
+  "gpu_peak_reserved_bytes": 744488960
+}

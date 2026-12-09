@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-white-alone-not-hispanic-2023-2013",
+  "image": "2023-income-a2-white-alone-not-hispanic-2023-2013-p25.png",
+  "page": 25,
+  "image_sha256": "2446e5199d16e554b7554eabcc8af9c637852c8ec6b5b2b10ff210f8fe545bd5",
+  "raw_sha256": "9d499c4e51eb3539b10aa19f39778cac62a2da04ba8126aa890e93e2beb3d911",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 1175,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 37.167221900017466,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

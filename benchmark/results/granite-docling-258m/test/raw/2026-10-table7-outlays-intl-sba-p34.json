@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table7-outlays-intl-sba",
+  "image": "2026-10-table7-outlays-intl-sba-p34.png",
+  "page": 34,
+  "image_sha256": "7ee0d66cb50e08df88d9c3d506ea64dc86a8e8942597bc030b7a2e3097fa9e2a",
+  "raw_sha256": "cb7d95a51a3aed270a17a8f507270afec96883905ac4879edcecf248bb4d8e7a",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 375,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 12.904109900002368,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

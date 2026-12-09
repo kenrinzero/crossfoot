@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-defense-programs",
+  "image": "2026-09-outlays-defense-programs-p11.png",
+  "page": 11,
+  "image_sha256": "1162e4b91a687d64bb18c2ea82454e2f78cd023f421dd40d1360f9c24250ad81",
+  "raw_sha256": "6b5183e65a77a46310559974cd42ed9bb88ecc4876f73d8541a18c1a5783a201",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 684,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 24.224096500023734,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

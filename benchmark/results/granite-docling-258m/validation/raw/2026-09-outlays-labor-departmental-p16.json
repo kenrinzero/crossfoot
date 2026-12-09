@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-labor-departmental",
+  "image": "2026-09-outlays-labor-departmental-p16.png",
+  "page": 16,
+  "image_sha256": "c839b657b6646578fb69e6d9113c7efc5e4f663a796f5b5ffd96cdef89bb5be1",
+  "raw_sha256": "fe248806e8a7b522b4bba4eaa4ff29d6963e665fe1c90e169c34bb4cfa6f4840",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 668,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 23.154362999950536,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

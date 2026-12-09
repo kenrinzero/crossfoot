@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-capitol-power-plant",
+  "image": "budget-appendix-fy2027-leg-aoc-capitol-power-plant-p12.png",
+  "page": 12,
+  "image_sha256": "cf02b63ad06da4fdead04a8cb4ef72d53e9ccff1dfd2c6457e75b00006493e30",
+  "raw_sha256": "4cf41848c66c1b97cb64303305d2d41ab68949b1a26a899658c0554b2618aa54",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 337,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 10.756512699997984,
+  "gpu_free_before_image_bytes": 6336544768,
+  "gpu_peak_allocated_bytes": 1015950336,
+  "gpu_peak_reserved_bytes": 1287651328
+}

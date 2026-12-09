@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-education-departmental",
+  "image": "2026-09-outlays-education-departmental-p12.png",
+  "page": 12,
+  "image_sha256": "d8d901e0adae11ea2d18339fce37a3354ed64a66293800ac4c1298f573eaeb97",
+  "raw_sha256": "90d0efe36f31c1ff940f9503227a64334a734a24b0f9c9ae1dcbb736cc2cef16",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 802,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.83810380002251,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

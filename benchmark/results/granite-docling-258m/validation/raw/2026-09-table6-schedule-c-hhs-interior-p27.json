@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table6-schedule-c-hhs-interior",
+  "image": "2026-09-table6-schedule-c-hhs-interior-p27.png",
+  "page": 27,
+  "image_sha256": "e684bd898cf1d3a45bb38331d5bbf9fe5420ee719e7884872002a2ccd678c2f7",
+  "raw_sha256": "a0a1ebbe2b26cd45563e5ce88e209e61dbe4941bcde3efe5945616a638139f64",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 203,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 6.4128669000347145,
+  "gpu_free_before_image_bytes": 6344933376,
+  "gpu_peak_allocated_bytes": 674535936,
+  "gpu_peak_reserved_bytes": 1063256064
+}

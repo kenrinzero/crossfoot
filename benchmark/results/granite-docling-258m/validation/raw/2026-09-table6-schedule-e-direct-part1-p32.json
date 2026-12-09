@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table6-schedule-e-direct-part1",
+  "image": "2026-09-table6-schedule-e-direct-part1-p32.png",
+  "page": 32,
+  "image_sha256": "a5b5fbf267aade5b378d2b2890f19b6959b8b9c00e8a060e4192995c726f2170",
+  "raw_sha256": "2f294083fbdd073f9c0ce0f0f69d8fab948574ecf9f499f33c442f4e795d90a3",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 885,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 28.947661599959247,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1235222528
+}

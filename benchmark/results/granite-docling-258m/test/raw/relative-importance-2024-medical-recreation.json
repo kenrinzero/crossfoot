@@ -1,0 +1,16 @@
+{
+  "table_id": "bls-cpi/relative-importance-2024-medical-recreation",
+  "image": "relative-importance-2024-medical-recreation.png",
+  "page": null,
+  "image_sha256": "869154a32c26b1fdfd380fea8a31adf08407a0fdbcc8b4da2275d5fd352c6be0",
+  "raw_sha256": "80914ded16a2d92c67e23d883e2862380567cab4bb2b7581486ebb76a65e75a4",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 784,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 24.70804070000304,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

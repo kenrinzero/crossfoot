@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-hud-departmental",
+  "image": "2026-09-outlays-hud-departmental-p14.png",
+  "page": 14,
+  "image_sha256": "d5171600ba8a56e4fdf3b6471c967f910bb5627576c4fda73cecbf4482d78232",
+  "raw_sha256": "3265cfa42a8bda2699a351e521f136309912499bda5596718bb939ec5bc869cd",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 629,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 21.679824799997732,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

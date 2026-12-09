@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-two-or-more-races-2012-2002",
+  "image": "2023-income-a2-two-or-more-races-2012-2002-p33.png",
+  "page": 33,
+  "image_sha256": "b86e781eab49cbf9934c201e867cf0d08cd59aa56574a6734d59f39bcefb9889",
+  "raw_sha256": "719fd4b41c300f9fa87f1fc08c99df0ac166ef5e128067bccb38f5a39deb37ab",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 100332,
+  "elapsed_seconds": 239.26717389997793,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

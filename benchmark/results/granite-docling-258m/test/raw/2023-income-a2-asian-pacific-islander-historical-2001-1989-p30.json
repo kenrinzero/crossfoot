@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-asian-pacific-islander-historical-2001-1989",
+  "image": "2023-income-a2-asian-pacific-islander-historical-2001-1989-p30.png",
+  "page": 30,
+  "image_sha256": "eb704f85096382dfdfef971141c22696fb3088e954fe7fbf2464e4614fb197d4",
+  "raw_sha256": "6afadf3f9d5fc8b41b5548c33491a03a1ff8aecaebe2f7c40572ef0d0b16baed",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 100332,
+  "elapsed_seconds": 250.84966539999004,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

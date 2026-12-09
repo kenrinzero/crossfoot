@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-american-indian-alaska-native-alone-or-in-combination-2023-2013",
+  "image": "2023-income-a2-american-indian-alaska-native-alone-or-in-combination-2023-2013-p31.png",
+  "page": 31,
+  "image_sha256": "1fd8f37381e951022bb7a4345b4bbfab5594f6b21426818d3bbda9a1dcf49903",
+  "raw_sha256": "871c4c84b9055f677ff6ba5d07166da074b419fbf6bfa3be9ec3178734567f42",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 1196,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 40.937123299983796,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/aapl-fy2023-operations",
+  "image": "aapl-fy2023-operations.png",
+  "page": null,
+  "image_sha256": "4f27c39a33b62694843363d863c8346eaecd37f7c5586411d7609c1da1c38c4e",
+  "raw_sha256": "029c53206358c1aeac69e2a61a4a6f78b280e52e19d23444b6606b11861b0ed3",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 535,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 18.011890099965967,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

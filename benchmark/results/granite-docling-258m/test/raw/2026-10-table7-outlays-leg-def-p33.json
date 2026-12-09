@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table7-outlays-leg-def",
+  "image": "2026-10-table7-outlays-leg-def-p33.png",
+  "page": 33,
+  "image_sha256": "bd41ba3fac23490e92e38e9e9eec247466e23891fe892091150814e18e1589e9",
+  "raw_sha256": "e73fd7866f88cd8919664098ee57c676ecc686d38a41903190249cf9f4f2eb05",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 517,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.639946500014048,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

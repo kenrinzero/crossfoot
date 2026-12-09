@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-all-races-1991-1979",
+  "image": "2023-income-a2-all-races-1991-1979-p22.png",
+  "page": 22,
+  "image_sha256": "b4d6b085ddfdee1aa3e1041ce2686a64767c41c3e4fbeafe5ea6ff10ce6a3d67",
+  "raw_sha256": "95c692b7726ad424933a42a29221df6e22a7d1f09759bf8ee666f0c33ddea969",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 359,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 12.276017499971204,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 675191296,
+  "gpu_peak_reserved_bytes": 748683264
+}

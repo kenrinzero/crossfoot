@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-gpo-business-operations-objclass",
+  "image": "budget-appendix-fy2027-leg-gpo-business-operations-objclass-p28.png",
+  "page": 28,
+  "image_sha256": "60b6de788c75e1b1e8ff8761faafc8d247908b9dadf6d292585c40518b99fb65",
+  "raw_sha256": "0fbc05e09b7493d3b67d0468eeb8a52e4753b75b3d8c962661a80d739b52d01c",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 332,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 11.463745700020809,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

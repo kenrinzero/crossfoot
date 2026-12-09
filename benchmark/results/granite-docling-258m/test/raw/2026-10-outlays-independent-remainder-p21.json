@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-independent-remainder",
+  "image": "2026-10-outlays-independent-remainder-p21.png",
+  "page": 21,
+  "image_sha256": "706fa8b15d70d1937fe2e05b5bd37f3c3f43d73e78446d7c9a72a45dac04faee",
+  "raw_sha256": "941d5876b92eec7121302bfbdd19ba32fd13fed1c13e46610d936b73c99e9a63",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 261,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 9.90112809999846,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 675191296,
+  "gpu_peak_reserved_bytes": 746586112
+}

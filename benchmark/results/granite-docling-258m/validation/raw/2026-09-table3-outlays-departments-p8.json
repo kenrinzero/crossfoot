@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table3-outlays-departments",
+  "image": "2026-09-table3-outlays-departments-p8.png",
+  "page": 8,
+  "image_sha256": "d554eaa26eff90d2b96b3ea971d101633ab23c77216c4e57d2c51d44c4d33ab4",
+  "raw_sha256": "4d09cb92849a282c256228fe1c04e54546020027a1a23199977da3146012efde",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 685,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 22.483292400022037,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

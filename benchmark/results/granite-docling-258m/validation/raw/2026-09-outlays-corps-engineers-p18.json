@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-corps-engineers",
+  "image": "2026-09-outlays-corps-engineers-p18.png",
+  "page": 18,
+  "image_sha256": "ec025548d7adb00dbc0b6767fd5d6bedcf86c85816f60c1d983571f5316e188d",
+  "raw_sha256": "a8bb7279a1d4ab543e8df407ada6509beca1b14d92a1d24e20ae6356f8bea464",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 312,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 12.749020000046585,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

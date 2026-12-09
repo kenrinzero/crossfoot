@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-black-alone-or-in-combination-2012-2002",
+  "image": "2023-income-a2-black-alone-or-in-combination-2012-2002-p27.png",
+  "page": 27,
+  "image_sha256": "1b64a4c6e241858ed165cdb46aa43d1cb9dcb2de6c7d4a3123e229a5e281921b",
+  "raw_sha256": "f987b752893261523e4eaf25dc088490b2cf149fdc12bc8e2defcfc9f6ca18f5",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 100332,
+  "elapsed_seconds": 261.8047830000287,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

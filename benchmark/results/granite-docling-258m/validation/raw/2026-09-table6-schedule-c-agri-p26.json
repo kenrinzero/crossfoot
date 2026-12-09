@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table6-schedule-c-agri",
+  "image": "2026-09-table6-schedule-c-agri-p26.png",
+  "page": 26,
+  "image_sha256": "14920b01d384cbbffa57bd2a4b30aa22f8794c5d6d2f93bf8790a2852aac6f93",
+  "raw_sha256": "5a4995ff46c56ce670f7e05e58144c58f10ad65fc4a3fae41437380dac037202",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 617,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 20.920538000005763,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

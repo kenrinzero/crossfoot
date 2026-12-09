@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-asian-alone-or-in-combination-2012-2002",
+  "image": "2023-income-a2-asian-alone-or-in-combination-2012-2002-p29.png",
+  "page": 29,
+  "image_sha256": "5c8adfbcfc146d39bfc5897117e6597ad4a33cff52025dd9e9532e3a9be59090",
+  "raw_sha256": "5e1f2760b6817f138c647767d0e1000a93ecaa4e54ea08d6ba8a8655780b97d3",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 15,
+  "elapsed_seconds": 299.67374749999726,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

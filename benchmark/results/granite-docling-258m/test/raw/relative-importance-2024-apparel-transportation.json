@@ -1,0 +1,16 @@
+{
+  "table_id": "bls-cpi/relative-importance-2024-apparel-transportation",
+  "image": "relative-importance-2024-apparel-transportation.png",
+  "page": null,
+  "image_sha256": "800b3e3666f67a86b40e2558dfc1baa21d1a01a5fe7743850a9a5987de1be166",
+  "raw_sha256": "4b1ef2ef68b0ced1a951b27e15f10ae75e3f51bcef14adfa516f2fe723338001",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 883,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.927798499993514,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

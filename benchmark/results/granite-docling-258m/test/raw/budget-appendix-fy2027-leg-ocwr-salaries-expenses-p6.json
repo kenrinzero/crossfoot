@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-ocwr-salaries-expenses",
+  "image": "budget-appendix-fy2027-leg-ocwr-salaries-expenses-p6.png",
+  "page": 6,
+  "image_sha256": "b85db77ab548850ca979a74cbc6ba01db8677299334552fcee3d12ea7d08c26c",
+  "raw_sha256": "9d832e780ce6eb61e4333dfd2ad7bf34792d12e9c3829d6639ff3fb1003c2624",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 257,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 9.065185400017072,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1212153856
+}

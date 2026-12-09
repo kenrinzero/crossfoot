@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table6-schedule-d-trust-funds",
+  "image": "2026-10-table6-schedule-d-trust-funds-p29.png",
+  "page": 29,
+  "image_sha256": "2fcf1162a4dd67498587f62369d95d92ae13f3a9ccdb1890dd4302b829312def",
+  "raw_sha256": "9d24c2cff15a1fb9941e6c72f7bb38954754f11258cac05cf16ac0eeb9bea44e",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 940,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 31.400181000004523,
+  "gpu_free_before_image_bytes": 6336544768,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

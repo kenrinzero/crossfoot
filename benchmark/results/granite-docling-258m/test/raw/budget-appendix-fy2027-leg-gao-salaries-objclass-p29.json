@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-gao-salaries-objclass",
+  "image": "budget-appendix-fy2027-leg-gao-salaries-objclass-p29.png",
+  "page": 29,
+  "image_sha256": "5feae8039e419c87b2860cdbcec4748b0aca4e04c4f9f4dde6220d1823eb561c",
+  "raw_sha256": "cc9d4a6bf20dadf94dce1efcdd2d8b86200b1473a02214b8f353a1ef2c58c71a",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 500,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.34342289995402,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

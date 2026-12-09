@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-csce-salaries-expenses",
+  "image": "budget-appendix-fy2027-leg-csce-salaries-expenses-p31.png",
+  "page": 31,
+  "image_sha256": "22a74c452e0072f1e2bfe457764707a69d605217b766e5cd5f3fc69e15d9ea1b",
+  "raw_sha256": "2b5286fbff0139b7a42f4e99cdc2a0883e39e4f81f8d10ce7f0f7c163aeb6c52",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 7051,
+  "finish": "token_limit",
+  "last_token_id": 220,
+  "elapsed_seconds": 221.03676689998247,
+  "gpu_free_before_image_bytes": 6351224832,
+  "gpu_peak_allocated_bytes": 1015950336,
+  "gpu_peak_reserved_bytes": 1312817152
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-labor-bureaus",
+  "image": "2026-10-outlays-labor-bureaus-p16.png",
+  "page": 16,
+  "image_sha256": "a55c228f44435b754b5f4ff1af9bf88a909a917c3e0d5259f483f59035f885f3",
+  "raw_sha256": "1b03ed3195b8b39a1247fca63a141a22535d48fef259ae588587a109a6eb41d3",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 613,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 22.230735399993137,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

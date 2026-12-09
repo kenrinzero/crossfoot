@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table8-investments",
+  "image": "2026-10-table8-investments-p35.png",
+  "page": 35,
+  "image_sha256": "49d976b737f73c9bde356de8ec1f3cffaa4bae452bf3f1aeb1a9c32618d095b4",
+  "raw_sha256": "baea6f4b9bc15c69def910240988584243f9e370da6b101f4fd39aa3ed0f503d",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 836,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 30.673005999997258,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

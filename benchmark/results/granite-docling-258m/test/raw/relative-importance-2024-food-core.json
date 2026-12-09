@@ -1,0 +1,16 @@
+{
+  "table_id": "bls-cpi/relative-importance-2024-food-core",
+  "image": "relative-importance-2024-food-core.png",
+  "page": null,
+  "image_sha256": "6294a0f2dd1591edf2a966bb519260aee91204bdf1a832ecccce13380c0bf522",
+  "raw_sha256": "a9083733efd4dbe8fb527a7336c11f02b923e36cd27f6a1eff1b631e9c534696",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 575,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 18.66672620002646,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

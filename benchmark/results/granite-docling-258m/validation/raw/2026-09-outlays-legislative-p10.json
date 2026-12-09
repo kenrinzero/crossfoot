@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-legislative",
+  "image": "2026-09-outlays-legislative-p10.png",
+  "page": 10,
+  "image_sha256": "b8a3fdbc8f390427fd6c4b2b01216bb728ce59d5439cf279fe253ccf4b4deb49",
+  "raw_sha256": "4cfa24864116a84ff29b18d8022f83a1c24104560a9c08898d1db44e27fa0d24",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 513,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.155166700016707,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-stewardship",
+  "image": "budget-appendix-fy2027-leg-loc-stewardship-p18.png",
+  "page": 18,
+  "image_sha256": "2a9cd542c58704c05029d89abb1a3b8c5917eda27c3837ab48e4af4a02918712",
+  "raw_sha256": "3f5ff6ebeb051134524afe268ec6c4ca5f8271035bb6a74a8511017628a3cfcc",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 459,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.364929099974688,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

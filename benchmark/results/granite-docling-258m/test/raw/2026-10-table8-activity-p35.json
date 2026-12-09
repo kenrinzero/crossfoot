@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table8-activity",
+  "image": "2026-10-table8-activity-p35.png",
+  "page": 35,
+  "image_sha256": "333f72d43b6d25a334c2119519bf9df07d8c75cb2af013efe4f963fe20f5bce6",
+  "raw_sha256": "c49be3b59d53759b3bbe188dc01e8666eff0cf71bafb2df894738e2bbeb6f53f",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 1176,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 40.38844499998959,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1094713344
+}

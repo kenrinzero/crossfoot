@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-house-office-buildings-fund",
+  "image": "budget-appendix-fy2027-leg-aoc-house-office-buildings-fund-p11.png",
+  "page": 11,
+  "image_sha256": "9334fffa6c4fdd6d3c8c8fd95b41d0b61201c8b59f0fbe4a62d85c21c1084380",
+  "raw_sha256": "68bb5ae7d793b9ebb5e64fb3fc7dcf5d791a51cefd851697bfedf83400478f46",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 168,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 5.780230799980927,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

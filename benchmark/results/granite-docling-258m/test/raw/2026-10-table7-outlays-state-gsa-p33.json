@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table7-outlays-state-gsa",
+  "image": "2026-10-table7-outlays-state-gsa-p33.png",
+  "page": 33,
+  "image_sha256": "3ea18801db28cf02cccbd93cbdbf554a4637af7c5d4816467a3b29603704fc0c",
+  "raw_sha256": "e94adb762f1ff11a44df1ec5ba12f3df414d5e65d667c40367355c638fd80fee",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 100331,
+  "elapsed_seconds": 245.39952370000537,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

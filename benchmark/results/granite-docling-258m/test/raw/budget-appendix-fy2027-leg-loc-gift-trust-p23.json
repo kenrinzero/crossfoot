@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-gift-trust",
+  "image": "budget-appendix-fy2027-leg-loc-gift-trust-p23.png",
+  "page": 23,
+  "image_sha256": "9f1d2f4f780d93969d2178d3f591bd003808dfb7d9c4b54182932887d222437f",
+  "raw_sha256": "970ff5b17dcc9ac5eacb89a27e32db148e9c1f3d4e22a52b0df0a92a504dbca3",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 1008,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 32.15137059998233,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

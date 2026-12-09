@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-asian-alone-2012-2002",
+  "image": "2023-income-a2-asian-alone-2012-2002-p30.png",
+  "page": 30,
+  "image_sha256": "1666e5c46aaa712c9136ceac2de753e22f3a88a5a12cde4ca5c41aff0d042afe",
+  "raw_sha256": "502cfdbdc722f5f6884d34b13a4e84ee81a919f3e6c8d4876d0b51978b86bb53",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 13,
+  "elapsed_seconds": 240.00102519994834,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

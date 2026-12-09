@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-hhs-departmental",
+  "image": "2026-10-outlays-hhs-departmental-p13.png",
+  "page": 13,
+  "image_sha256": "a2f42ac3a16a19d395ad30abdd18443f1ae0c8bea4ac00982f74c0aa1927fe56",
+  "raw_sha256": "1d166ec0cdaf60e5e8bccfe804d93d98f73e1fbf28aaa0d0dc390aa40f14fa87",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 760,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 28.05715930002043,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

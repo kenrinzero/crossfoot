@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-international-assistance-departmental",
+  "image": "2026-10-outlays-international-assistance-departmental-p19.png",
+  "page": 19,
+  "image_sha256": "ffaffd428afd73ebcc4e33e28160a74914d8fcb98932b435456f31612e875a73",
+  "raw_sha256": "26bfb4ec3c8e27cdd706ac7ca40399aae7eda1c6f0d6c664cdfd39a1ec6704f8",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 546,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 21.589820900000632,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

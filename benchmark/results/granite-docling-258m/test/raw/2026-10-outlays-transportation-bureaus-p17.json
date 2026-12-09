@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-transportation-bureaus",
+  "image": "2026-10-outlays-transportation-bureaus-p17.png",
+  "page": 17,
+  "image_sha256": "a7d3464af8faaa07027282aa96a6b0f9486f871ed865b129c0b7009d8fcb55d8",
+  "raw_sha256": "74ec03765220c661e5aedf27cf858a9530f186be24976f32ea4e30bbfda0a3cc",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 461,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 14.126191699993797,
+  "gpu_free_before_image_bytes": 6518996992,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

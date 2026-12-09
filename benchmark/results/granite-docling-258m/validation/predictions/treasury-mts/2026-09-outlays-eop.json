@@ -1,0 +1,237 @@
+[
+  {
+    "row": 1,
+    "col": 1,
+    "value": "11"
+  },
+  {
+    "row": 1,
+    "col": 2,
+    "value": "11"
+  },
+  {
+    "row": 1,
+    "col": 3,
+    "value": "11"
+  },
+  {
+    "row": 1,
+    "col": 4,
+    "value": "77"
+  },
+  {
+    "row": 1,
+    "col": 5,
+    "value": "77"
+  },
+  {
+    "row": 1,
+    "col": 6,
+    "value": "77"
+  },
+  {
+    "row": 1,
+    "col": 7,
+    "value": "73"
+  },
+  {
+    "row": 1,
+    "col": 8,
+    "value": "7"
+  },
+  {
+    "row": 1,
+    "col": 9,
+    "value": "73"
+  },
+  {
+    "row": 2,
+    "col": 1,
+    "value": "19"
+  },
+  {
+    "row": 2,
+    "col": 2,
+    "value": "19"
+  },
+  {
+    "row": 2,
+    "col": 3,
+    "value": "124"
+  },
+  {
+    "row": 2,
+    "col": 4,
+    "value": "124"
+  },
+  {
+    "row": 2,
+    "col": 5,
+    "value": "124"
+  },
+  {
+    "row": 2,
+    "col": 6,
+    "value": "125"
+  },
+  {
+    "row": 2,
+    "col": 7,
+    "value": "11"
+  },
+  {
+    "row": 2,
+    "col": 8,
+    "value": "36"
+  },
+  {
+    "row": 2,
+    "col": 9,
+    "value": "125"
+  },
+  {
+    "row": 3,
+    "col": 1,
+    "value": "-1"
+  },
+  {
+    "row": 3,
+    "col": 2,
+    "value": "-1"
+  },
+  {
+    "row": 3,
+    "col": 3,
+    "value": "-1"
+  },
+  {
+    "row": 3,
+    "col": 4,
+    "value": "11"
+  },
+  {
+    "row": 3,
+    "col": 5,
+    "value": "11"
+  },
+  {
+    "row": 3,
+    "col": 6,
+    "value": "11"
+  },
+  {
+    "row": 3,
+    "col": 7,
+    "value": "36"
+  },
+  {
+    "row": 3,
+    "col": 8,
+    "value": "36"
+  },
+  {
+    "row": 3,
+    "col": 9,
+    "value": "36"
+  },
+  {
+    "row": 4,
+    "col": 1,
+    "value": "-82"
+  },
+  {
+    "row": 4,
+    "col": 2,
+    "value": "-82"
+  },
+  {
+    "row": 4,
+    "col": 3,
+    "value": "-230"
+  },
+  {
+    "row": 4,
+    "col": 4,
+    "value": "-230"
+  },
+  {
+    "row": 4,
+    "col": 5,
+    "value": "-230"
+  },
+  {
+    "row": 4,
+    "col": 6,
+    "value": "274"
+  },
+  {
+    "row": 4,
+    "col": 8,
+    "value": "273"
+  },
+  {
+    "row": 4,
+    "col": 9,
+    "value": "273"
+  },
+  {
+    "row": 5,
+    "col": 4,
+    "value": "1,202"
+  },
+  {
+    "row": 5,
+    "col": 5,
+    "value": "-1,202"
+  },
+  {
+    "row": 5,
+    "col": 7,
+    "value": "1,001"
+  },
+  {
+    "row": 5,
+    "col": 8,
+    "value": "-1,001"
+  },
+  {
+    "row": 5,
+    "col": 9,
+    "value": "Intrabudgetary Transactions"
+  },
+  {
+    "row": 7,
+    "col": 1,
+    "value": "-67"
+  },
+  {
+    "row": 7,
+    "col": 3,
+    "value": "-14"
+  },
+  {
+    "row": 7,
+    "col": 4,
+    "value": "-14"
+  },
+  {
+    "row": 7,
+    "col": 6,
+    "value": "-14"
+  },
+  {
+    "row": 7,
+    "col": 7,
+    "value": "-15"
+  },
+  {
+    "row": 7,
+    "col": 8,
+    "value": "-15"
+  },
+  {
+    "row": 7,
+    "col": 9,
+    "value": "Total--Executive Office of the President"
+  }
+]

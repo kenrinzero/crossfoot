@@ -1,0 +1,47 @@
+[
+  {
+    "row": 4,
+    "col": 1,
+    "value": "Total budgetary resources available"
+  },
+  {
+    "row": 4,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 4,
+    "col": 3,
+    "value": "6 10"
+  },
+  {
+    "row": 5,
+    "col": 1,
+    "value": "Unexpired unobligated balance, end of year"
+  },
+  {
+    "row": 5,
+    "col": 2,
+    "value": "3"
+  },
+  {
+    "row": 5,
+    "col": 3,
+    "value": "3 3"
+  },
+  {
+    "row": 7,
+    "col": 2,
+    "value": "3……………………"
+  },
+  {
+    "row": 7,
+    "col": 3,
+    "value": "3……………………"
+  },
+  {
+    "row": 7,
+    "col": 7,
+    "value": "7……………………"
+  }
+]

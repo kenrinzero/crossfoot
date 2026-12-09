@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-hispanic-any-race-1988-1976",
+  "image": "2023-income-a2-hispanic-any-race-1988-1976-p35.png",
+  "page": 35,
+  "image_sha256": "3973116497ee75e467c711012df068246ecccef2ec207024df5549b0ffce347d",
+  "raw_sha256": "efa05659e052f28f878cd94eb1ec381fc7cd01a3903176921c46145f5b8553fc",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 1217,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 39.92631429998437,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 924844032
+}

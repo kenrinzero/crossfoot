@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/aapl-fy2023-comprehensive-income",
+  "image": "aapl-fy2023-comprehensive-income.png",
+  "page": null,
+  "image_sha256": "8488f02d7d5759f0d4a2710dc2ce9764cc04f757b9427699de13cadf411ea563",
+  "raw_sha256": "5bbe6705543b0621a437156173bbf3d2a81ab4ebe2d0155f10cd62e2d88acfe5",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 409,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 14.146688300010283,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1063256064
+}

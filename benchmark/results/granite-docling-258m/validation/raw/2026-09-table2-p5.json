@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table2",
+  "image": "2026-09-table2-p5.png",
+  "page": 5,
+  "image_sha256": "ff896ed40228f37c2db8bfdcbec8534ab071d067a31835dc7639c98664e20f8d",
+  "raw_sha256": "e8ab24818b3b44e569fec08d2fb030f53e573f8bb2125edf61ffc328f8595cae",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 556,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 18.769065400003456,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

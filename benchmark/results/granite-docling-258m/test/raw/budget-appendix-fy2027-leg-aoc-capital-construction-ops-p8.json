@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-capital-construction-ops",
+  "image": "budget-appendix-fy2027-leg-aoc-capital-construction-ops-p8.png",
+  "page": 8,
+  "image_sha256": "b3deb94e288f73b3eee40d31e7a831ed32df0e51f15af538a6f1f966dd4143bc",
+  "raw_sha256": "18d0a47ea677e5ed8158d53a3739b115d964d8afd23724ddc4cd8a1eb58dc86f",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 1113,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 36.03911720000906,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

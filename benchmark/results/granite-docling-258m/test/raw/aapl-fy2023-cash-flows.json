@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/aapl-fy2023-cash-flows",
+  "image": "aapl-fy2023-cash-flows.png",
+  "page": null,
+  "image_sha256": "623ba331314bf7d072f193ac44d24cde7e0b5a144064e501f01318a0ba75e123",
+  "raw_sha256": "fcb496a8be68595be93149b5acca4886194053dcc43ea6f65ebd5daccbd55303",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 858,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.759458900021855,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1235222528
+}

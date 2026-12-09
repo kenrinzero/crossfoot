@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-interior-bureaus",
+  "image": "2026-10-outlays-interior-bureaus-p15.png",
+  "page": 15,
+  "image_sha256": "22fe732bc1fb5c3424836b8c6473e77e05ab2a3e0186b9cc66ed4941c3b3f942",
+  "raw_sha256": "20de0ed52a0ef78a07878eda9539f99b33978647475d0e6d8d0c128f15a261e3",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 722,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 26.954404399963096,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

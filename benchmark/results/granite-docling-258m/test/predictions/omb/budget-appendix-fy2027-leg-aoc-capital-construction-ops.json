@@ -1,0 +1,52 @@
+[
+  {
+    "row": 3,
+    "col": 1,
+    "value": "6"
+  },
+  {
+    "row": 3,
+    "col": 2,
+    "value": "6"
+  },
+  {
+    "row": 3,
+    "col": 3,
+    "value": "5"
+  },
+  {
+    "row": 11,
+    "col": 1,
+    "value": "3"
+  },
+  {
+    "row": 11,
+    "col": 2,
+    "value": "3"
+  },
+  {
+    "row": 11,
+    "col": 3,
+    "value": "1"
+  },
+  {
+    "row": 23,
+    "col": 1,
+    "value": "Federal sources"
+  },
+  {
+    "row": 23,
+    "col": 2,
+    "value": "-1"
+  },
+  {
+    "row": 23,
+    "col": 3,
+    "value": "1"
+  },
+  {
+    "row": 23,
+    "col": 7,
+    "value": "1"
+  }
+]

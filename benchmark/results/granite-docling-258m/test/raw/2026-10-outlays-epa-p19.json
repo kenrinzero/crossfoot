@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-epa",
+  "image": "2026-10-outlays-epa-p19.png",
+  "page": 19,
+  "image_sha256": "a35e3d561e26f8d47a20a4bb66b99aba0779867cd829d9e863f4052eaaeee027",
+  "raw_sha256": "3d17dcb911141e442f0fca2e631c7eaa042b6b725c4e48786827f9c17930de7f",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 396,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.15557970001828,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

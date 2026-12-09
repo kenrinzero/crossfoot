@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-salaries",
+  "image": "budget-appendix-fy2027-leg-loc-salaries-p18.png",
+  "page": 18,
+  "image_sha256": "f62c590a1c94438eb380d79207c93b968942ed5f74bdcc31cfeb9edcca10cb60",
+  "raw_sha256": "9f9188f6b6675b1cc11f819c8a71b3efa1ae1b6ac13b67f9fff5fe600e08ba43",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 542,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.17702180001652,
+  "gpu_free_before_image_bytes": 6313476096,
+  "gpu_peak_allocated_bytes": 1015950336,
+  "gpu_peak_reserved_bytes": 1308622848
+}

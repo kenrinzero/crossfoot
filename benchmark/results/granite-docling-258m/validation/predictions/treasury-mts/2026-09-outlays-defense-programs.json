@@ -1,0 +1,497 @@
+[
+  {
+    "row": 1,
+    "col": 1,
+    "value": "7,105"
+  },
+  {
+    "row": 1,
+    "col": 2,
+    "value": "7,105"
+  },
+  {
+    "row": 1,
+    "col": 3,
+    "value": "77,050"
+  },
+  {
+    "row": 1,
+    "col": 4,
+    "value": "7,075"
+  },
+  {
+    "row": 1,
+    "col": 5,
+    "value": "77,050"
+  },
+  {
+    "row": 1,
+    "col": 6,
+    "value": "72,765"
+  },
+  {
+    "row": 1,
+    "col": 7,
+    "value": "7,765"
+  },
+  {
+    "row": 1,
+    "col": 8,
+    "value": "72,765"
+  },
+  {
+    "row": 1,
+    "col": 9,
+    "value": "Department of the Army"
+  },
+  {
+    "row": 2,
+    "col": 1,
+    "value": "5,408"
+  },
+  {
+    "row": 2,
+    "col": 2,
+    "value": "5,408"
+  },
+  {
+    "row": 2,
+    "col": 3,
+    "value": "67,198"
+  },
+  {
+    "row": 2,
+    "col": 4,
+    "value": "67,198"
+  },
+  {
+    "row": 2,
+    "col": 5,
+    "value": "67,198"
+  },
+  {
+    "row": 2,
+    "col": 6,
+    "value": "61,951"
+  },
+  {
+    "row": 2,
+    "col": 7,
+    "value": "61,951"
+  },
+  {
+    "row": 2,
+    "col": 8,
+    "value": "61,951"
+  },
+  {
+    "row": 2,
+    "col": 9,
+    "value": "Department of the Navy"
+  },
+  {
+    "row": 3,
+    "col": 1,
+    "value": "4,317"
+  },
+  {
+    "row": 3,
+    "col": 2,
+    "value": "4,317"
+  },
+  {
+    "row": 3,
+    "col": 3,
+    "value": "52,461"
+  },
+  {
+    "row": 3,
+    "col": 4,
+    "value": "52,461"
+  },
+  {
+    "row": 3,
+    "col": 5,
+    "value": "52,461"
+  },
+  {
+    "row": 3,
+    "col": 6,
+    "value": "49,224"
+  },
+  {
+    "row": 3,
+    "col": 7,
+    "value": "49,224"
+  },
+  {
+    "row": 3,
+    "col": 8,
+    "value": "49,224"
+  },
+  {
+    "row": 3,
+    "col": 9,
+    "value": "Defense Agencies"
+  },
+  {
+    "row": 5,
+    "col": 1,
+    "value": "16,830"
+  },
+  {
+    "row": 5,
+    "col": 2,
+    "value": "16,830"
+  },
+  {
+    "row": 5,
+    "col": 3,
+    "value": "223,252"
+  },
+  {
+    "row": 5,
+    "col": 4,
+    "value": "222,252"
+  },
+  {
+    "row": 5,
+    "col": 5,
+    "value": "206,529"
+  },
+  {
+    "row": 5,
+    "col": 6,
+    "value": "222,588"
+  },
+  {
+    "row": 5,
+    "col": 7,
+    "value": "222,588"
+  },
+  {
+    "row": 5,
+    "col": 8,
+    "value": "222,588"
+  },
+  {
+    "row": 5,
+    "col": 9,
+    "value": "Total--Military Personnel"
+  },
+  {
+    "row": 6,
+    "col": 1,
+    "value": "6,209"
+  },
+  {
+    "row": 6,
+    "col": 2,
+    "value": "6,209"
+  },
+  {
+    "row": 6,
+    "col": 3,
+    "value": "71,628"
+  },
+  {
+    "row": 6,
+    "col": 4,
+    "value": "71,628"
+  },
+  {
+    "row": 6,
+    "col": 5,
+    "value": "71,628"
+  },
+  {
+    "row": 6,
+    "col": 6,
+    "value": "74,839"
+  },
+  {
+    "row": 6,
+    "col": 7,
+    "value": "74,839"
+  },
+  {
+    "row": 6,
+    "col": 8,
+    "value": "74,839"
+  },
+  {
+    "row": 6,
+    "col": 9,
+    "value": "Department of the Army"
+  },
+  {
+    "row": 7,
+    "col": 1,
+    "value": "7,971"
+  },
+  {
+    "row": 7,
+    "col": 2,
+    "value": "7,971"
+  },
+  {
+    "row": 7,
+    "col": 3,
+    "value": "88,663"
+  },
+  {
+    "row": 7,
+    "col": 4,
+    "value": "88,663"
+  },
+  {
+    "row": 7,
+    "col": 5,
+    "value": "84,963"
+  },
+  {
+    "row": 7,
+    "col": 6,
+    "value": "84,963"
+  },
+  {
+    "row": 7,
+    "col": 7,
+    "value": "84,963"
+  },
+  {
+    "row": 7,
+    "col": 8,
+    "value": "84,963"
+  },
+  {
+    "row": 7,
+    "col": 9,
+    "value": "Department of the Air Force"
+  },
+  {
+    "row": 9,
+    "col": 1,
+    "value": "8,378"
+  },
+  {
+    "row": 9,
+    "col": 2,
+    "value": "8,378"
+  },
+  {
+    "row": 9,
+    "col": 3,
+    "value": "1"
+  },
+  {
+    "row": 9,
+    "col": 4,
+    "value": "80,831"
+  },
+  {
+    "row": 9,
+    "col": 5,
+    "value": "79,338"
+  },
+  {
+    "row": 9,
+    "col": 6,
+    "value": "79,338"
+  },
+  {
+    "row": 9,
+    "col": 7,
+    "value": "79,338"
+  },
+  {
+    "row": 9,
+    "col": 8,
+    "value": "79,338"
+  },
+  {
+    "row": 9,
+    "col": 9,
+    "value": "Defense Agencies"
+  },
+  {
+    "row": 10,
+    "col": 1,
+    "value": "32,067"
+  },
+  {
+    "row": 10,
+    "col": 2,
+    "value": "32,067"
+  },
+  {
+    "row": 10,
+    "col": 3,
+    "value": "336,048"
+  },
+  {
+    "row": 10,
+    "col": 4,
+    "value": "336,048"
+  },
+  {
+    "row": 10,
+    "col": 5,
+    "value": "342,398"
+  },
+  {
+    "row": 10,
+    "col": 6,
+    "value": "342,398"
+  },
+  {
+    "row": 10,
+    "col": 7,
+    "value": "342,398"
+  },
+  {
+    "row": 10,
+    "col": 8,
+    "value": "342,398"
+  },
+  {
+    "row": 10,
+    "col": 9,
+    "value": "Procurement:"
+  },
+  {
+    "row": 11,
+    "col": 1,
+    "value": "3,140"
+  },
+  {
+    "row": 11,
+    "col": 2,
+    "value": "3,140"
+  },
+  {
+    "row": 11,
+    "col": 3,
+    "value": "30,070"
+  },
+  {
+    "row": 11,
+    "col": 4,
+    "value": "30,070"
+  },
+  {
+    "row": 11,
+    "col": 5,
+    "value": "27,073"
+  },
+  {
+    "row": 11,
+    "col": 6,
+    "value": "27,073"
+  },
+  {
+    "row": 11,
+    "col": 7,
+    "value": "27,073"
+  },
+  {
+    "row": 11,
+    "col": 8,
+    "value": "27,073"
+  },
+  {
+    "row": 11,
+    "col": 9,
+    "value": "Department of the Army"
+  },
+  {
+    "row": 12,
+    "col": 1,
+    "value": "8,209"
+  },
+  {
+    "row": 12,
+    "col": 2,
+    "value": "8,209"
+  },
+  {
+    "row": 12,
+    "col": 3,
+    "value": "75,103"
+  },
+  {
+    "row": 12,
+    "col": 4,
+    "value": "75,103"
+  },
+  {
+    "row": 12,
+    "col": 5,
+    "value": "68,039"
+  },
+  {
+    "row": 12,
+    "col": 6,
+    "value": "68,039"
+  },
+  {
+    "row": 12,
+    "col": 7,
+    "value": "68,039"
+  },
+  {
+    "row": 12,
+    "col": 8,
+    "value": "68,039"
+  },
+  {
+    "row": 12,
+    "col": 9,
+    "value": "Department of the Air Force"
+  },
+  {
+    "row": 13,
+    "col": 1,
+    "value": "5,595"
+  },
+  {
+    "row": 13,
+    "col": 2,
+    "value": "5,595"
+  },
+  {
+    "row": 13,
+    "col": 3,
+    "value": "2"
+  },
+  {
+    "row": 13,
+    "col": 4,
+    "value": "59,301"
+  },
+  {
+    "row": 13,
+    "col": 5,
+    "value": "59,301"
+  },
+  {
+    "row": 13,
+    "col": 6,
+    "value": "55,003"
+  },
+  {
+    "row": 13,
+    "col": 7,
+    "value": "55,003"
+  },
+  {
+    "row": 13,
+    "col": 8,
+    "value": "55,003"
+  },
+  {
+    "row": 13,
+    "col": 9,
+    "value": "Defense Agencies"
+  }
+]

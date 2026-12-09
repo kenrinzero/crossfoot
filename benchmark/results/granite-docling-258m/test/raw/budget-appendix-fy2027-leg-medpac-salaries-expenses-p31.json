@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-medpac-salaries-expenses",
+  "image": "budget-appendix-fy2027-leg-medpac-salaries-expenses-p31.png",
+  "page": 31,
+  "image_sha256": "98d9cfc1db6eb67f886606e3ab6eaf22406ee72e1cf8e53f3f4a6b6e405d6745",
+  "raw_sha256": "a568db038c9fd4e0fa7d09318c99c0c5516b254f95908474d49552bbc87b26a5",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 755,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 24.056037699978333,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

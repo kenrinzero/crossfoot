@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-hud-bureaus",
+  "image": "2026-09-outlays-hud-bureaus-p14.png",
+  "page": 14,
+  "image_sha256": "d1ea5745062159da2c4678fb3ef35e61f2855cf15e397251c1ab0a5e372814e6",
+  "raw_sha256": "30449fa24a41148ac406c53281cc853cad22ad92c0f1d7754ddc71a32915bff9",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 587,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 20.09234049997758,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-other-defense-civil",
+  "image": "2026-09-outlays-other-defense-civil-p19.png",
+  "page": 19,
+  "image_sha256": "d5a3c451e03141157153dc45c6b706eaacf1390e89d4333d4b0ed796f0acaa35",
+  "raw_sha256": "aa6d9fe587740ada49130da185f105f41c9315d56c04217d2017a646b309e947",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 565,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 20.923119199986104,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

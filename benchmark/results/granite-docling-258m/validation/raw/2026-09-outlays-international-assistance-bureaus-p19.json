@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-international-assistance-bureaus",
+  "image": "2026-09-outlays-international-assistance-bureaus-p19.png",
+  "page": 19,
+  "image_sha256": "0de8a063c3aec1f3331bb0bf8cc0ead4c3293c1e940681078e53d18bfe59bf63",
+  "raw_sha256": "f60bd79bce2843d643664f5541aac9249b7fbb32a8a8b7ac166048001a20fba5",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 378,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 13.384438299981412,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

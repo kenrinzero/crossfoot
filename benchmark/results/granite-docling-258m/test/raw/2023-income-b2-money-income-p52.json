@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-b2-money-income",
+  "image": "2023-income-b2-money-income-p52.png",
+  "page": 52,
+  "image_sha256": "8c94546da3192759e1798be6a04c611803f0f769c1084e1d7a155facf9bc3efe",
+  "raw_sha256": "c9d253f4b3037d37112b05b4aba60c1231d68d368da4a88af4cc231dc08b88e8",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 6801,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 217.7363954000175,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1239416832
+}

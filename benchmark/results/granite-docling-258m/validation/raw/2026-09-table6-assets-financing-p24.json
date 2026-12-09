@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table6-assets-financing",
+  "image": "2026-09-table6-assets-financing-p24.png",
+  "page": 24,
+  "image_sha256": "a3c9f0036b2e98896db7f358753a6513e86c7f1e0ecbe289301113c725758274",
+  "raw_sha256": "cab7ab17712adcfb5cd003685cfa96e4ba36e0d8ea5f28da7da666d4d39e6e18",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 982,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 32.07043749996228,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1094713344
+}

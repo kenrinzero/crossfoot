@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-b3-equivalence-adjusted-post-tax",
+  "image": "2023-income-b3-equivalence-adjusted-post-tax-p53.png",
+  "page": 53,
+  "image_sha256": "f84ddc25486d2d765973c8d7a960b96ef0c95ea746117d5d04f5797229abb505",
+  "raw_sha256": "7ed4ae1310a348ae255f4bef6174366bb0629591e6dee39e201dd9e16e426b88",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 388,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 13.082585799973458,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1063256064
+}

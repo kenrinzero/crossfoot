@@ -16,3 +16,7 @@
 # Two BLS .htm files are CRLF on purpose; normalising them would break the
 # ledger. Last rule wins in gitattributes, so this must stay at the bottom.
 sources/**    -text
+
+# Saved baseline outputs are the bytes each run wrote, and each raw model output
+# is sha256-recorded beside it. Like sources/**, this rule stays below the text rules.
+benchmark/results/**    -text

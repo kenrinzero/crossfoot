@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-eop",
+  "image": "2026-09-outlays-eop-p19.png",
+  "page": 19,
+  "image_sha256": "75b666b4205fd1e3d931727b2b9ede24e88377ee36c8e827f5a1730f862271e9",
+  "raw_sha256": "72404b25dd610b1725434c168d7eadcd45c6a8c4b2b3abb806175ca5d5f3edb7",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 286,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 10.17196419998072,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 675191296,
+  "gpu_peak_reserved_bytes": 746586112
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-agriculture-fns",
+  "image": "2026-09-outlays-agriculture-fns-p10.png",
+  "page": 10,
+  "image_sha256": "35a796366594d522dade565a023fcf9481d24da5f74364a095c3447b5f0c6843",
+  "raw_sha256": "5098901c2601ab317853418f714f7c116a110d8eadb062a25254b327eead15f0",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 537,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 21.1320401999983,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

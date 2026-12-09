@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table3-outlays-remainder",
+  "image": "2026-10-table3-outlays-remainder-p8.png",
+  "page": 8,
+  "image_sha256": "9f6016929533c01e119fb4ce4f4909be57e4f56cbe7ec87da53534e2a367608b",
+  "raw_sha256": "266e778b480c3d60acdd99d9855504e3c24ad52bb3e09702853a33d846cece60",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 395,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 13.379709400003776,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

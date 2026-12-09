@@ -1,0 +1,16 @@
+{
+  "table_id": "bls-cpi/relative-importance-2024-food-remainder",
+  "image": "relative-importance-2024-food-remainder.png",
+  "page": null,
+  "image_sha256": "6c46ec3d6b4316b3ef55bb918a67e60cf9e0dc2be75cd8ceeb2da78b2f11a2ad",
+  "raw_sha256": "e79c042bfe677759735e973860a9f0d8cf5c11fcc591a4aa3efaccd3a83bcaf9",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 875,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.899327799968887,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

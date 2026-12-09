@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-treasury-bureaus",
+  "image": "2026-09-outlays-treasury-bureaus-p17.png",
+  "page": 17,
+  "image_sha256": "f77dc7c1a125d501508147d092d76024d59ea9fb99b6dc4246b14e8ad0be97eb",
+  "raw_sha256": "dd802a31438c171b7ea29181984f0f8bdeff63b847e0ed5c8cd825abd114a1ea",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 795,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 26.715874399989843,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

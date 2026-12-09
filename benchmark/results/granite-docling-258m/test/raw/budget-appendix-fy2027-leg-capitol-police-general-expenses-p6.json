@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-capitol-police-general-expenses",
+  "image": "budget-appendix-fy2027-leg-capitol-police-general-expenses-p6.png",
+  "page": 6,
+  "image_sha256": "3c16ef8d2411b347553675587117feae2b4ecab0fd5b051bae1ab959701a8557",
+  "raw_sha256": "d55f3144018a480e0879d14b88f32a91187e91493354adfea23785dd527b8fac",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 242,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 7.892713600012939,
+  "gpu_free_before_image_bytes": 6334447616,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

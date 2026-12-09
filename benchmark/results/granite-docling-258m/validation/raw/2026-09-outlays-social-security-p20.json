@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-social-security",
+  "image": "2026-09-outlays-social-security-p20.png",
+  "page": 20,
+  "image_sha256": "17f2859613f4851f7c2d2c7b0ba6ac7571d8049ac4846a8e64ddf8ed65b0849f",
+  "raw_sha256": "f829410492da058c93632641324181645c76988a98a984a42ec190a02fede1f7",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 276,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 10.075695600011386,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

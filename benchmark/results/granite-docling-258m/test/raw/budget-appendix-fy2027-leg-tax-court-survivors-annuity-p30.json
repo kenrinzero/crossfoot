@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-tax-court-survivors-annuity",
+  "image": "budget-appendix-fy2027-leg-tax-court-survivors-annuity-p30.png",
+  "page": 30,
+  "image_sha256": "e9b5da4dd19dc15cd4ba3c57504bfe1490d505a359665009c2a38d9fd391aeb8",
+  "raw_sha256": "b3a7ba71c8c8fb19bd1d5268bd2c79970e1d8bb962b92546abb0f6ad86d7e663",
+  "prompt_tokens": 877,
+  "max_new_tokens": 7315,
+  "generated_tokens": 847,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 26.89940520003438,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904290304,
+  "gpu_peak_reserved_bytes": 1071644672
+}

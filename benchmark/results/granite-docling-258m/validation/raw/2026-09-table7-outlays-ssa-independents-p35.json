@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table7-outlays-ssa-independents",
+  "image": "2026-09-table7-outlays-ssa-independents-p35.png",
+  "page": 35,
+  "image_sha256": "dfea0278c6443180adf29cfcab19a1d5d99707d28ffe2b570a393c7cff87fecf",
+  "raw_sha256": "bb2cbb0a498079b42219bee2d598d50f9089748ec75e2ffdc3666d5caa44af15",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 827,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 30.859743999957573,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

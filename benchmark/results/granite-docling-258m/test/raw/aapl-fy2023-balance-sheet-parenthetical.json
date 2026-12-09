@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/aapl-fy2023-balance-sheet-parenthetical",
+  "image": "aapl-fy2023-balance-sheet-parenthetical.png",
+  "page": null,
+  "image_sha256": "1000db529902dda78624569a3e8bc3b604a5e5c65f976b67dad8aeceac418c27",
+  "raw_sha256": "4219b37b05147f63a30bc616396c836c9775fc50d85109d21a29ec53a1556576",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 187,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 6.685593999980483,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

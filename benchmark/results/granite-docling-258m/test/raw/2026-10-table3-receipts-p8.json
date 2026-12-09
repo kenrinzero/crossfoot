@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table3-receipts",
+  "image": "2026-10-table3-receipts-p8.png",
+  "page": 8,
+  "image_sha256": "247d191d3ed4d09b165ed114b1d283750aac490699e6a102728b96651bfff0a1",
+  "raw_sha256": "191a4e74087d5c15acf402187f6892fbef8af61757c4853d32ab53bf38b63d4d",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 403,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 13.714688800042495,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

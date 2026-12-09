@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-nsf",
+  "image": "2026-09-outlays-nsf-p20.png",
+  "page": 20,
+  "image_sha256": "4f21cf59baba9f99695f09d22bf3a198c73aa23b114ad0ccde7f1b5fcb22d5eb",
+  "raw_sha256": "f78f657291412a6f115e853778ce4ed73255afe85683cfd65a59b35f660d2407",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 249,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 9.474155500007328,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 675191296,
+  "gpu_peak_reserved_bytes": 744488960
+}

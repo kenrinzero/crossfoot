@@ -1,0 +1,16 @@
+{
+  "table_id": "sec-10k/msft-fy2025-cash-flows",
+  "image": "msft-fy2025-cash-flows.png",
+  "page": null,
+  "image_sha256": "38fedfbe28b75647e15494e9f31fa09d2e8d5dd36f8f7ec5fcb22773d58ec0a9",
+  "raw_sha256": "8aecc4ccbf47dc180fc74120fbcfe020ea0b42dc5dabaa311e12d6ff179f8d02",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 860,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 28.221964399970602,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1235222528
+}

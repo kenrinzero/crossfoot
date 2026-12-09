@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-commerce",
+  "image": "2026-10-outlays-commerce-p11.png",
+  "page": 11,
+  "image_sha256": "7b88cbcdb2df7084fc2dab9c1a02311f371932a0dc22d254dd6c9f591e2ebda5",
+  "raw_sha256": "6884d882ad38d07aaed5ebc8cbd14895a0ef2d6fcf73054b5b368453be0fbb72",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 420,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 15.781795200018678,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

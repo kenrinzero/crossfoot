@@ -1,0 +1,412 @@
+[
+  {
+    "row": 1,
+    "col": 1,
+    "value": "215"
+  },
+  {
+    "row": 1,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 1,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 2,
+    "col": 1,
+    "value": "6"
+  },
+  {
+    "row": 3,
+    "col": 1,
+    "value": "221"
+  },
+  {
+    "row": 3,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 3,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 4,
+    "col": 1,
+    "value": "46"
+  },
+  {
+    "row": 4,
+    "col": 2,
+    "value": "28"
+  },
+  {
+    "row": 4,
+    "col": 3,
+    "value": "27"
+  },
+  {
+    "row": 5,
+    "col": 1,
+    "value": "46"
+  },
+  {
+    "row": 6,
+    "col": 1,
+    "value": "203"
+  },
+  {
+    "row": 6,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 6,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 8,
+    "col": 1,
+    "value": "-1"
+  },
+  {
+    "row": 9,
+    "col": 1,
+    "value": "4"
+  },
+  {
+    "row": 10,
+    "col": 1,
+    "value": "207"
+  },
+  {
+    "row": 10,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 10,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 11,
+    "col": 1,
+    "value": "253"
+  },
+  {
+    "row": 11,
+    "col": 2,
+    "value": "227"
+  },
+  {
+    "row": 11,
+    "col": 3,
+    "value": "316"
+  },
+  {
+    "row": 12,
+    "col": 1,
+    "value": "-4"
+  },
+  {
+    "row": 12,
+    "col": 2,
+    "value": "-1"
+  },
+  {
+    "row": 12,
+    "col": 3,
+    "value": "-1"
+  },
+  {
+    "row": 13,
+    "col": 1,
+    "value": "28"
+  },
+  {
+    "row": 13,
+    "col": 2,
+    "value": "27"
+  },
+  {
+    "row": 13,
+    "col": 3,
+    "value": "26"
+  },
+  {
+    "row": 14,
+    "col": 1,
+    "value": "173"
+  },
+  {
+    "row": 14,
+    "col": 2,
+    "value": "170"
+  },
+  {
+    "row": 14,
+    "col": 3,
+    "value": "149"
+  },
+  {
+    "row": 15,
+    "col": 1,
+    "value": "221"
+  },
+  {
+    "row": 15,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 15,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 16,
+    "col": 1,
+    "value": "7"
+  },
+  {
+    "row": 18,
+    "col": 1,
+    "value": "-11"
+  },
+  {
+    "row": 19,
+    "col": 1,
+    "value": "170"
+  },
+  {
+    "row": 19,
+    "col": 2,
+    "value": "149"
+  },
+  {
+    "row": 19,
+    "col": 3,
+    "value": "176"
+  },
+  {
+    "row": 20,
+    "col": 1,
+    "value": "-2"
+  },
+  {
+    "row": 20,
+    "col": 2,
+    "value": "-1"
+  },
+  {
+    "row": 20,
+    "col": 3,
+    "value": "-1"
+  },
+  {
+    "row": 21,
+    "col": 1,
+    "value": "1"
+  },
+  {
+    "row": 22,
+    "col": 1,
+    "value": "-1"
+  },
+  {
+    "row": 22,
+    "col": 2,
+    "value": "-1"
+  },
+  {
+    "row": 22,
+    "col": 3,
+    "value": "-1"
+  },
+  {
+    "row": 23,
+    "col": 1,
+    "value": "171"
+  },
+  {
+    "row": 23,
+    "col": 2,
+    "value": "169"
+  },
+  {
+    "row": 23,
+    "col": 3,
+    "value": "148"
+  },
+  {
+    "row": 24,
+    "col": 1,
+    "value": "169"
+  },
+  {
+    "row": 24,
+    "col": 2,
+    "value": "148"
+  },
+  {
+    "row": 24,
+    "col": 3,
+    "value": "175"
+  },
+  {
+    "row": 25,
+    "col": 1,
+    "value": "207"
+  },
+  {
+    "row": 25,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 25,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 26,
+    "col": 1,
+    "value": "70"
+  },
+  {
+    "row": 26,
+    "col": 2,
+    "value": "139"
+  },
+  {
+    "row": 26,
+    "col": 3,
+    "value": "202"
+  },
+  {
+    "row": 27,
+    "col": 1,
+    "value": "150"
+  },
+  {
+    "row": 27,
+    "col": 2,
+    "value": "81"
+  },
+  {
+    "row": 27,
+    "col": 3,
+    "value": "60"
+  },
+  {
+    "row": 28,
+    "col": 1,
+    "value": "220"
+  },
+  {
+    "row": 28,
+    "col": 2,
+    "value": "220"
+  },
+  {
+    "row": 28,
+    "col": 3,
+    "value": "262"
+  },
+  {
+    "row": 29,
+    "col": 1,
+    "value": "-5"
+  },
+  {
+    "row": 30,
+    "col": 1,
+    "value": "1"
+  },
+  {
+    "row": 31,
+    "col": 1,
+    "value": "203"
+  },
+  {
+    "row": 31,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 31,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 32,
+    "col": 1,
+    "value": "215"
+  },
+  {
+    "row": 32,
+    "col": 2,
+    "value": "220"
+  },
+  {
+    "row": 32,
+    "col": 3,
+    "value": "262"
+  },
+  {
+    "row": 33,
+    "col": 1,
+    "value": "203"
+  },
+  {
+    "row": 33,
+    "col": 2,
+    "value": "199"
+  },
+  {
+    "row": 33,
+    "col": 3,
+    "value": "289"
+  },
+  {
+    "row": 34,
+    "col": 1,
+    "value": "215"
+  },
+  {
+    "row": 34,
+    "col": 2,
+    "value": "220"
+  },
+  {
+    "row": 34,
+    "col": 3,
+    "value": "262"
+  },
+  {
+    "row": 41,
+    "col": 1,
+    "value": "Travel and transportation of persons"
+  },
+  {
+    "row": 41,
+    "col": 2,
+    "value": "27"
+  },
+  {
+    "row": 41,
+    "col": 3,
+    "value": "26"
+  },
+  {
+    "row": 41,
+    "col": 7,
+    "value": "40"
+  }
+]

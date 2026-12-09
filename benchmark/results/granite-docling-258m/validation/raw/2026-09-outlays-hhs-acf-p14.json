@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-outlays-hhs-acf",
+  "image": "2026-09-outlays-hhs-acf-p14.png",
+  "page": 14,
+  "image_sha256": "cf894dba9433c12ef684df2ac4d13615eb9458200e5779cca5348a5e77b64119",
+  "raw_sha256": "0fef488156818385b080efe5bd9babb55e7ae0e7f8aeb975b37a4b9879f026f6",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 163,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 5.527339700027369,
+  "gpu_free_before_image_bytes": 6334447616,
+  "gpu_peak_allocated_bytes": 674535936,
+  "gpu_peak_reserved_bytes": 1073741824
+}

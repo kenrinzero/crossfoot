@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-white-alone-2023-2013",
+  "image": "2023-income-a2-white-alone-2023-2013-p23.png",
+  "page": 23,
+  "image_sha256": "219d1f4a7f539161595efc762350d99e4885f1655f69d014978a26e307c06185",
+  "raw_sha256": "79b98766140ef1b5c43a306daa33eee15ee29d55eaf912ed6447a85553551954",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 1082,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 34.618077900027856,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 903872512
+}

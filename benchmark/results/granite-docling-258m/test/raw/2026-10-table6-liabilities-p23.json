@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-table6-liabilities",
+  "image": "2026-10-table6-liabilities-p23.png",
+  "page": 23,
+  "image_sha256": "eb40f8ae61df1081cd1209179cc03d2698534cfa62ee21a7ee3c1c1bdb3d9ce3",
+  "raw_sha256": "98a1dc5d7148e9cf9a1b331d04cb0c34ccd9feab7f97130b38e4fb2032e40b6d",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 799,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 26.63161099998979,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 904288768,
+  "gpu_peak_reserved_bytes": 1073741824
+}

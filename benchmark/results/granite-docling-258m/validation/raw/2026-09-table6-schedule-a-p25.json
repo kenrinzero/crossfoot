@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-09-table6-schedule-a",
+  "image": "2026-09-table6-schedule-a-p25.png",
+  "page": 25,
+  "image_sha256": "c757b4d434452f6af271f659b4f3abffe261ad76ae5b06bc0517030f64f3b19a",
+  "raw_sha256": "b9e1176366bf4f1942ded30335473f82dffc7dd31e83e89c40d2cddd3cf868ec",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 465,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.126513199997135,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 889192448
+}

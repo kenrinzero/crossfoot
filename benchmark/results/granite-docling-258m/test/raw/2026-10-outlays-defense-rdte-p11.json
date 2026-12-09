@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-defense-rdte",
+  "image": "2026-10-outlays-defense-rdte-p11.png",
+  "page": 11,
+  "image_sha256": "cea992a6dfc5a19173dfa3613f6ac59e034f814d82933eafa3ec34e792857384",
+  "raw_sha256": "4f1243d6f639418c63598dfda68ec060316022a58c26ca6e4260fcaf5911ddc0",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 557,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 21.164810099988244,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 893386752
+}

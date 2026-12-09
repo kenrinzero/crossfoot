@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-american-indian-alaska-native-historical-1988-1987",
+  "image": "2023-income-a2-american-indian-alaska-native-historical-1988-1987-p32.png",
+  "page": 32,
+  "image_sha256": "6329164a105d82520b9c293dff62109f7cfc0c2267968f534e7bd7dac544a19e",
+  "raw_sha256": "2108761072abce704ae25d52333ed15e994b0f5979c858c019ef7ce0d0c974e7",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 4186,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 146.10011850000592,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 926941184
+}

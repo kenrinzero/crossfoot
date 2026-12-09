@@ -1,0 +1,16 @@
+{
+  "table_id": "treasury-mts/2026-10-outlays-postal",
+  "image": "2026-10-outlays-postal-p21.png",
+  "page": 21,
+  "image_sha256": "113619e432f71c90c2b3c06934012f736f1c77cf7b501060f96f0338d63f3ad6",
+  "raw_sha256": "d0c254afdca833f36b7804e72351332089319507900b0c525ac5f7a6712e113a",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 7846,
+  "finish": "token_limit",
+  "last_token_id": 100335,
+  "elapsed_seconds": 269.08159100002376,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 813369344,
+  "gpu_peak_reserved_bytes": 979369984
+}

@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-general-fund-receipts",
+  "image": "budget-appendix-fy2027-leg-general-fund-receipts-p37.png",
+  "page": 37,
+  "image_sha256": "078b04aee2d91912281611e200ff84ac97b8abbac8efc5ba82d7d2a730ad5b45",
+  "raw_sha256": "92a3af75a85cd83069c77b19726d473234d2ed07c2d31747791f536c329e984a",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 7581,
+  "finish": "token_limit",
+  "last_token_id": 16,
+  "elapsed_seconds": 239.0534634999931,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 824926208,
+  "gpu_peak_reserved_bytes": 964689920
+}

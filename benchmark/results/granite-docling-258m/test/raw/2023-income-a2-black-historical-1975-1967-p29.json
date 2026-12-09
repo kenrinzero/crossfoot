@@ -1,0 +1,16 @@
+{
+  "table_id": "census-p60/2023-income-a2-black-historical-1975-1967",
+  "image": "2023-income-a2-black-historical-1975-1967-p29.png",
+  "page": 29,
+  "image_sha256": "bc677376ad15abb4eea2d75fffd60a3f79eec7e49b126be1c1ed45851e40a521",
+  "raw_sha256": "bb9e2a31c08e5747c9912612aa653a1b880b4961eaa72cbedd93e3a5146531bd",
+  "prompt_tokens": 346,
+  "max_new_tokens": 7846,
+  "generated_tokens": 7846,
+  "finish": "token_limit",
+  "last_token_id": 100331,
+  "elapsed_seconds": 266.6793026000378,
+  "gpu_free_before_image_bytes": 6443499520,
+  "gpu_peak_allocated_bytes": 811292672,
+  "gpu_peak_reserved_bytes": 968884224
+}

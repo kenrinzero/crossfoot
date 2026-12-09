@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-gift-shop",
+  "image": "budget-appendix-fy2027-leg-loc-gift-shop-p22.png",
+  "page": 22,
+  "image_sha256": "e2b95dbe530a81228f330412017f16d2271a3e446ed0aceb3fecd5b4b37140bf",
+  "raw_sha256": "c034f4c62391961e2c39e086167cca3870a72eff342c40a98d704f3dc9ce506e",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 883,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 29.043319699994754,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

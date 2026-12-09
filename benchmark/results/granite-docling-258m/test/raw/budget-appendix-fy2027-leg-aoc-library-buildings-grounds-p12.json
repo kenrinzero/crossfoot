@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-library-buildings-grounds",
+  "image": "budget-appendix-fy2027-leg-aoc-library-buildings-grounds-p12.png",
+  "page": 12,
+  "image_sha256": "3db6f942b47946ed86851ddcc46af09557e5d58b17146b510c673bfe54307e85",
+  "raw_sha256": "4641b1babbd1e634008dce277cd1bf19a7ae93a4e0298dd75c41394a5db346da",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 1075,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 34.01540779997595,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

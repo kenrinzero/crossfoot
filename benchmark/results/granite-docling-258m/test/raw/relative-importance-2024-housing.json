@@ -1,0 +1,16 @@
+{
+  "table_id": "bls-cpi/relative-importance-2024-housing",
+  "image": "relative-importance-2024-housing.png",
+  "page": null,
+  "image_sha256": "b7521057fa91ffd19caf5eed3ae2fe831aea7a8cc7d47c06fcaed7c5b17cfb2a",
+  "raw_sha256": "4ffec35bbf81cbd2bb752ebb5a8c85fbf3c657683fc3c23ef5f7946df4375feb",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 880,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 27.949340199993458,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

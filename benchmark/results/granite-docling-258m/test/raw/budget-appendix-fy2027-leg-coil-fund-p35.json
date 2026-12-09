@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-coil-fund",
+  "image": "budget-appendix-fy2027-leg-coil-fund-p35.png",
+  "page": 35,
+  "image_sha256": "86b67fbd5e53c4de7b5d881cbf7639cc542e87cebb5d766234b54469656bcf0b",
+  "raw_sha256": "a9a47814c0e49197936d0bf7fc5f3d80f14c4a5104942b1c7042040d733fd0de",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 168,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 6.090873100038152,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789150208,
+  "gpu_peak_reserved_bytes": 880803840
+}

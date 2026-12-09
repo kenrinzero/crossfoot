@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-loc-cooperative-acquisitions",
+  "image": "budget-appendix-fy2027-leg-loc-cooperative-acquisitions-p22.png",
+  "page": 22,
+  "image_sha256": "bd22baf3c3c3690f6b5284d3cd91c0050bfc17699eb59f6aadbd4171807f6a7a",
+  "raw_sha256": "7b808eb90b8ed49bbc64b6169f2a787d66c2c813dd263bb1ac2049b62f7a188f",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 458,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 14.919694200041704,
+  "gpu_free_before_image_bytes": 6344933376,
+  "gpu_peak_allocated_bytes": 1015950336,
+  "gpu_peak_reserved_bytes": 1287651328
+}

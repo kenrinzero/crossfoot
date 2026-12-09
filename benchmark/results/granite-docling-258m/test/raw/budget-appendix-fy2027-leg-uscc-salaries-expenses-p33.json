@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-uscc-salaries-expenses",
+  "image": "budget-appendix-fy2027-leg-uscc-salaries-expenses-p33.png",
+  "page": 33,
+  "image_sha256": "af487a9e0403bb9586974c0056ec8818ff820ed5c7ab97407561f5d215033375",
+  "raw_sha256": "b6e897707439aab19b3b32bb42a98929227de6ac12217b4a18fff8d9ff8818ae",
+  "prompt_tokens": 876,
+  "max_new_tokens": 7316,
+  "generated_tokens": 234,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 7.866903399990406,
+  "gpu_free_before_image_bytes": 6193938432,
+  "gpu_peak_allocated_bytes": 901667328,
+  "gpu_peak_reserved_bytes": 1214251008
+}

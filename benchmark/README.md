@@ -203,3 +203,24 @@ A table whose cells extend past the row count Docling reports is read on a grid 
 - **A later column group whose sub-headings repeat the first group's words.** A unit that requests only a later group, such as only the balance columns of a table that also prints transaction columns, has its run set aside when its sub-headings share a word with the first group's, and the row is placed in physical order.
 - **Wrapped rows are not re-joined.** A row the model splits across two lines keeps only the line that matches; the figures on the other line are lost.
 - **Heading path scope.** A heading counts for every row below it in the same table, not only for the rows up to the next heading at the same level. This is an accepted risk: on the development set, limiting the scope to the nearest heading lost 23 correct figures and removed no wrong one.
+
+## Baseline results
+
+The baseline was frozen on 2026-12-09 and run once on the validation split and once on the test splits. [results/granite-docling-258m](results/granite-docling-258m/README.md) holds the full results, the rules fixed before each run, the raw model output for every image and the predictions. Accuracy is exact matches divided by positions, where a position holds a reference number or a predicted one.
+
+| Split | Units | Positions | Matches | Accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Treasury September (validation) | 80 | 8,363 | 6,673 | 79.8% |
+| Treasury October | 80 | 6,957 | 5,271 | 75.8% |
+| Census P60 | 91 | 10,932 | 2,381 | 21.8% |
+| OMB | 55 | 4,081 | 1,179 | 28.9% |
+| SEC 10-K | 12 | 597 | 393 | 65.8% |
+| BLS CPI | 7 | 658 | 640 | 97.3% |
+| FEC | 11 | 1,136 | 0 | 0.0% |
+| **Test total** | 256 | 24,361 | 9,864 | 40.5% |
+
+`benchmark/rescore.py` recounts these figures from the saved predictions and the corpus, on CPU. It scores every expected unit: a unit without a prediction keeps all its reference cells in the count, as missing.
+
+```console
+uv run --locked python -m benchmark.rescore benchmark/results/granite-docling-258m/validation benchmark/results/granite-docling-258m/test
+```

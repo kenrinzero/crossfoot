@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-house-democracy-partnership",
+  "image": "budget-appendix-fy2027-leg-house-democracy-partnership-p34.png",
+  "page": 34,
+  "image_sha256": "77ce70ed1ba7c4876149158a78fbb7a988407c686c0c93f05543781bf50a9d93",
+  "raw_sha256": "9721f322477a58c6e96d0390aef8bb21b9105d1067b6116a3b0a6b5e1e2f4a0a",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 432,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 14.502259799977764,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}

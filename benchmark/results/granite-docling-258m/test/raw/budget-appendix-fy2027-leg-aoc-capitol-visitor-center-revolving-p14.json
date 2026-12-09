@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-capitol-visitor-center-revolving",
+  "image": "budget-appendix-fy2027-leg-aoc-capitol-visitor-center-revolving-p14.png",
+  "page": 14,
+  "image_sha256": "c040574cb64217bc4f550e1f90216a8717006d94e15cd371309b8eed85849f87",
+  "raw_sha256": "975bae53872d4c0c0bbde6924490682d85fd0f92484d9471b69fd33fecb191f8",
+  "prompt_tokens": 611,
+  "max_new_tokens": 7581,
+  "generated_tokens": 193,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 6.37163359997794,
+  "gpu_free_before_image_bytes": 6336544768,
+  "gpu_peak_allocated_bytes": 788101632,
+  "gpu_peak_reserved_bytes": 1071644672
+}

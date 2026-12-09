@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-aoc-capitol-grounds",
+  "image": "budget-appendix-fy2027-leg-aoc-capitol-grounds-p9.png",
+  "page": 9,
+  "image_sha256": "2905f7d94e1ebac9812edc7932e8177a7d3c71c879d55833403e79d1c25baa5e",
+  "raw_sha256": "9569d6e6162f73a41189336eb1b847ed56dc1b25ba83a28373361ad859381d1a",
+  "prompt_tokens": 613,
+  "max_new_tokens": 7579,
+  "generated_tokens": 789,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 25.555068899993785,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 789152768,
+  "gpu_peak_reserved_bytes": 903872512
+}

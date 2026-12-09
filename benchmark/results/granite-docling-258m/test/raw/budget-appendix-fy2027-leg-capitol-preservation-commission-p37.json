@@ -1,0 +1,16 @@
+{
+  "table_id": "omb/budget-appendix-fy2027-leg-capitol-preservation-commission",
+  "image": "budget-appendix-fy2027-leg-capitol-preservation-commission-p37.png",
+  "page": 37,
+  "image_sha256": "15d979b4c2bc3344495979bcbce0a18dca72269b6558bbf443a8899f54b39113",
+  "raw_sha256": "244fcbe01c1ad81605461bd56c0e433513885b09f5d8455a1c2a3efac0c29051",
+  "prompt_tokens": 1141,
+  "max_new_tokens": 7051,
+  "generated_tokens": 546,
+  "finish": "eos",
+  "last_token_id": 100257,
+  "elapsed_seconds": 17.993759399978444,
+  "gpu_free_before_image_bytes": 6909067264,
+  "gpu_peak_allocated_bytes": 1016998912,
+  "gpu_peak_reserved_bytes": 1214251008
+}
