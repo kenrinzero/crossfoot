@@ -34,6 +34,19 @@ tolerance is 2,724, so both versions pass the relation.
 uv run --locked --group benchmark pytest
 ```
 
+## Model input
+
+`benchmark/text.py` writes the model-facing text for every exporter (`export`, `pilot`, `fec`, `html_export`).
+
+- **Instruction.** Every unit gets the same lead sentence, `Transcribe the table shown in the images.`, then its part note if it has one, then its family's output-format sentences. The instruction never names the table, title or period, and no text is copied into it from a unit's `source` fields or `unit_note`.
+- **Part notes.** A unit whose images, row labels and column labels equal another unit's gets a short note that uses the words printed on the page, such as `Transcribe only the columns under the heading 2022.` Only the Census A-1, A-6 and B-1 year column groups have one.
+- **Label overrides.** A few row and column labels in the unit files carry a remark from the corpus build. `LABEL_OVERRIDES` maps each such exact label to the label the model sees: the remark is removed, or the printed wording is used where the page names the column differently (Table 8 prints `Beginning of This Month` where the units say `Close of Prior Month (This Month open)`). `UNIT_LABEL_OVERRIDES` does the same for one label of one unit, keyed by table id, where the same printed wording is not a remark in every unit (May Table 8 says `Close of Prior Month`). Overrides apply to `rows` and `columns` of `input.json` only. Indices, order and count never change, no override creates a duplicate label, and `references/` stays a byte-for-byte copy of the unit file. The scorer compares by row and column index and never reads labels. A baseline that uses the labels to place its output, such as the Granite-Docling adapter below, is affected by an override.
+- **Distinguishability check.** No two units may receive identical input: the same image bytes in the same order, the same row labels, the same column labels and the same instruction. `benchmark.export` runs the check over each bundle it writes, records any such group under `indistinguishable_units` in `manifest.json` and exits with status 1. To check several bundles together, such as FEC and HTML bundles written one unit per call, name them all:
+
+```console
+uv run --locked --group benchmark python -m benchmark.text BUNDLE [BUNDLE ...]
+```
+
 ## Layout rules
 
 A layout rule decides which rows of a unit are located on the printed pages and which parts of those pages are cropped into the images. Each rule is the module docstring of one plug-in in `benchmark/layouts/`; the exporter copies it into the manifest of every bundle it writes. To see which layout handles which unit, add `--list` to a selection, for example `python -m benchmark.export DEST --layout table5 --list`.
@@ -81,10 +94,10 @@ The Treasury counts are the May to August 2026 development units, 325 in all.
 - Three OMB units stop with `UnresolvedRows` and are not exported: `budget-appendix-fy2027-leg-aoc-capitol-police-buildings`, `budget-appendix-fy2027-leg-aoc-capitol-visitor-center` and `budget-appendix-fy2027-leg-aoc-judiciary-office-building`. Each declares a row that its own account's printed schedule does not contain, so the exporter refuses rather than guess. The units are unchanged pending a corpus decision.
 - Twenty Table 5 units have two or more rows with the same label ("Other"), and six departmental Table 5 units per month declare their rows in an order that differs from the printed order. Where both hold, neither label nor order tells such rows apart.
 - Bands cut from one page are stacked with a narrow white gap. Nothing else marks that lines were skipped between them.
-- Some continuation pages print no heading that names the section (Census Table A-2 race groups and seven OMB continuation pieces). The unit's instruction carries that information, and so does its first image when that page prints the heading.
+- Some continuation pages print no heading that names the section (Census Table A-2 race groups and seven OMB continuation pieces). There the crop shows the table head and only the unit's own rows, so no requested row is ambiguous, but nothing in the model input names the section: neither the instruction nor, on such a page, the image. A check of the exported Census and OMB crops found no requested row label printed at the row-label position more often than the unit requests it.
 - Footnote text is outside every crop, while footnote markers printed next to a year or a value stay in the image (Treasury Table 1, Census P60).
 - Table 8 images show all nine printed columns, including those of the sibling unit.
-- The instruction and the labels are taken from the unit files as they are. Some carry wording from the corpus build rather than from the printed page.
+- Row and column labels are taken from the unit files, apart from the label overrides. Some labels add a section name in parentheses that the page prints as a heading rather than in the label, such as `Total Treasury Securities (Trust Funds)` or `Other (Individual Income Taxes)`; these tell repeated printed labels apart and are kept.
 
 ## Adding a layout
 
@@ -121,7 +134,7 @@ uv run --locked --group benchmark --group baseline python -m benchmark.export DE
 uv run --locked --group benchmark --group baseline python -m benchmark.export DEST --layout table7 --list
 ```
 
-`DEST` must be new. Each unit gets `inputs/<table_id>/` (PNGs and `input.json`) and `references/<table_id>.cells.json`; `manifest.json` records the layout, source ledger row, regions (`mode`, `source_boxes`, `row_boxes_pt`, image hashes) and `failed_units`. `--keep-going` records a failed unit and continues; the exit status is then 1. Inspect each image: the column headers, the section heading and every requested row must be visible and uncut.
+`DEST` must be new. Each unit gets `inputs/<table_id>/` (PNGs and `input.json`) and `references/<table_id>.cells.json`; `manifest.json` records the layout, source ledger row, regions (`mode`, `source_boxes`, `row_boxes_pt`, image hashes), `failed_units` and `indistinguishable_units` (see Model input). `--keep-going` records a failed unit and continues; the exit status is then 1, as it is when any units cannot be told apart. Inspect each image: the column headers, the section heading and every requested row must be visible and uncut.
 
 ## FEC popular-vote composites
 

@@ -10,6 +10,7 @@ import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 
+from . import text
 from .pilot import ROOT, provenance, write_json
 
 
@@ -661,22 +662,15 @@ def render_html_document(html_document, output_png, browser_path, viewport=VIEWP
 
 
 def make_instruction(unit, family):
-    source = unit["source"]
-    description = source["table"]
-    if source["title"] not in description:
-        description += f" ({source['title']})"
-    if family == "sec-10k":
-        return (
-            f"Transcribe {description}, {source['period']}. "
-            "Return each number at its requested row and column index. "
-            "Remove dollar signs and thousands separators, write parenthesized amounts as negatives, "
-            "and leave blank or dash cells empty."
-        )
-    return (
-        f"Transcribe {description}, {source['period']}. "
-        "Return each relative importance figure at its requested row and column index. "
-        "Leave empty cells blank."
-    )
+    """The fixed instruction with the family's output-format sentences (see benchmark.text)."""
+    return text.instruction(unit["table_id"], text.SEC_TAIL if family == "sec-10k" else text.BLS_TAIL)
+
+
+def input_document(unit, family, images):
+    """The model input written for one HTML unit: never a reference value."""
+    document = text.model_input(unit["table_id"], images, unit["rows"], unit["columns"])
+    document["instruction"] = make_instruction(unit, family)
+    return document
 
 
 def check_all_html_units():
@@ -715,8 +709,10 @@ def export(destination, table_id=DEFAULT_UNIT, browser=None, allow_browser_versi
         raise ValueError(f"{table_id}: cell value mismatch against vendored HTML: {audit['mismatches']}")
 
     document, mode, rendered_tr_indices = build_offline_excerpt(table, audit, family)
-    instruction = make_instruction(unit, family)
-    known_overlaps = check_answer_leakage(unit, instruction)
+    image_name = f"{Path(table_id).name}.png"
+    model_document = input_document(unit, family, [image_name])
+    known_overlaps = check_answer_leakage(
+        dict(unit, rows=model_document["rows"], columns=model_document["columns"]), model_document["instruction"])
 
     dest = destination.resolve()
     if dest.exists():
@@ -727,19 +723,12 @@ def export(destination, table_id=DEFAULT_UNIT, browser=None, allow_browser_versi
         bundle = Path(tmp) / "bundle"
         input_dir = bundle / "inputs" / table_id
         input_dir.mkdir(parents=True)
-        image_name = f"{Path(table_id).name}.png"
         image_path = input_dir / image_name
         snap = render_html_document(document, image_path, browser_path)
 
         write_json(bundle / "source-audit.json", audit)
         input_file = input_dir / "input.json"
-        write_json(input_file, {
-            "table_id": table_id,
-            "images": [image_name],
-            "instruction": instruction,
-            "rows": unit["rows"],
-            "columns": unit["columns"],
-        })
+        write_json(input_file, model_document)
         reference = bundle / "references" / f"{table_id}.cells.json"
         reference.parent.mkdir(parents=True)
         reference.write_bytes(ref.read_bytes())

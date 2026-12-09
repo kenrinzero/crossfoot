@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from .pilot import ROOT, june_source as source_from_ledger, provenance, write_json
+from .text import FEC_TAIL, model_input
 
 
 PAGES = range(2, 7)
@@ -85,6 +86,11 @@ def render_page(page, metadata, input_dir, stem):
             "column_indices": metadata["columns"]}
 
 
+def input_document(unit, images):
+    """The model input written for one composite: never a reference value."""
+    return model_input(unit["table_id"], images, unit["rows"], unit["columns"], FEC_TAIL)
+
+
 def export(destination, part="a"):
     import pdfplumber
     import pypdfium2
@@ -125,13 +131,7 @@ def export(destination, part="a"):
         audit = audit_positions(unit, observed)
         write_json(bundle / "source-audit.json", {"table_id": table_id, "blocks": blocks, **audit})
         input_file = input_dir / "input.json"
-        write_json(input_file, {
-            "table_id": table_id, "images": [r["image"] for r in regions],
-            "instruction": (f"Transcribe {source['table']}, {source['period']}. "
-                            "Join the five printed blocks by state and column heading. "
-                            "Return vote counts at the requested row and column indices. Leave empty cells blank."),
-            "rows": unit["rows"], "columns": unit["columns"],
-        })
+        write_json(input_file, input_document(unit, [r["image"] for r in regions]))
         reference = bundle / "references" / f"{table_id}.cells.json"
         reference.parent.mkdir(parents=True)
         reference.write_bytes(ref.read_bytes())

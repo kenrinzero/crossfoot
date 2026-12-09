@@ -14,7 +14,7 @@ ALL_IDS = sorted(f"treasury-mts/{p.name.removesuffix('.cells.json')}"
 UNIT = "treasury-mts/2026-06-table2"
 # Bytes written by this plug-in on 2026-12-09 (scratchpad/export-2026-12-09/table1-2-8-9/final).
 EXPECTED_PNG_SHA256 = "f5c8ef561b3b0504a1917cc3a4e938ce9a6cc9895f120f212e0217c7ca51344b"
-EXPECTED_INPUT_SHA256 = "07093df32407b203018765d217424c78dd46226a29950672120f9eba76bd30ed"
+EXPECTED_INPUT_SHA256 = "8542f1ffc25ade5e9d08736253a9adcd870c3f43f0f2929843262e04ce98c257"
 
 
 @pytest.fixture(scope="module")

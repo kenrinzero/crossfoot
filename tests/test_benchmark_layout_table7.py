@@ -25,7 +25,7 @@ EXPECTED = {
         35: ("header_section_heading_and_rows", "4d4206652de7812a17bc5ade3f665b99bec42c08e5b4ff77563f8cabd5023090"),
     },
 }
-STATE_GSA_INPUT_SHA256 = "7dd52958d54699956ad55c738645f6ce09804472909676d6b2814fc7816b71f0"
+STATE_GSA_INPUT_SHA256 = "4cfd6b6dd2fc6c2cbb7c1ac378e69692bbc96c6a9ce469993a7eab730f4e2d80"
 
 
 def test_table7_claims_only_table7_ids():

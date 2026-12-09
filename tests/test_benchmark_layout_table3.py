@@ -29,7 +29,7 @@ EXPECTED = {
         8: ("header_and_sections", 3, "93ca1b78845c6173ba1e052d7c3e3906baf1748e72236ef6b2c344472bd11934"),
     },
 }
-REMAINDER_INPUT_SHA256 = "ce67eb0edb63e5781c60e461641e5f6c0cc837780ea16bb78f9c1a6195a0d38f"
+REMAINDER_INPUT_SHA256 = "c5f0be9bb1bde025a21057868b337f420d939f26498b8aed7fd5774cfd02884c"
 
 
 def test_table3_claims_exactly_the_table3_ids():

@@ -17,7 +17,7 @@ PILOT = "treasury-mts/2026-06-table6-schedule-e-guaranteed"
 PILOT_SHA256 = {
     "2026-06-table6-schedule-e-guaranteed-p31.png": "53eacceeef870819025b78f38bde4df4d8e5af528315c195d1350fd4c7865bb9",
     "2026-06-table6-schedule-e-guaranteed-p32.png": "975398589769c6c898376aa241850ece723a051c8d566f1f0a6d3ffa0e7e2daa",
-    "input.json": "ea4b0e105dc4e115bc083d436648b6aaa722a78da741f96f23078f6f5d79986f",
+    "input.json": "b19ff9f33381d8fd1620fa24682308dcec3cfe0586efa01bb3c3903776e723f9",
 }
 
 

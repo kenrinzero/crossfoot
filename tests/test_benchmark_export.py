@@ -18,13 +18,13 @@ PILOT_SHA256 = {
     "treasury-mts/2026-06-outlays-epa/2026-06-outlays-epa-p19.png":
         "7b0e282a8423e982a4d249a5728e3a2b80e065dde6a84b44560a840e74eb2e8c",
     "treasury-mts/2026-06-outlays-epa/input.json":
-        "6e93487d905406791f3dc86fb49d0bf23c7869fdf19c5de8c2ee6c96aeb4662b",
+        "1780c9d737723616022fcca87bd650c6abfd05de45d93a5ad4c5c7ee7351f8c1",
     "treasury-mts/2026-06-table6-schedule-e-guaranteed/2026-06-table6-schedule-e-guaranteed-p31.png":
         "53eacceeef870819025b78f38bde4df4d8e5af528315c195d1350fd4c7865bb9",
     "treasury-mts/2026-06-table6-schedule-e-guaranteed/2026-06-table6-schedule-e-guaranteed-p32.png":
         "975398589769c6c898376aa241850ece723a051c8d566f1f0a6d3ffa0e7e2daa",
     "treasury-mts/2026-06-table6-schedule-e-guaranteed/input.json":
-        "ea4b0e105dc4e115bc083d436648b6aaa722a78da741f96f23078f6f5d79986f",
+        "b19ff9f33381d8fd1620fa24682308dcec3cfe0586efa01bb3c3903776e723f9",
 }
 
 

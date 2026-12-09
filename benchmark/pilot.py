@@ -12,6 +12,7 @@ from tools.sourcecheck import ROOT, Sources
 
 from .regions import PILOT_UNITS, render_unit
 from .scorer import score_unit
+from .text import DEFAULT_TAIL, model_input
 
 
 CORPUS_SHA = "1d5ff8f3bbc8e9a7f067ee7f768fe76d42759215"
@@ -61,6 +62,11 @@ def write_json(path, value):
         stream.write("\n")
 
 
+def input_document(unit, images):
+    """The model input written for one pilot unit: never a reference value."""
+    return model_input(unit["table_id"], images, unit["rows"], unit["columns"], DEFAULT_TAIL)
+
+
 def export_pilot(destination):
     destination = destination.resolve()
     if destination.exists():
@@ -81,19 +87,7 @@ def export_pilot(destination):
             input_dir.mkdir(parents=True)
             regions = render_unit(path, input_dir, dpi=manifest["dpi"], sources=sources)
             images = [region["image"] for region in regions]
-            description = source["table"]
-            if source["title"] not in description:
-                description += f" ({source['title']})"
-            write_json(input_dir / "input.json", {
-                "table_id": table_id, "images": images,
-                "instruction": (
-                    f"Transcribe {description}, {source['period']}. "
-                    "Return each number with its published row and column index. "
-                    "Remove thousands separators and write parenthesized amounts as negatives. "
-                    "Leave dots, dashes and (**) empty."
-                ),
-                "rows": unit["rows"], "columns": unit["columns"],
-            })
+            write_json(input_dir / "input.json", input_document(unit, images))
             reference = bundle / "references" / f"{table_id}.cells.json"
             reference.parent.mkdir(parents=True, exist_ok=True)
             reference.write_bytes(original)

@@ -48,7 +48,7 @@ EXPECTED = {
         52: ("section", 1, 0, "8c94546da3192759e1798be6a04c611803f0f769c1084e1d7a155facf9bc3efe"),
     },
 }
-WHITE_ALONE_INPUT_SHA256 = "d04bc7a623aed8a4fb19d60cd9df2ab09b9b0f0047dfc49b6e2cd4ac94a3aa7a"
+WHITE_ALONE_INPUT_SHA256 = "6c056e15eb77546fc4bd3e7336bebd5114e8b400376d02e5f8efe273cba6db8c"
 
 
 def context(table_id, sources=None):

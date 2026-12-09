@@ -24,7 +24,7 @@ from typing import Callable
 
 from tools.sourcecheck import ROOT, Sources
 
-from . import core
+from . import core, text
 from .pilot import provenance
 from .regions import PILOT_UNITS
 
@@ -230,6 +230,10 @@ def export_bundle(destination: Path, table_ids, *, split="development", layouts=
             manifest["units"].append(entry)
             log(f"ok {table_id} [{layout.name}] " + ", ".join(
                 f"p{r['page']} {r['mode']}" for r in entry["regions"]))
+        # Two units with identical images, labels and instruction cannot be told apart.
+        manifest["indistinguishable_units"] = text.indistinguishable([bundle])
+        for group in manifest["indistinguishable_units"]:
+            log("INDISTINGUISHABLE " + ", ".join(group))
         core.write_json(bundle / "manifest.json", manifest)
         bundle.rename(destination)
     return manifest
@@ -258,8 +262,9 @@ def main(argv=None) -> int:
         return 0
     manifest = export_bundle(args.destination, table_ids, split=args.split, layouts=layouts,
                              keep_going=args.keep_going)
-    print(f"{len(manifest['units'])} exported, {len(manifest['failed_units'])} failed")
-    return 1 if manifest["failed_units"] else 0
+    print(f"{len(manifest['units'])} exported, {len(manifest['failed_units'])} failed, "
+          f"{len(manifest['indistinguishable_units'])} indistinguishable group(s)")
+    return 1 if manifest["failed_units"] or manifest["indistinguishable_units"] else 0
 
 
 if __name__ == "__main__":

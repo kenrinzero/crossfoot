@@ -22,7 +22,7 @@ EXPECTED = {
     PREFIX + "senate-preservation-fund": {34: ("column_pieces", 2, "c0d901d266a441f66032f925ab5e0bfdd18621a303a7653a13a33e4e3c848b98"), 35: ("column", 1, "c8055745864258d3508b67dd44695010e36ec0fb607766a1a70e8bfe1d941a7e")},
     PREFIX + "loc-gift-trust": {23: ("column_pieces", 2, "9f1d2f4f780d93969d2178d3f591bd003808dfb7d9c4b54182932887d222437f"), 24: ("column_pieces", 2, "6c33ee768fc2959e1c021dd7707dfb85c3d13193141e3cb52379752bf02cc0fa")},
 }
-MUTUAL_INPUT_SHA256 = "de7c5b37243499ac579fec625966ab6d34534a28d43f91f3fe604d0ae90f7534"
+MUTUAL_INPUT_SHA256 = "68c2328811d1a50e88669751b8325552b6752a4e9c7fb681ca955f31c9c6f7c5"
 
 
 @pytest.fixture(scope="module")

@@ -25,6 +25,8 @@ from typing import Callable, NamedTuple
 from tools import sourcecheck
 from tools.sourcecheck import ROOT, Line
 
+from . import text
+
 
 DPI = 150
 COLON_HEADING = re.compile(r":(?:\s*-\s*continued)?\s*$", re.IGNORECASE)
@@ -450,24 +452,9 @@ def render_pages(ctx: UnitContext, output_dir: Path, band_rule: Callable, *, dpi
 # --------------------------------------------------------------------------
 
 
-def instruction(source: dict) -> str:
-    description = source["table"]
-    if source["title"] not in description:
-        description += f" ({source['title']})"
-    return (
-        f"Transcribe {description}, {source['period']}. "
-        "Return each number with its published row and column index. "
-        "Remove thousands separators and write parenthesized amounts as negatives. "
-        "Leave dots, dashes and (**) empty."
-    )
-
-
 def input_document(ctx: UnitContext, images: list[str]) -> dict:
-    """The model input: never a reference value."""
-    return {
-        "table_id": ctx.table_id, "images": images, "instruction": instruction(ctx.source),
-        "rows": ctx.doc["rows"], "columns": ctx.doc["columns"],
-    }
+    """The model input: never a reference value. See benchmark.text."""
+    return text.model_input(ctx.table_id, images, ctx.doc["rows"], ctx.doc["columns"])
 
 
 def write_json(path: Path, value) -> None:

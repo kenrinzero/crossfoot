@@ -28,7 +28,7 @@ EXPECTED = {
         9: ("header_and_sections", 5, "7b657df6eefdc2b2976d58b2f79e88fbfc85968eeacf319528ca772979215f15"),
     },
 }
-SI_REMAINDER_INPUT_SHA256 = "084c64d05969b0ca505b0837839e417bbb8d63fec4ee8f33380a314b5e3d7afa"
+SI_REMAINDER_INPUT_SHA256 = "14aef0fc73adc143a1abceb55e0fb3504bc77088ae5dce8b6661d928779f54c2"
 
 
 def test_table4_claims_exactly_the_receipts_ids():
