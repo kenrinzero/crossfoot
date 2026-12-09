@@ -6,7 +6,8 @@ import pytest
 
 pytest.importorskip("docling_core")
 
-from benchmark.granite_adapter import MIN_SIMILARITY, adapt, similarity, words  # noqa: E402
+import benchmark.granite_adapter as granite_adapter  # noqa: E402
+from benchmark.granite_adapter import ADAPTER_REVISION, MIN_SIMILARITY, adapt, similarity, words  # noqa: E402
 
 
 MONTHS = "October November December January February March April May June July August September".split()
@@ -267,3 +268,274 @@ def test_truncated_and_unparseable_output(tmp_path):
         adapt(input_path, tmp_path, tmp_path)
         assert json.loads(prediction.read_bytes()) is None
         raw.touch()
+
+
+# ---------------------------------------------------------------- revision 6 rules
+
+def labelled_spec(rows, columns, images=("page.png",)):
+    return {
+        "table_id": "test/unit", "images": list(images), "instruction": "Transcribe this table.",
+        "rows": [{"index": n+1, "label": s} for n, s in enumerate(rows)],
+        "columns": [{"index": n+1, "label": s} for n, s in enumerate(columns)],
+    }
+
+
+def heading_line(label, width):
+    return "<srow>" + label + "<lcel>" * (width - 1) + "<nl>"
+
+
+HEADER_ABC = "<ched>Item<ched>A<ched>B<nl>"
+
+
+def test_alignment_record_carries_the_revision(tmp_path):
+    _, diag = run_case(tmp_path, plain_spec(["First"], 2), [body("First", ["1", "2"])], HEADER_ABC)
+    assert ADAPTER_REVISION == 6 and diag["adapter_revision"] == 6
+
+
+def test_path_labels_match_rows_under_a_printed_heading_at_any_distance(tmp_path):
+    unit = plain_spec(["FY 1 / March", "FY 1 / April", "FY 1 / Total",
+                       "FY 2 / March", "FY 2 / April", "Top / Middle: Leaf"], 2)
+    rows = [heading_line("FY 1", 3), body("March", ["1", "2"]), body("April", ["3", "4"]), body("Total", ["5", "6"]),
+            heading_line("FY 2", 3), body("March", ["7", "8"]), body("April", ["9", "10"]),
+            heading_line("Top", 3), heading_line("Middle:", 3), body("Unrequested", ["0", "0"]),
+            body("Leaf", ["11", "12"])]
+    pred, diag = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert [p["label_evidence"] for p in diag["placements"]] == ["heading path"] * 6
+    assert [pred[r, 1] for r in range(1, 7)] == ["1", "3", "5", "7", "9", "11"]
+    # Without the printed heading a bare leaf is no evidence for a " / " path label.
+    unit = plain_spec(["Section / March"], 2)
+    pred, diag = run_case(tmp_path, unit, [body("March", ["1", "2"])], HEADER_ABC)
+    assert pred == {} and diag["matched_rows"] == 0
+
+
+def test_parenthesized_row_takes_the_label_of_the_row_it_qualifies(tmp_path):
+    unit = plain_spec(["Receipts / Total Receipts", "Receipts / Total Receipts (On-Budget)",
+                       "Receipts / Total Receipts (Off-Budget)", "Surplus or Deficit (On-Budget)"], 2)
+    rows = [heading_line("Receipts", 3), body("Total Receipts", ["10", "20"]), body("(On-Budget)", ["7", "14"]),
+            body("(Off-Budget)", ["3", "6"]), body("Surplus or Deficit", ["1", "2"]), body("(On-Budget)", ["4", "5"])]
+    pred, diag = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert pred == {(1, 1): "10", (1, 2): "20", (2, 1): "7", (2, 2): "14",
+                    (3, 1): "3", (3, 2): "6", (4, 1): "4", (4, 2): "5"}
+    assert diag["placements"][3]["model_label"] == "(On-Budget)"
+
+
+def test_rows_listed_out_of_printed_order_match_in_a_later_pass(tmp_path):
+    # The unit lists the continued section (second image) first.
+    unit = plain_spec(["Forest Service: National Forest System", "Forest Service: Other", "Total--Agency",
+                       "Research Service", "Extension Activities", "Other Programs"], 2)
+    unit["images"] = ["first.png", "second.png"]
+    first = (HEADER_ABC + body("Research Service", ["1", "2"]) + body("Extension Activities", ["3", "4"])
+             + body("Other Programs", ["5", "6"]))
+    second = (HEADER_ABC + heading_line("Forest Service:", 3) + body("National Forest System", ["7", "8"])
+              + body("Other", ["9", "10"]) + body("Total--Agency", ["11", "12"]))
+    pred, diag = run_case(tmp_path, unit, [], pages={"first": first, "second": second})
+    assert diag["matched_rows"] == 6
+    assert [pred[r, 1] for r in range(1, 7)] == ["7", "9", "11", "1", "3", "5"]
+    passes = {p["image"]: p["row_match"] for p in diag["placements"]}
+    assert sorted(passes.values()) == ["pass 2 over leftover rows", "printed order"]
+
+
+def test_two_equally_good_decoded_rows_leave_the_requested_row_empty(tmp_path):
+    unit = plain_spec(["Alpha", "Other", "Beta"], 2)
+    rows = [body("Alpha", ["1", "2"]), body("Other", ["3", "4"]), body("Other", ["5", "6"]),
+            body("Beta", ["7", "8"])]
+    pred, diag = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert pred == {(1, 1): "1", (1, 2): "2", (3, 1): "7", (3, 2): "8"}
+    [record] = diag["ambiguous_rows"]
+    assert record["row_index"] == 2 and len(record["equal_candidates"]) == 1
+    # Ordering still separates repeated labels when every one has its own row.
+    unit = plain_spec(["Alpha", "Other", "Gamma", "Other", "Beta"], 2)
+    rows.insert(2, body("Gamma", ["9", "9"]))
+    pred, diag = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert pred[2, 1] == "3" and pred[4, 1] == "5" and diag["ambiguous_rows"] == []
+
+
+def test_two_requested_rows_for_one_decoded_row_leave_both_empty(tmp_path):
+    unit = plain_spec(["Alpha", "Other", "Other", "Beta"], 2)
+    rows = [body("Alpha", ["1", "2"]), body("Other", ["3", "4"]), body("Beta", ["7", "8"])]
+    pred, diag = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert pred == {(1, 1): "1", (1, 2): "2", (4, 1): "7", (4, 2): "8"}
+    assert [a["row_index"] for a in diag["ambiguous_rows"]] == [2]
+    assert diag["ambiguous_rows"][0]["equal_requested_rows"] == [3]
+
+
+GROUPED = ("<ched>Item<ched>This Month<lcel><ched>Securities Held<lcel><nl>"
+           "<ecel><ched>Receipts<ched>Outlays<ched>Beginning of This Year<ched>Close of This Month<nl>")
+
+
+def test_decoded_sub_headings_select_a_run_of_columns(tmp_path):
+    unit = labelled_spec(["Fund A", "Fund B"], ["Beginning of This Year", "Close of This Month"])
+    rows = [body("Fund A", ["1", "2", "30", "40"]), body("Fund B", ["5", "6", "70", "....."])]
+    pred, diag = run_case(tmp_path, unit, rows, GROUPED)
+    assert diag["pages"][0]["tables"][0]["decoded_column_block"]["slots"] == [3, 4]
+    assert rules(diag) == ["decoded column headings"] * 2
+    assert pred == {(1, 1): "30", (1, 2): "40", (2, 1): "70"}
+    assert diag["placements"][0]["column_placement"]["unrequested_slots"] == [1, 2]
+
+
+def test_leading_run_drops_figures_of_unrequested_columns(tmp_path):
+    unit = labelled_spec(["Fund"], ["This Month / Receipts", "This Month / Outlays"])
+    header = ("<ched>Item<ched>This Month<lcel><ched>Year to Date<lcel><nl>"
+              "<ecel><ched>Receipts<ched>Outlays<ched>Receipts<ched>Outlays<nl>")
+    pred, diag = run_case(tmp_path, unit, [body("Fund", ["1", "2", "3", "4"])], header)
+    block = diag["pages"][0]["tables"][0]["decoded_column_block"]
+    # Two runs fit; the group heading "This Month" singles out the first.
+    assert block["fitting_runs_first_slot"] == [1, 3] and block["slots"] == [1, 2]
+    assert block["group_heading_support"] == {"1": 2, "3": 0}
+    assert pred == {(1, 1): "1", (1, 2): "2"}
+    # Without sub-headings the same row keeps revision 5's physical order with extras.
+    pred, diag = run_case(tmp_path, unit, [body("Fund", ["1", "2", "3", "4"])], "<ched>Item<nl>")
+    assert rules(diag) == [BY_SLOT] and pred == {(1, 1): "1", (1, 2): "2", (1, 5): "3", (1, 6): "4"}
+
+
+def test_several_fitting_runs_that_group_headings_do_not_separate_take_no_run(tmp_path):
+    unit = labelled_spec(["Fund"], ["Current / Gross", "Current / Net"])
+    header = ("<ched>Item<ched>Opening<lcel><ched>Federal<lcel><ched>Public<lcel><nl>"
+              "<ecel><ched>Balance<ched>Change<ched>Gross<ched>Net<ched>Gross<ched>Net<nl>")
+    pred, diag = run_case(tmp_path, unit, [body("Fund", ["1", "2", "3", "4", "5", "6"])], header)
+    block = diag["pages"][0]["tables"][0]["decoded_column_block"]
+    assert block["fitting_runs_first_slot"] == [3, 5] and "slots" not in block
+    assert block["group_heading_support"] == {"3": 0, "5": 0}
+    assert block["reason"] == "several runs fit and their group headings do not single one out"
+    assert pred == {} and rules(diag) == ["left empty: decoded headings contradict physical order"]
+
+
+def test_group_headings_choose_a_later_run_over_the_leading_one(tmp_path):
+    # Reviewer case 6a: the same sub-headings under two groups; the second group is requested.
+    unit = labelled_spec(["Fund", "Other Fund"], ["Fiscal Year to Date / Receipts", "Fiscal Year to Date / Outlays",
+                                                  "Fiscal Year to Date / Excess"])
+    rows = [body("Fund", ["1", "2", "3", "4", "5", "6"]), body("Other Fund", ["7", "8", "9", "10", "11", "12"])]
+    pred, diag = run_case(tmp_path, unit, rows, TWO_GROUPS)
+    block = diag["pages"][0]["tables"][0]["decoded_column_block"]
+    assert block["fitting_runs_first_slot"] == [1, 4] and block["slots"] == [4, 5, 6]
+    assert pred == {(1, 1): "4", (1, 2): "5", (1, 3): "6", (2, 1): "10", (2, 2): "11", (2, 3): "12"}
+
+
+TWO_GROUPS = ("<ched>Item<ched>This Month<lcel><lcel><ched>Fiscal Year to Date<lcel><lcel><nl>"
+              "<ecel><ched>Receipts<ched>Outlays<ched>Excess<ched>Receipts<ched>Outlays<ched>Excess<nl>")
+
+
+@pytest.mark.parametrize("sub_headings, shifted", [
+    # Reviewer case 6d: the first sub-heading cell is dropped and the rest shift left.
+    ("<ched>Outlays<ched>Excess<ched>Receipts<ched>Outlays<ched>Excess<ecel>", [3]),
+    # Reviewer case 6e: the first two sub-heading cells are merged into one.
+    ("<ched>Receipts Outlays<lcel><ched>Excess<ched>Receipts<ched>Outlays<ched>Excess", [4]),
+])
+def test_a_damaged_header_does_not_move_the_figures(tmp_path, sub_headings, shifted):
+    unit = labelled_spec(["Fund"], ["This Month / Receipts", "This Month / Outlays"])
+    header = TWO_GROUPS.split("<nl>")[0] + "<nl><ecel>" + sub_headings + "<nl>"
+    pred, diag = run_case(tmp_path, unit, [body("Fund", ["1", "2", "3", "4", "5", "6"])], header)
+    block = diag["pages"][0]["tables"][0]["decoded_column_block"]
+    assert block["runs_sharing_words_with_slots_1_to_n"] == shifted and "slots" not in block
+    assert block["headings_contradict_physical_order"] is False
+    assert rules(diag) == [BY_SLOT] and pred[1, 1] == "1" and pred[1, 2] == "2"
+
+
+@pytest.mark.parametrize("header", [
+    # Reviewer case 7a: the leading sub-headings paraphrase the requested labels.
+    ("<ched>Item<ecel><ecel><ched>Fiscal Year<lcel><nl>"
+     "<ecel><ched>Current Month<ched>Current FYTD<ched>Prior FYTD<ched>Budget<nl>"),
+    # Reviewer case 7b: the leading sub-headings are misread.
+    "<ched>Item<ched>Thls Month<ched>Fiscal Yr to Dote<ched>Month<ched>Budget<nl>",
+])
+def test_leading_sub_headings_sharing_a_word_with_a_label_keep_physical_order(tmp_path, header):
+    unit = labelled_spec(["Taxes", "Duties"], ["This Month", "Current Fiscal Year to Date"])
+    rows = [body("Taxes", ["10", "20", "30", "40"]), body("Duties", ["1", "2", "3", "4"])]
+    pred, diag = run_case(tmp_path, unit, rows, header)
+    assert diag["pages"][0]["tables"][0]["decoded_column_block"]["headings_contradict_physical_order"] is False
+    assert {k: v for k, v in pred.items() if k[1] <= 2} == {(1, 1): "10", (1, 2): "20", (2, 1): "1", (2, 2): "2"}
+
+
+def test_leaked_markup_is_not_read_as_a_sub_heading(tmp_path):
+    unit = labelled_spec(["Fund"], ["A", "B"])
+    # The second header line decodes as cells whose text is OTSL markup.
+    header = "<ched>Item<ched>X<ched>Y<ched>A<ched>B<nl><ched><ched><ched><ched><ched><nl>"
+    pred, diag = run_case(tmp_path, unit, [body("Fund", ["1", "2", "3", "4"])], header)
+    table = diag["pages"][0]["tables"][0]
+    assert "<ched>" in table["leading_header_rows"][1]["cells"]
+    assert table["decoded_column_block"]["slots"] == [3, 4] and pred == {(1, 1): "3", (1, 2): "4"}
+
+
+def test_a_title_over_every_column_is_not_a_column_heading(tmp_path):
+    unit = labelled_spec(["Fund"], ["Gross Receipts", "Net Receipts"])
+    header = "<ched>Item<ched>Receipts<lcel><lcel><nl>"
+    pred, diag = run_case(tmp_path, unit, [body("Fund", ["1", "2", "3"])], header)
+    block = diag["pages"][0]["tables"][0]["decoded_column_block"]
+    assert block["fitting_runs_first_slot"] == [] and rules(diag) == [BY_SLOT]
+    assert pred[1, 1] == "1" and pred[1, 2] == "2"
+
+
+def test_headings_that_contradict_physical_order_leave_incomplete_rows_empty(tmp_path):
+    unit = labelled_spec(["Taxes", "Duties"], ["This Month", "Prior Year"])
+    header = ("<ched>Item<ched>This Month<lcel><ched>Prior Year<lcel><nl>"
+              "<ecel><ched>Gross<ched>Net<ched>Gross<ched>Net<nl>")
+    rows = [body("Taxes", ["10", "2", "8", "11"]), body("Duties", ["5", "1"])]
+    pred, diag = run_case(tmp_path, unit, rows, header)
+    block = diag["pages"][0]["tables"][0]["decoded_column_block"]
+    assert block["headings_contradict_physical_order"] is True
+    # The complete row keeps the complete-row rule; the wider row is left empty.
+    assert rules(diag) == ["left empty: decoded headings contradict physical order", COMPLETE]
+    assert pred == {(2, 1): "5", (2, 2): "1"}
+
+
+def test_broken_table_keeps_its_good_rows_and_a_broken_image_keeps_the_others(tmp_path, monkeypatch):
+    unit = plain_spec(["First", "Second"], 1)
+    unit["images"] = ["bad.png", "good.png"]
+    # Docling reports three rows for this table although its cells occupy four.
+    bad = "<ched>Item<ched>A<nl>" + body("First", ["1"]) + " <nl><ecel><nl>"
+    pred, diag = run_case(tmp_path, unit, [], pages={"bad": bad, "good": HEADER_ABC + body("Second", ["2"])})
+    assert pred == {(1, 1): "1", (2, 1): "2"}
+    assert diag["pages"][0]["tables"][0]["rows"] == 4
+    # An image whose processing fails outright is recorded and the other image still counts.
+    original = granite_adapter.read_page
+
+    def failing(path, image):
+        if image == "bad.png":
+            raise IndexError("list index out of range")
+        return original(path, image)
+
+    monkeypatch.setattr(granite_adapter, "read_page", failing)
+    pred, diag = run_case(tmp_path, unit, [], pages={"bad": bad, "good": HEADER_ABC + body("Second", ["2"])})
+    assert pred == {(2, 1): "2"}
+    assert diag["pages"][0]["issues"] == ["image discarded: IndexError: list index out of range"]
+
+
+# Reviewer cases 5a-5d: later passes and the parenthetical rule never guess.
+
+def test_a_later_pass_does_not_take_a_merely_similar_row(tmp_path):
+    # 5a: the requested row was dropped; an unrequested, similar row is printed earlier.
+    unit = plain_spec(["Grants to States", "Federal Employees Retirement", "Total"], 2)
+    rows = [body("Federal Employees Retirement Fund", ["10", "11"]), body("Salaries and expenses", ["20", "21"]),
+            body("Grants to States", ["100", "101"]), body("Total", ["300", "301"])]
+    pred, _ = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert pred == {(1, 1): "100", (1, 2): "101", (3, 1): "300", (3, 2): "301"}
+
+
+def test_a_later_pass_does_not_take_an_unrequested_continuation_row(tmp_path):
+    # 5d: "Other" on the second image belongs to another section than the requested one.
+    unit = plain_spec(["Forest Service: National Forest System", "Forest Service: Other", "Total--Forest Service",
+                       "Rural Development: Rural Housing"], 2)
+    unit["images"] = ["p1.png", "p2.png"]
+    p1 = (HEADER_ABC + heading_line("Forest Service:", 3) + body("National Forest System", ["10", "11"])
+          + body("Total--Forest Service", ["30", "31"]))
+    p2 = (HEADER_ABC + heading_line("Rural Development:", 3) + body("Rural Housing", ["50", "51"])
+          + body("Other", ["60", "61"]))
+    pred, _ = run_case(tmp_path, unit, [], pages={"p1": p1, "p2": p2})
+    assert pred == {(1, 1): "10", (1, 2): "11", (3, 1): "30", (3, 2): "31", (4, 1): "50", (4, 2): "51"}
+
+
+def test_a_parenthesized_row_matches_only_its_exact_combined_name(tmp_path):
+    # 5b: "(On-Budget)" was dropped; the "(Off-Budget)" row must not stand in for it.
+    unit = plain_spec(["Total Receipts", "Total Receipts (On-Budget)", "Total Outlays"], 2)
+    rows = [body("Total Receipts", ["100", "101"]), body("(Off-Budget)", ["30", "31"]),
+            body("Total Outlays", ["500", "501"])]
+    pred, _ = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert pred == {(1, 1): "100", (1, 2): "101", (3, 1): "500", (3, 2): "501"}
+
+
+def test_a_heading_line_ends_what_a_parenthesized_row_qualifies(tmp_path):
+    # 5c: after the heading "Outlays", "(On-Budget)" no longer qualifies "Total Receipts".
+    unit = plain_spec(["Total Receipts", "Total Receipts (On-Budget)", "Outlays (On-Budget)"], 2)
+    rows = [body("Total Receipts", ["100", "101"]), heading_line("Outlays", 3), body("(On-Budget)", ["70", "71"])]
+    pred, _ = run_case(tmp_path, unit, rows, HEADER_ABC)
+    assert pred == {(1, 1): "100", (1, 2): "101", (3, 1): "70", (3, 2): "71"}
