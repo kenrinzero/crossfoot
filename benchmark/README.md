@@ -224,3 +224,28 @@ The baseline was frozen on 2026-12-09 and run once on the validation split and o
 ```console
 uv run --locked python -m benchmark.rescore benchmark/results/granite-docling-258m/validation benchmark/results/granite-docling-258m/test
 ```
+
+## Hugging Face dataset build
+
+One command builds the Hugging Face dataset in a local folder. It uploads nothing.
+
+```console
+uv run --locked --group benchmark --group baseline python -m benchmark.dataset scratchpad/hub-dataset
+```
+
+The command first checks that `reconcile.py`, `schema/`, `tables/` and `sources/` equal the pinned corpus commit and stops if they do not. It then exports the page images of every unit through the exporters above into `scratchpad/hub-dataset/bundles/`, builds one record per unit (661) and one record per baseline prediction (336), runs the acceptance checks and writes:
+
+- `repo/`, the folder that would be uploaded: `README.md` (the Dataset Card), `data/<split>-00000-of-00001.parquet` for `development`, `validation` and `test`, `predictions/granite-docling-258m/<split>-00000-of-00001.parquet` for `validation` and `test`, and `manifest.json` (commits, package versions, every unit with the SHA-256 of its source, images and unit file, and every file's SHA-256);
+- `checks.json`, the full report of the checks. If a check fails, the command stops with the problems and writes no `repo/`.
+
+The export needs the pinned browser for the 19 HTML units (see [HTML units](#html-units-sec-10-k-and-bls-cpi)). Four units fail to export and seven FEC units have no exporter, as expected: their records are kept without images. The export takes about three minutes; everything after it takes about ten seconds. The output folder must not hold a `repo/` folder. The files of `repo/` are written into `.repo-incomplete/` first and renamed at the end, so a stopped run leaves no half-written `repo/`. Building twice from the same checkout gives the same bytes.
+
+To rebuild only the later stages from the images already exported, remove `repo/` and name `--reuse-bundles`:
+
+```console
+uv run --locked --group benchmark --group baseline python -m benchmark.dataset scratchpad/hub-dataset --reuse-bundles
+```
+
+`--dataset-revision REV` writes the Hub revision that holds the inputs into every prediction record. Leave it out for a local build; it is set only at publication.
+
+Build the files for publication from a clean checkout: commit the build code first and build again. The card then names one commit, and `manifest.json` lists no uncommitted change. A build from a checkout with uncommitted changes says so in the card's "Provenance" section.
