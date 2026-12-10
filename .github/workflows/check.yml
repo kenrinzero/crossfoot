@@ -1,7 +1,8 @@
 name: check
 
-# Runs the two gates every unit must pass: the reconciler's self-tests and
-# the full sweep of the corpus. Any failing unit, or an empty sweep, is red.
+# Runs the tests (the reconciler's self-tests and the benchmark's tests) and
+# the full sweep of the corpus. Any failing test or unit, or an empty sweep,
+# is red.
 
 on:
   push:
@@ -15,10 +16,14 @@ permissions:
 jobs:
   reconcile:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
+        with:
+          # The benchmark tests compare the corpus with its pinned commit,
+          # so the history has to be there.
+          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
@@ -26,8 +31,11 @@ jobs:
           enable-cache: true
           python-version: "3.13"
 
-      - name: Reconciler self-tests
-        run: uv run --locked pytest
+      # The benchmark tests read the vendored PDFs and write page images, so
+      # they need the benchmark and baseline groups. Tests that need the pinned
+      # browser skip here: it is not installed.
+      - name: Tests
+        run: uv run --locked --group benchmark --group baseline pytest
 
       - name: Full sweep of the corpus
         run: uv run --locked python reconcile.py --all
