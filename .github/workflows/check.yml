@@ -15,7 +15,9 @@ permissions:
 
 jobs:
   reconcile:
-    runs-on: ubuntu-latest
+    # Windows, because the page-image fingerprints in the tests were recorded
+    # on Windows. On Linux the same code writes other image bytes.
+    runs-on: windows-latest
     timeout-minutes: 30
     steps:
       - name: Check out the repository
