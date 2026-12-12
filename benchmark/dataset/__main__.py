@@ -102,6 +102,8 @@ def build(dest: Path, reuse_bundles: bool, dataset_revision, log=print) -> dict:
     except ValueError as error:
         raise BuildError(f"{error}. The dataset is built only from the pinned corpus.") from None
     provenance["corpus_release_commit"] = common.CORPUS_RELEASE_COMMIT
+    provenance["system"] = manifest.build_system()
+    provenance["dataset_revision"] = dataset_revision
     times["provenance"] = time.perf_counter() - started
 
     started = time.perf_counter()

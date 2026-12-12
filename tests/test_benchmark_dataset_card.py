@@ -44,11 +44,11 @@ def _record(table_id, exceptions):
     elif table_id in common.FEC_WITHOUT_EXPORTER:
         status, failure = "no_exporter", common.NO_EXPORTER_MESSAGE
     elif family == "fec":
-        exporter, render, images = "benchmark.fec", {"dpi": 150}, 5
+        exporter, render, images = "benchmark.fec", {"dpi": 150, "packages": {"pypdfium2": "5.15.2", "pillow": "13.0.0"}}, 5
     elif family in ("sec-10k", "bls-cpi"):
         exporter, render = "benchmark.html_export", {"renderer": {"build": "chromium_headless_shell-1255"}}
     else:
-        exporter, render = "benchmark.export", {"dpi": 150}
+        exporter, render = "benchmark.export", {"dpi": 150, "packages": {"pypdfium2": "5.15.2", "pillow": "13.0.0"}}
     unit_exceptions = exceptions.get(table_id)
     return {
         "table_id": table_id, "family": family, "split": common.split_of(table_id),
@@ -107,6 +107,7 @@ PROVENANCE = {
     "corpus_commit": common.CORPUS_COMMIT, "corpus_release": common.CORPUS_RELEASE,
     "corpus_release_commit": common.CORPUS_RELEASE_COMMIT, "tool_checkout_commit": "f" * 40,
     "tool_working_tree_changes": [], "uv_lock_sha256": "2" * 64, "packages": {},
+    "system": "Windows 11",
 }
 FILES = {"data/test-00000-of-00001.parquet": {"records": 256, "bytes": 123456, "sha256": "3" * 64}}
 
@@ -248,6 +249,24 @@ def test_provenance_names_the_baseline_commit_and_any_uncommitted_change(unit_re
     assert "uv.lock" not in section
 
 
+def test_card_records_pdf_rendering_environment_and_reproducibility(text):
+    inputs = _section(text, "The inputs")
+    assert "150 dpi (Windows 11, pypdfium2 5.15.2, Pillow 13.0.0;" in inputs
+    assert "e363953" in inputs and "second Windows machine" in inputs
+    assert "c30d7fc" in inputs and "different PNG bytes" in inputs
+    assert "pixels or only in PNG encoding has not been examined" in inputs
+    limits = _section(text, "Known limits of this revision")
+    assert "identical PNG bytes on Windows, not on Linux" in limits
+
+
+def test_card_updates_dataset_revision_wording_when_set(unit_records, results, checks_report, text):
+    assert "empty until publication" in _section(text, "Known limits of this revision")
+    published = card.render(card.units_summary(unit_records), results, checks_report,
+                            dict(PROVENANCE, dataset_revision="deadbeef"), FILES)
+    assert "name Hub revision `deadbeef` in `dataset_revision`" in _section(published, "Provenance")
+    assert "empty until publication" not in _section(published, "Known limits of this revision")
+
+
 def test_changed_files_reads_a_first_line_that_lost_its_leading_blank():
     # pilot.provenance() strips git's output, so " M benchmark/README.md" arrives as "M benchmark/README.md".
     changes = manifest.changed_files(["M benchmark/README.md", " M pyproject.toml", "?? benchmark/dataset/card.py",
@@ -274,6 +293,7 @@ def test_manifest_is_the_same_bytes_twice_and_lists_every_unit(unit_records, che
     assert [unit["table_id"] for unit in document["units"]] == [record["table_id"] for record in records]
     assert document["units"][0]["images_sha256"] == [region["sha256"] for region in records[0]["regions"]]
     assert document["corpus"]["commit"] == common.CORPUS_COMMIT
+    assert document["system"] == "Windows 11"
     assert document["files"][0]["path"] == "data/test-00000-of-00001.parquet"
     assert "seconds" not in json.dumps(document["checks"])
     assert set(document["baseline"]["runs"]) == {"validation", "test"}

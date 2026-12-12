@@ -10,6 +10,7 @@ same bytes.
 from __future__ import annotations
 
 import json
+import platform
 import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -20,6 +21,11 @@ PACKAGES = ("pdfplumber", "pypdfium2", "pillow", "pyarrow", "docling-core")
 RUN_SPLITS = ("validation", "test")
 # Files whose SHA-256 the freeze recorded; the manifest also gives their SHA-256 now.
 FROZEN_FILES = ("benchmark/granite_adapter.py", "benchmark/scorer.py", "benchmark/text.py")
+
+
+def build_system() -> str:
+    """Operating system name and release (for example, 'Windows 11'), without build numbers."""
+    return " ".join(part for part in (platform.system(), platform.release()) if part)
 
 
 def package_versions() -> dict:
@@ -115,6 +121,7 @@ def build(provenance: dict, unit_records, files: dict, checks_report: dict, data
         "tools": {"checkout_commit": provenance["tool_checkout_commit"],
                   "working_tree_changes": changed_files(provenance["tool_working_tree_changes"]),
                   "uv_lock_sha256": provenance["uv_lock_sha256"]},
+        "system": provenance.get("system") or build_system(),
         "packages": package_versions(),
         "dataset_revision_in_predictions": dataset_revision,
         "baseline": baseline_fingerprints(),

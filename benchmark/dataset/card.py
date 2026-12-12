@@ -22,6 +22,8 @@ from .checks import EPA_PART, EPA_WHOLE, MIN_NOTE_CHARS
 
 REPO = "kenrinzero/crossfoot"
 GITHUB = "https://github.com/kenrinzero/crossfoot"
+WINDOWS_CI_COMMIT = "e36395362c67f3d174c1cf2f2fceafc51c704a58"
+LINUX_CI_COMMIT = "c30d7fc054e48ef028808391e0ee9bdfb63c0157"
 MODEL_INPUT = ("input_images", "input_instruction", "input_rows", "input_columns")
 
 PARTITION_LABELS = {
@@ -139,6 +141,7 @@ def units_summary(records) -> dict:
               "units_without_relations": 0, "images": 0}
     replaced = {"units": 0, "labels": 0}
     html_units, browsers, dpis, fec_images, exporters = 0, set(), set(), {}, {}
+    pdf_packages: dict[str, set[str]] = {"pypdfium2": set(), "pillow": set()}
     for record in records:
         table_id, split, partition = record["table_id"], record["split"], record["partition"]
         has_images = record["export_status"] == "exported"
@@ -184,6 +187,11 @@ def units_summary(records) -> dict:
                 browsers.add(render["renderer"]["build"])
             elif record["exporter"] == "benchmark.fec":
                 fec_images[table_id] = images
+            if record["exporter"] in ("benchmark.export", "benchmark.fec"):
+                packages = render.get("packages") or {}
+                for name in pdf_packages:
+                    if packages.get(name):
+                        pdf_packages[name].add(packages[name])
             if render.get("dpi") is not None:
                 dpis.add(render["dpi"])
     for row in partitions.values():
@@ -194,6 +202,7 @@ def units_summary(records) -> dict:
         "documents": len(documents), "without_images": without, "totals": totals,
         "exceptions": exceptions, "exporters": exporters, "replaced_labels": replaced,
         "html_units": html_units, "browsers": sorted(browsers), "dpi": sorted(dpis), "fec_images": fec_images,
+        "pdf_packages": {name: sorted(versions) for name, versions in pdf_packages.items()},
     }
 
 
@@ -595,13 +604,20 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
     shared_text = "; ".join(f"{n} {_family_name(family)} images shared inside the {split} split"
                             for (split, family), n in sorted(shared_by_family.items()))
     dpi = " and ".join(str(value) for value in units["dpi"])
+    render_env = _pdf_render_env(units, provenance)
+    env_note = f" ({render_env}; `manifest.json` records every package version)" if render_env else ""
     fec_pages = sorted(set(units["fec_images"].values()))
     out += ["## The inputs", "",
             "- **Regions.** For a PDF unit, the exporter finds the printed line of every requested row and cuts the "
             "page into regions by one stated rule per layout: the table title and column headers, the section "
             "headings above the rows, and the rows. No region was drawn by hand. Each region's rule is recorded in "
             "`render_json`, and its coordinates in `regions`.",
-            f"- **Resolution.** PDF pages are rendered at {dpi} dpi.",
+            f"- **PDF rendering.** PDF pages are rendered at {dpi} dpi{env_note}. Re-running the exporter with the "
+            "locked libraries reproduced identical PNG bytes on a second Windows machine (CI run at "
+            f"[`{WINDOWS_CI_COMMIT[:7]}`]({GITHUB}/commit/{WINDOWS_CI_COMMIT})), while Linux (CI run at "
+            f"[`{LINUX_CI_COMMIT[:7]}`]({GITHUB}/commit/{LINUX_CI_COMMIT})) reproduced the regions, model-facing text "
+            "and rescored baseline results with different PNG bytes. Whether the Linux images differ in pixels or "
+            "only in PNG encoding has not been examined.",
             f"- **HTML units.** The {num(units['html_units'])} SEC and BLS units come from HTML pages. They are "
             f"rendered offline in a pinned browser ({', '.join(units['browsers'])}) with a small neutral "
             "stylesheet, because the stylesheets the pages link to are not kept. These images do not look like "
@@ -642,9 +658,15 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
     if locks and locks != [provenance["uv_lock_sha256"]]:
         out.append("- **Packages.** The dataset build needs `pyarrow`, which the baseline runs did not have, so "
                    "this build's `uv.lock` is not the lock the runs recorded. Both SHA-256 are in `manifest.json`.")
-    out += ["- **Dataset revision.** The Hub writes it at publication. Once published, the prediction records carry "
-            "it in `dataset_revision`; every prediction record also names the SHA-256 of each image it was run on.",
-            f"- **Scorer.** `benchmark/scorer.py`, SHA-256 `{baseline['scorer_sha256']}`.",
+    dataset_rev = provenance.get("dataset_revision")
+    if dataset_rev:
+        out.append(f"- **Dataset revision.** The prediction records in this build name Hub revision `{dataset_rev}` "
+                   "in `dataset_revision`; every prediction record also names the SHA-256 of each image it was run on.")
+    else:
+        out.append("- **Dataset revision.** The Hub writes it at publication. Once published, the prediction records "
+                   "carry it in `dataset_revision`; every prediction record also names the SHA-256 of each image it was "
+                   "run on.")
+    out += [f"- **Scorer.** `benchmark/scorer.py`, SHA-256 `{baseline['scorer_sha256']}`.",
             "- **Manifest.** `manifest.json` lists every unit with its split, partition, export status, source "
             "document and SHA-256, the SHA-256 of each image in order and of the unit file; each data file with "
             "its size and SHA-256; package versions; and the baseline's fingerprints.",
@@ -670,19 +692,36 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
             f"- {num(len(without))} of {num(n_all)} units have no images (see above). Their cells count as missing.",
             f"- The column positions of {num(combined_cells)} FEC cells in {len(combined)} summaries are unverified.",
             "- The HTML renderings do not look like the original pages.",
+            "- Re-exporting PDF pages with the locked libraries reproduces identical PNG bytes on Windows, not on "
+            "Linux (see [The inputs](#the-inputs)).",
             "- Row and column labels were not checked against the printed wording corpus-wide.",
             "- There is one baseline, run once. Its adapter was developed on Treasury layouts only; in the "
             f"{len(others)} other families it found {num(rows_matched)} of {num(rows_requested)} requested rows in "
             "the model's output.",
-            "- The answers of every split are public, so a score says nothing about a system that has seen them.",
-            "- The predictions' `dataset_revision` is empty until publication.",
-            ""]
+            "- The answers of every split are public, so a score says nothing about a system that has seen them."]
+    if not dataset_rev:
+        out.append("- The predictions' `dataset_revision` is empty until publication.")
+    out.append("")
 
     out += ["## Files", ""]
     rows = [[f"`{path}`", num(info["records"]), mib(info["bytes"])] for path, info in files.items()]
     out += _table(["File", "Records", "Size"], rows)
     out.append("")
     return "\n".join(out)
+
+
+def _pdf_render_env(units: dict, provenance: dict) -> str:
+    """System and PDF rasterizer/encoder versions recorded by the build."""
+    packages = units.get("pdf_packages") or {}
+    fallback = provenance.get("packages") or {}
+    parts = []
+    if provenance.get("system"):
+        parts.append(provenance["system"])
+    for key, label in (("pypdfium2", "pypdfium2"), ("pillow", "Pillow")):
+        versions = packages.get(key) or ([fallback[key]] if fallback.get(key) else [])
+        if versions:
+            parts.append(f"{label} {' and '.join(versions)}")
+    return ", ".join(parts)
 
 
 def _family_name(family: str) -> str:
