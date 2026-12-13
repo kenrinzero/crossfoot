@@ -18,6 +18,8 @@ from __future__ import annotations
 import json
 from decimal import ROUND_HALF_UP, Decimal
 
+from benchmark.scorer import score_unit
+
 from .checks import EPA_PART, EPA_WHOLE, MIN_NOTE_CHARS
 
 REPO = "kenrinzero/crossfoot"
@@ -25,6 +27,7 @@ GITHUB = "https://github.com/kenrinzero/crossfoot"
 WINDOWS_CI_COMMIT = "e36395362c67f3d174c1cf2f2fceafc51c704a58"
 LINUX_CI_COMMIT = "c30d7fc054e48ef028808391e0ee9bdfb63c0157"
 MODEL_INPUT = ("input_images", "input_instruction", "input_rows", "input_columns")
+EXAMPLE_ID = "treasury-mts/2026-06-table6-schedule-b"
 
 PARTITION_LABELS = {
     "treasury-2026-05": "Treasury May", "treasury-2026-06": "Treasury June",
@@ -56,9 +59,9 @@ COLUMN_GROUPS = (
     ("Model input (the only columns a model may see)", (
         ("input_images", "the page images in reading order, as PNG, under neutral file names "
                          "(an empty list for the units without images)"),
-        ("input_instruction", "the instruction text given with the images (empty for the units without images)"),
-        ("input_rows", "the requested rows in order: index and label (empty for the units without images)"),
-        ("input_columns", "the requested columns in order: index and label (empty for the units without images)"),
+        ("input_instruction", "the instruction text given with the images (null for units without images)"),
+        ("input_rows", "the requested rows in order, each with its index and label (null for units without images)"),
+        ("input_columns", "the requested columns in order, each with its index and label (null for units without images)"),
     )),
     ("Provenance", (
         ("table_id", "stable id of the unit, `<family>/<name>`"),
@@ -134,7 +137,8 @@ def short_reason(table_id: str, message: str) -> str:
 
 
 def units_summary(records) -> dict:
-    """The counts the card needs from the unit records (images are only counted)."""
+    """The card's counts and one development example (images are only counted)."""
+    example = None
     splits, partitions, without, families = {}, {}, [], {}
     documents, exceptions = set(), {}
     totals = {"cells": 0, "standalone": 0, "relations": 0, "sums": 0, "percent_closures": 0,
@@ -169,6 +173,8 @@ def units_summary(records) -> dict:
         else:
             # Labels the model input words differently from the unit file (the exporter's overrides).
             unit = json.loads(record["reference_unit_json"])
+            if table_id == EXAMPLE_ID and split == "development":
+                example = unit
             differing = sum(
                 {item["index"]: item["label"] for item in unit[side]}.get(given["index"]) != given["label"]
                 for side, column in (("rows", "input_rows"), ("columns", "input_columns"))
@@ -203,6 +209,7 @@ def units_summary(records) -> dict:
         "exceptions": exceptions, "exporters": exporters, "replaced_labels": replaced,
         "html_units": html_units, "browsers": sorted(browsers), "dpi": sorted(dpis), "fec_images": fec_images,
         "pdf_packages": {name: sorted(versions) for name, versions in pdf_packages.items()},
+        "example": example,
     }
 
 
@@ -246,6 +253,47 @@ def _yaml(units: dict, results: dict, corpus_commit: str) -> list[str]:
         if split in ("validation", "test"):
             lines += [f"  - split: {split}", f"    path: predictions/*/{split}-*.parquet"]
     return lines + ["---"]
+
+
+def _worked_example(unit: dict, commit: str) -> list[str]:
+    """Print a fixed prediction in the snippet. Only the evaluator reads the reference at run time."""
+    if unit is None:
+        raise ValueError(f"Missing exported development example: {EXAMPLE_ID}")
+    prediction = [{k: cell[k] for k in ("row", "col", "value")} for cell in unit["cells"] if cell["col"] == 5]
+    score = score_unit(unit, prediction)
+    url = f"https://raw.githubusercontent.com/{REPO}/{commit}/benchmark/scorer.py"
+    return [
+        "### Score one table", "",
+        "Try one column from the June 2026 Treasury statement. In Table 6, Schedule B, column 5 shows the "
+        "balances at the start of the month. To try your own model, give it only `inputs` and replace "
+        "`prediction` with its output.", "",
+        f"Download [`benchmark/scorer.py`]({url}) and save the code below as `score_example.py` in the same "
+        "folder as `scorer.py`. With `datasets` and `Pillow` installed, run `python score_example.py`.", "",
+        "```python",
+        "import json",
+        "from datasets import load_dataset",
+        "from scorer import score_unit",
+        "",
+        f'dev = load_dataset("{REPO}", split="development")',
+        f'i = list(dev["table_id"]).index("{EXAMPLE_ID}")',
+        'inputs = dev.select_columns([k for k in dev.column_names if k.startswith("input_")])[i]',
+        'print(inputs["input_instruction"])',
+        'print(inputs["input_rows"])',
+        'print(inputs["input_columns"])',
+        '# The table image is inputs["input_images"][0].',
+        "",
+        "prediction = [",
+        *(f"    {json.dumps(entry)}," for entry in prediction),
+        "]",
+        'reference = json.loads(dev[i]["reference_unit_json"])',
+        "score = score_unit(reference, prediction)",
+        'for key in ("matches", "positions", "missing", "relations_violated"):',
+        '    print(key, score[key])',
+        "```", "",
+        f"Expect {num(score['matches'])} matches across {num(score['positions'])} positions. The scorer evaluates "
+        f"the whole table, so {num(score['missing'])} numbers are missing. The column adds up "
+        "(`19 + 20,706 = 20,725`). Change `20725` to `20726` and `relations_violated` rises from 0 to 1.", "",
+    ]
 
 
 def render(units: dict, results: dict, checks: dict, provenance: dict, files: dict) -> str:
@@ -327,6 +375,7 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
             "(see [Units without images](#units-without-images)).",
             ""]
 
+    out += _worked_example(units["example"], baseline["exporter_commit"])
     out += ["## Columns", ""]
     for title, columns in COLUMN_GROUPS:
         out += [f"### {title}", ""]
@@ -336,10 +385,12 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
     no_table = statuses.get("no_parsable_table", 0)
     not_exported = statuses.get("not_exported", 0)
     out += ["### The `predictions` subset", "",
-            f"One record per unit the baseline was run on: {num(summary['validation']['units'])} validation and "
-            f"{num(test['units'])} test units. `status` is `placed` ({num(placed)} units), `no_parsable_table` "
-            f"({num(no_table)}: the model's output held no table the adapter could read) or `not_exported` "
-            f"({num(not_exported)}: the unit has no images). Each record holds the model's raw output for every image "
+            f"There is one record for each of the {num(summary['validation']['units'])} validation units and "
+            f"{num(test['units'])} test units. The `status` field describes the outcome.", "",
+            f"- `placed` ({num(placed)} units) means the adapter returned a list. The list can be empty.",
+            f"- `no_parsable_table` ({num(no_table)} units) means the adapter could not read a table in the output.",
+            f"- `not_exported` ({num(not_exported)} units) means there was no image to run the model on.", "",
+            "Each record holds the model's raw output for every image "
             "with its SHA-256, the SHA-256 of the image it was run on, token counts and finish reason; the placed "
             "entries (`prediction`), with the value as written and as the scorer reads it; the score counts; and "
             "the fingerprints of the model, adapter, scorer and exporter. `dataset_revision` names the revision of "
@@ -374,6 +425,12 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
             "(see [What repeats between months](#what-repeats-between-months)).",
             ""]
 
+    others = [name for name in summary if name in PARTITION_LABELS and not name.startswith("treasury-")]
+    rows_matched = sum(summary[name]["rows_matched"] for name in others)
+    rows_requested = sum(summary[name]["rows_requested"] for name in others)
+    other_accuracy = pct(sum(summary[name]["matches"] for name in others),
+                         sum(summary[name]["positions"] for name in others))
+    october = summary["treasury-2026-10"]
     out += ["## Baseline results", "",
             f"The baseline is `{baseline['model']}` at revision `{baseline['model_revision']}`, with the instruction "
             f"`{baseline['instruction']}`, followed by the alignment adapter `benchmark/granite_adapter.py` at "
@@ -381,13 +438,16 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
             "adapter places its output on the published row and column indices. The adapter is part of the "
             "baseline, and a number it misplaces or leaves out counts as a baseline error.",
             "",
-            f"The adapter was developed on the Treasury statements of May to August 2026 only. The baseline was "
-            f"frozen and run once on {date_text}: on the validation split as the one check before the freeze, then "
-            "on the test split. Nothing was retried with changed code or settings. Weak results are reported as "
-            "measured.",
+            f"On {date_text}, the baseline ran once on the validation split. The code and settings were then "
+            "frozen for a single test run. No unit was retried with different settings. "
+            "Every expected unit counts. A unit without images or a parsable table has all its reference cells "
+            "counted as missing.",
             "",
-            "Every expected unit counts. A unit without images, or whose output gave no parsable table, has all its "
-            "reference cells counted as missing.",
+            f"**The {pct(test['matches'], test['positions'])} test score measures Granite-Docling and its adapter "
+            f"together.** Accuracy was {pct(october['matches'], october['positions'])} on October Treasury tables "
+            f"and {other_accuracy} across the other five families combined. The adapter, developed only on Treasury "
+            f"statements from May through August, matched {num(rows_matched)} of {num(rows_requested)} requested "
+            "rows in those five families.",
             ""]
     rows = []
     for name in _result_rows(summary):
@@ -452,7 +512,7 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
     out += ["## Units without images", "",
             f"In this revision {num(len(without))} test units have no page images, so the baseline never saw them. "
             "They keep their records, with all reference data and the exporter's message in `export_failure`, but "
-            "they have no model input: the image list, the instruction and the labels are empty. They stay in the "
+            "`input_images` is `[]` and the instruction and both label fields are null. They stay in the "
             "test split and in the score. No system that reads images can be given them in this revision, so their "
             "reference cells count as missing in every score.",
             ""]
@@ -673,8 +733,8 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
             ""]
 
     out += ["## Licensing", "",
-            f"Crossfoot's code and transcriptions are MIT-licensed ([LICENSE]({corpus_url}/LICENSE)). The page "
-            "images and the source documents are not covered by that licence:",
+            f"The [MIT license]({corpus_url}/LICENSE) covers Crossfoot's code and transcriptions. "
+            "The page images and source documents retain their own terms.",
             "",
             "- The Treasury, Census, OMB, BLS and FEC families are US government publications. Crossfoot's source "
             "ledger records them as public domain.",
@@ -685,9 +745,6 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
             f"source ledger is [`sources/SOURCES.md`]({corpus_url}/sources/SOURCES.md).",
             ""]
 
-    others = [name for name in summary if name in PARTITION_LABELS and not name.startswith("treasury-")]
-    rows_matched = sum(summary[name]["rows_matched"] for name in others)
-    rows_requested = sum(summary[name]["rows_requested"] for name in others)
     out += ["## Known limits of this revision", "",
             f"- {num(len(without))} of {num(n_all)} units have no images (see above). Their cells count as missing.",
             f"- The column positions of {num(combined_cells)} FEC cells in {len(combined)} summaries are unverified.",
@@ -695,9 +752,8 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
             "- Re-exporting PDF pages with the locked libraries reproduces identical PNG bytes on Windows, not on "
             "Linux (see [The inputs](#the-inputs)).",
             "- Row and column labels were not checked against the printed wording corpus-wide.",
-            "- There is one baseline, run once. Its adapter was developed on Treasury layouts only; in the "
-            f"{len(others)} other families it found {num(rows_matched)} of {num(rows_requested)} requested rows in "
-            "the model's output.",
+            "- The [baseline results](#baseline-results) measure a single run per split. They do not separate "
+            "model errors from alignment errors.",
             "- The answers of every split are public, so a score says nothing about a system that has seen them."]
     if not dataset_rev:
         out.append("- The predictions' `dataset_revision` is empty until publication.")
@@ -706,7 +762,18 @@ def render(units: dict, results: dict, checks: dict, provenance: dict, files: di
     out += ["## Files", ""]
     rows = [[f"`{path}`", num(info["records"]), mib(info["bytes"])] for path, info in files.items()]
     out += _table(["File", "Records", "Size"], rows)
-    out.append("")
+    out += ["", "## Citation", "",
+            "If you report results, also give the Hub revision you evaluated.", "",
+            "```bibtex",
+            "@misc{kenrinzero2026crossfoot,",
+            "  author = {{kenrinzero}},",
+            "  title = {{Crossfoot}},",
+            "  year = {2026},",
+            "  howpublished = {Hugging Face Datasets},",
+            f"  note = {{Corpus {provenance['corpus_release']}}},",
+            f"  url = {{https://huggingface.co/datasets/{REPO}}}",
+            "}",
+            "```", ""]
     return "\n".join(out)
 
 

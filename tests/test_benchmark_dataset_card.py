@@ -5,12 +5,14 @@ bundle checks are hand-made; the prediction summary is the real one. Standard
 library only, apart from the --help test.
 """
 
+import ast
 import json
 import re
 
 import pytest
 
 from benchmark.dataset import card, checks, common, manifest, predictions, units
+from benchmark.scorer import score_unit
 
 
 FAILED = {
@@ -179,10 +181,62 @@ def test_yaml_header_declares_both_configs_with_their_split_files(text):
 
 
 def test_no_line_holds_an_unfilled_placeholder(text):
+    # Python dictionaries and BibTeX use literal braces. Check those blocks separately.
+    fence = None
     for line in text.splitlines():
-        assert "{" not in line and "}" not in line, line
+        if line.startswith("```"):
+            fence = line[3:] or None
+        if fence not in ("python", "bibtex"):
+            assert "{" not in line and "}" not in line, line
         assert not re.search(r"\b(None|nan|TODO|XXX)\b", line), line
         assert "—" not in line, line
+    assert fence is None
+
+
+def test_worked_example_scores_the_printed_column(text):
+    load = _section(text, "How to load")
+    example = load.split("### Score one table")[1]
+    assert "python score_example.py" in example
+    snippet, = re.findall(r"```python\n(.*?)\n```", example, re.DOTALL)
+    assert 'split="development"' in snippet and card.EXAMPLE_ID in snippet
+    assert all(f'inputs["{name}"]' in snippet for name in ("input_instruction", "input_rows", "input_columns"))
+    assert 'score_unit(' in snippet and 'reference_unit_json' in snippet
+    tree = ast.parse(snippet)
+    prediction, = [ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
+                   and isinstance(node.targets[0], ast.Name) and node.targets[0].id == "prediction"]
+    unit = json.loads(common.unit_path(card.EXAMPLE_ID).read_bytes())
+    assert common.split_of(card.EXAMPLE_ID) == "development"
+    assert [(p["row"], p["col"], p["value"]) for p in prediction] == [
+        (1, 5, "19"), (2, 5, "20706"), (3, 5, "20725")]
+    score = score_unit(unit, prediction)
+    assert (score["matches"], score["positions"], score["missing"], score["relations_passed"]) == (3, 15, 12, 1)
+    assert "3 matches across 15 positions" in example and "12 numbers are missing" in example
+    assert score["relations_violated"] == 0
+    prediction[-1]["value"] = "20726"
+    assert score_unit(unit, prediction)["relations_violated"] == 1
+
+
+def test_headline_distinguishes_position_accuracy_from_row_matching(text, unit_records, results, checks_report):
+    headline = _section(text, "Baseline results").split("| Partition |")[0]
+    assert all(s in headline for s in ("40.5%", "Granite-Docling", "adapter", "75.8%", "26.4%",
+                                       "1,264 of 3,309 requested rows"))
+    # Pool positions across families, including units without images. Do not average percentages.
+    summary = results["summary"].copy()
+    summary["fec"] = dict(summary["fec"], matches=100, rows_matched=10)
+    changed = card.render(card.units_summary(unit_records), dict(results, summary=summary),
+                          checks_report, PROVENANCE, FILES)
+    changed_headline = _section(changed, "Baseline results").split("| Partition |")[0]
+    assert "27.0%" in changed_headline and "1,274 of 3,309" in changed_headline
+
+
+def test_citation_names_the_public_dataset_and_corpus_version(text):
+    assert "licence" not in text
+    citation = _section(text, "Citation")
+    assert "```bibtex\n@misc{kenrinzero2026crossfoot," in citation
+    assert "author = {{kenrinzero}}" in citation and "title = {{Crossfoot}}" in citation
+    assert "year = {2026}" in citation and common.CORPUS_RELEASE in citation
+    assert "url = {https://huggingface.co/datasets/kenrinzero/crossfoot}" in citation
+    assert citation.count("{") == citation.count("}")
 
 
 def test_verified_numbers_are_computed_from_the_records(text):
@@ -212,7 +266,8 @@ def test_card_says_the_answers_are_public_and_which_units_have_no_model_input(te
     load = _section(text, "How to load")
     assert 'units.filter(lambda status: status == "exported", input_columns="export_status")' in load
     assert "The 11 units without images have no instruction and no labels either" in load
-    assert "the image list, the instruction and the labels are empty" in _section(text, "Units without images")
+    assert "`input_images` is `[]`" in _section(text, "Units without images")
+    assert "can be empty" in _section(text, "Columns")
 
 
 def test_card_counts_the_labels_the_model_input_words_differently(unit_records, results, checks_report):
