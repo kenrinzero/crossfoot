@@ -23,6 +23,13 @@ from benchmark.core import Bands, COLON_HEADING, UnresolvedRows, divider, label_
 from tools import sourcecheck
 
 
+# The dataset stores the original rule verbatim in each Table 6 record.
+FROZEN_DESCRIPTION = (__doc__ or "").strip()
+DESCRIPTION = FROZEN_DESCRIPTION + (
+    " If no line carries the row, retry only a matching shifted_line entry at its recorded pitch."
+    " Check the recovered row against the other rows' columns and keep its full extent in the crop."
+)
+
 TABLE_IDS = re.compile(r"^treasury-mts/\d{4}-\d{2}-table6-")
 TITLE = "Table 6"
 MARKERS = re.compile(r"\.{3,}|\(\*\*\)")
@@ -69,33 +76,65 @@ def _by_label(label, keys, by_key, pages):
     return []
 
 
+def _search_lines(unit, pages):
+    whole = [line for page in pages for line in page]
+    near = [line for line in whole
+            if unit.page - sourcecheck.NEAR_BEFORE <= line.page <= unit.page + sourcecheck.NEAR_AFTER]
+    return near, whole
+
+
 def locate(ctx):
-    """Numeric rows by value (as core.locate_value_rows), resolving several candidates by label."""
+    """Retry a missing row only at the pitch approved for its exact unit, cell and value."""
+    return _locate(ctx, sourcecheck.Exceptions.load(sourcecheck.EXCEPTIONS_FILE))
+
+
+def locate_frozen(ctx):
+    """The original dataset edition used only the ordinary line pitch."""
+    return _locate(ctx, sourcecheck.Exceptions())
+
+
+def _locate(ctx, exceptions):
     unit = ctx.unit
     textual = [row for row in unit.labels if not unit.rows.get(row)]
     if textual:
         raise UnresolvedRows(f"{unit.name}: rows without numbers {textual}; Table 6 locates rows by value")
-    whole = [line for page in ctx.pages for line in page]
-    near = [line for line in whole
-            if unit.page - sourcecheck.NEAR_BEFORE <= line.page <= unit.page + sourcecheck.NEAR_AFTER]
-    by_key = {line.key: line for line in whole}
+    near, whole = _search_lines(unit, ctx.pages)
     rows = list(unit.labels)
-    choices = []
+    results, candidates, reread = {}, {}, {}
     for row in rows:
         cells = unit.rows[row]
-        result = sourcecheck.check_row([cell["value"] for cell in cells], [], near, whole)
-        choices.append([line.key for line in result.lines if sourcecheck.embed(cells, line, {}) is not None])
+        values = [cell["value"] for cell in cells]
+        result = sourcecheck.check_row(values, [], near, whole)
+        if result.scope is None:
+            shifted = exceptions.shifted_pitch(unit, cells)
+            if shifted is not None:
+                _, pitch = shifted
+                pages = ctx.sources.pages(unit.source, ctx.two_columns, pitch)
+                result = sourcecheck.check_row(values, [], *_search_lines(unit, pages))
+                reread[row] = pages
+        results[row] = result
+        # The merged line may share a key with its first fragment. Keep its actual box and tokens.
+        candidates[row] = {line.key: line for line in result.lines if sourcecheck.embed(cells, line, {}) is not None}
     found = {}
     problems = []
+    choices = [list(candidates[row]) for row in rows]
     for row, keys in zip(rows, sourcecheck.in_reading_order(choices)):
         if len(keys) > 1:
-            keys = _by_label(unit.labels[row], keys, by_key, ctx.pages)
+            keys = _by_label(unit.labels[row], keys, candidates[row], reread.get(row, ctx.pages))
         if len(keys) != 1:
             problems.append(f"r{row} has {len(keys)} printed locations")
             continue
-        found[row] = [by_key[keys[0]]]
+        found[row] = [candidates[row][keys[0]]]
     if problems:
         raise UnresolvedRows(f"{unit.name}: " + "; ".join(problems))
+    if reread:
+        # Validate the selected lines against the column positions established by other rows.
+        for row in rows:
+            results[row].lines = found[row]
+        errors, _ = sourcecheck.check_columns(unit, results, {row: {} for row in rows})
+        for error in errors:
+            if error.row in reread:
+                raise UnresolvedRows(f"{unit.name}: r{error.row} {error.text}")
     located = {}
     for row in rows:
         located.setdefault(found[row][0].page, {})[row] = found[row]
@@ -122,11 +161,36 @@ def _runs(indices):
     return runs
 
 
-def bands(ctx, page, width, height):
+def _band_lines(ctx, page):
+    """Use a recovered line in place of its fragments without changing the shared page."""
     lines = ctx.lines(page)
     index = {line.key: i for i, line in enumerate(lines)}
+    selected = [options[0] for options in ctx.located[page].values()]
+    recovered = [line for line in selected if line.key not in index or lines[index[line.key]] is not line]
+    if not recovered:
+        return lines, recovered
+    # Splice from the bottom up so indices above the splice remain valid.
+    lines = lines.copy()
+    for line in sorted(recovered, key=lambda x: x.key, reverse=True):
+        if line.key not in index:
+            raise UnresolvedRows(f"{ctx.table_id}: shifted row has no matching line on page {page}")
+        # A detached fragment may itself be grouped with a taller line. Reject a
+        # second requested row starting inside this one, even if it ends below it.
+        if any(other is not line and line.pos <= other.pos < line.box[3] for other in selected):
+            raise UnresolvedRows(f"{ctx.table_id}: shifted row overlaps another requested row on page {page}")
+        start = index[line.key]
+        end = start + 1
+        while end < len(lines) and lines[end].box[3] <= line.box[3]:
+            end += 1
+        lines[start:end] = [line]
+    return lines, recovered
+
+
+def bands(ctx, page, width, height):
     if any(len(options) != 1 for options in ctx.located[page].values()):
         return whole_page(width, height, "ambiguous row lines on this page")
+    lines, recovered = _band_lines(ctx, page)
+    index = {line.key: i for i, line in enumerate(lines)}
     matched = sorted(index[options[0].key] for options in ctx.located[page].values())
     first, last = matched[0], matched[-1]
     titles = [i for i in range(first) if lines[i].text.startswith(TITLE)]
@@ -154,4 +218,7 @@ def bands(ctx, page, width, height):
         else:
             bottom = divider(lines, end + 1)
         boxes.append([0, top, width, bottom])
+    for line in recovered:
+        if not any(top <= line.box[1] and line.box[3] <= bottom for _, top, _, bottom in boxes):
+            return whole_page(width, height, "a band edge crosses a shifted row")
     return Bands("section" if len(boxes) == 1 else "header_and_section", None, boxes)

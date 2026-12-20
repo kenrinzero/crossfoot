@@ -14,6 +14,7 @@ covers it.
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 from . import common
@@ -82,6 +83,17 @@ def _write_bundle(spec: dict, path: Path, layouts, log) -> None:
         raise ValueError(f"Unknown exporter {spec['exporter']!r}")
 
 
+def _edition_layouts():
+    """Reproduce the published inputs, including the original Schedule E export failure."""
+    from benchmark import export
+    from benchmark.layouts import table6
+
+    layouts = export.discover_layouts()
+    layouts["table6"] = replace(layouts["table6"], locate=table6.locate_frozen,
+                                description=table6.FROZEN_DESCRIPTION)
+    return layouts
+
+
 def export_all(dest: Path, log=print) -> dict:
     """Export every unit into DEST/bundles/ and return the index (see load_index).
 
@@ -96,9 +108,7 @@ def export_all(dest: Path, log=print) -> dict:
     for path in (final, work):
         if path.exists():
             raise FileExistsError(f"Choose a new output directory or remove the old one first: {path}")
-    from benchmark import export
-
-    layouts = export.discover_layouts()
+    layouts = _edition_layouts()
     work.mkdir(parents=True)
     for spec in plan():
         log(f"bundle {spec['name']} ({spec['exporter']})")

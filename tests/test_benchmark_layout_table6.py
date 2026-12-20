@@ -1,9 +1,11 @@
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
 
 from benchmark import core, export
+from benchmark.dataset import bundles
 from benchmark.layouts import table6
 from tools import sourcecheck
 
@@ -129,3 +131,113 @@ def test_an_unmatched_label_leaves_the_row_unresolved(sources):
     ctx.unit.labels[41] = "Federal Funds: Something Else"
     with pytest.raises(core.UnresolvedRows, match="r41"):
         table6.locate(ctx)
+
+
+def shifted_context(tmp_path, monkeypatch, *, shift=2.3, printed="5", x=420, notes=136, **override):
+    """Build a last row with the final two digits just below the normal line."""
+    chars = []
+
+    def token(text, right, top):
+        for i, char in enumerate(text):
+            left = right - 4 * (len(text) - i)
+            chars.append(dict(text=char, x0=left, x1=left + 4, top=top, bottom=top + 7, size=7))
+
+    token("Table 6.", 60, 60)
+    token("Accounts:", 60, 80)
+    for i, (label, a, b) in enumerate([("Alpha", "1", "2"), ("Beta", "3", "4"), ("Delta", printed, "6")]):
+        top = 100 + 12 * i
+        token(label, 60, top)
+        token(a, 300, top)
+        token(b, 360, top)
+    token("7", 420, 100)
+    token("8", 420, 112)
+    token("-2", x - 8, 124)
+    token("01", x, 124 + shift)
+    token("Notes", 60, notes)
+
+    name = "treasury-mts/2026-06-table6-example"
+    values = [("1", "2", "7"), ("3", "4", "8"), ("5", "6", "-201")]
+    rows = {r: [dict(id=f"r{r}c{c}", row=r, col=c, value=v) for c, v in enumerate(row, 1)]
+            for r, row in enumerate(values, 1)}
+    unit = sourcecheck.Unit(tmp_path / "example.cells.json", name, "treasury-mts", tmp_path / "example.pdf",
+                            1, [1, 2, 3], {1: "Alpha", 2: "Beta", 3: "Delta"}, rows)
+    entry = dict(unit=name, cell="r3c3", value="-201", pitch=2.5)
+    exceptions = tmp_path / "exceptions.json"
+    exceptions.write_text(json.dumps({"shifted_line": [entry | override]}), encoding="utf-8")
+    monkeypatch.setattr(sourcecheck, "EXCEPTIONS_FILE", exceptions)
+    sources = sourcecheck.Sources()
+    for pitch in (sourcecheck.LINE_PITCH, 2.5):
+        key = (str(unit.source), False) + (() if pitch == sourcecheck.LINE_PITCH else (pitch,))
+        sources._cache[key] = [sourcecheck.page_lines(chars, 1, WIDTH, HEIGHT, pitch=pitch)]
+    doc = {"rows": [dict(index=i, label=label) for i, label in unit.labels.items()]}
+    return core.UnitContext(name, unit.path, doc, unit, sources.pages(unit.source), sources=sources)
+
+
+def test_shifted_digits_stay_inside_the_last_row_and_crop(tmp_path, monkeypatch):
+    ctx = shifted_context(tmp_path, monkeypatch)
+    original = list(ctx.lines(1))
+    assert [line.text for line in original[-3:-1]] == ["Delta 5 6 -2", "01"]
+    ctx.located = table6.locate(ctx)
+    core.check_located(ctx, ctx.located)
+    line, = ctx.located[1][3]
+    assert line.text == "Delta 5 6 -201"
+    assert line.box[3] == pytest.approx(133.3)
+    mode, reason, boxes = table6.bands(ctx, 1, WIDTH, HEIGHT)
+    assert mode == "section" and reason is None
+    assert boxes[-1][3] == pytest.approx((line.box[3] + 136) / 2)
+    assert ctx.lines(1) == original == ctx.sources.pages(ctx.unit.source)[0]
+    assert table6.locate(ctx) == ctx.located
+
+
+@pytest.mark.parametrize("change", [
+    {"unit": "treasury-mts/other"}, {"cell": "r3c2"}, {"value": "-202"},
+    {"shift": 2.6}, {"printed": "9"}, {"x": 330},  # out of order
+    {"x": 455},  # in order but outside the third column
+])
+def test_shifted_line_is_not_a_waiver(tmp_path, monkeypatch, change):
+    ctx = shifted_context(tmp_path, monkeypatch, **change)
+    with pytest.raises(core.UnresolvedRows, match="r3"):
+        table6.locate(ctx)
+
+
+def test_shifted_entry_does_not_override_an_ordinary_match(tmp_path, monkeypatch):
+    ctx = shifted_context(tmp_path, monkeypatch, shift=1)
+    monkeypatch.setattr(ctx.sources, "pages", lambda *a, **kw: pytest.fail("unexpected reread"))
+    assert table6.locate(ctx)[1][3] == [ctx.lines(1)[-2]]
+
+
+def test_shifted_line_keeps_ambiguous_locations_unresolved(tmp_path, monkeypatch):
+    ctx = shifted_context(tmp_path, monkeypatch)
+    pages = ctx.sources.pages(ctx.unit.source, False, 2.5)
+    pages.append([sourcecheck.line_from_glyphs([("Delta 5 6 -201", 40, 420)], 2, 100)])
+    with pytest.raises(core.UnresolvedRows, match="r3 has 2 printed locations"):
+        table6.locate(ctx)
+
+
+def test_shifted_digits_cannot_be_cut_by_an_overlapping_note(tmp_path, monkeypatch):
+    ctx = shifted_context(tmp_path, monkeypatch, notes=132)
+    ctx.located = table6.locate(ctx)
+    mode, reason, boxes = table6.bands(ctx, 1, WIDTH, HEIGHT)
+    assert mode == "whole_page" and "shifted" in reason
+    assert boxes == [[0, 0, WIDTH, HEIGHT]]
+
+
+@pytest.mark.parametrize("notes", [136, 127])
+def test_shifted_digits_cannot_also_locate_another_row(tmp_path, monkeypatch, notes):
+    ctx = shifted_context(tmp_path, monkeypatch, notes=notes)
+    ctx.located = table6.locate(ctx)
+    # The detached digits can be alone or grouped with the next line.
+    ctx.located[1][4] = [next(line for line in ctx.lines(1) if "01" in line.text)]
+    with pytest.raises(core.UnresolvedRows, match="overlaps another requested row"):
+        table6.bands(ctx, 1, WIDTH, HEIGHT)
+
+
+def test_published_edition_keeps_the_ordinary_table6_locator(tmp_path, monkeypatch):
+    ctx = shifted_context(tmp_path, monkeypatch)
+    frozen = bundles._edition_layouts()["table6"]
+    current = export.discover_layouts()["table6"]
+    assert frozen.description == table6.__doc__.strip()
+    assert "shifted_line" in current.description and "shifted_line" not in frozen.description
+    with pytest.raises(core.UnresolvedRows, match="r3 has 0 printed locations"):
+        frozen.locate(ctx)
+    assert current.locate(ctx)[1][3][0].text == "Delta 5 6 -201"
