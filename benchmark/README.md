@@ -95,7 +95,9 @@ For new Table 6 exports, a row missing at the normal line spacing gets a second 
 
 - Three OMB units stop with `UnresolvedRows` and are not exported: `budget-appendix-fy2027-leg-aoc-capitol-police-buildings`, `budget-appendix-fy2027-leg-aoc-capitol-visitor-center` and `budget-appendix-fy2027-leg-aoc-judiciary-office-building`. Each declares a row that its own account's printed schedule does not contain, so the exporter refuses rather than guess. The units are unchanged pending a corpus decision.
 - Of the 197 Table 5 development units (May–August), 20 repeat the label "Other". Six departmental units per month list rows out of printed order. Only Transportation has both features each month, and all 20 units [keep the "Other" rows in their printed order](../tests/test_benchmark_layout_table5.py). In a [synthetic test with exact August Transportation labels](../tests/test_benchmark_granite_adapter.py), the adapter can place either "Other" row when the other is missing. If the rows between them are also missing, the adapter flags the tie and leaves both positions empty.
-- Bands cut from one page are stacked with a narrow white gap. Nothing else marks that lines were skipped between them.
+- **Stacked bands.** The white gap separates crops. It does not always mean that lines were skipped. Of the 793 joins in the published edition, 768 span an interval on the same reading axis, six join adjacent portions of Treasury Table 7 and 19 move from one OMB column to the other. The gap is eight pixels in every case at 150 dpi. To audit a join, compare adjacent `source_boxes` in PDF points. Use the x axis for sideways Census strips. Rounding the crops outwards can repeat a pixel even when the point boundaries touch. Keep the manifest and skipped text out of model inputs.
+- **Census symbols.** The shared instruction leaves the Census P60 conventions implicit. In requested cells, `Z` means zero after rounding, `N` and `X` have no numeric value, and a leading asterisk on an estimate marks significance. Keep the sign and decimal scale. The reference stores 0 for the `Z` in Table A-6. All four printed `X` marks fall outside the requested cells. See the [optional symbol handling](#opt-in-census-symbols).
+- **Census years.** A year and its footnote number alone cannot reliably distinguish the 64 rows qualified as legacy, redesigned or updated processing. The same year occurs twice in each such pair. The qualifiers come from notes outside the crop. Removing the qualifiers and sorting by year can silently swap the rows.
 - Some continuation pages print no heading that names the section (Census Table A-2 race groups and seven OMB continuation pieces). There the crop shows the table head and only the unit's own rows, so no requested row is ambiguous, but nothing in the model input names the section: neither the instruction nor, on such a page, the image. A check of the exported Census and OMB crops found no requested row label printed at the row-label position more often than the unit requests it.
 - Footnote text is outside every crop, while footnote markers printed next to a year or a value stay in the image (Treasury Table 1, Census P60).
 - Table 8 images show all nine printed columns, including those of the sibling unit.
@@ -212,6 +214,20 @@ The subset adapter selects columns by heading before placing any values. The one
 The adapter checks the original count of cell tags because the parser pads short rows. It skips rows with missing slots, merged cells or conflicting row labels. A new header ends the usable grid. An ambiguous table or header produces an empty list with a reason, while an unparseable response produces `null`. In a row named Percentage, a numeric value loses its trailing percent sign and keeps its printed scale.
 
 This mode depends on the decoded positions. An output that moves a number while retaining the same number of slots can still put it in the wrong column. The [synthetic tests](../tests/test_benchmark_granite_subset.py) exercise every six-column presence pattern on both halves without model output.
+
+### Opt-in Census symbols
+
+For a separate experiment on Census P60 income tables, supply the exported input directory and a directory of original OTSL files named after the image stems, with a `.txt` extension. Choose a new run directory.
+
+```console
+uv run --locked --group baseline python -m benchmark.granite_census --inputs CENSUS/inputs --raw-dir RAW --bundle NEW_RUN
+```
+
+Revision `census-symbols-1` runs revision 6 first. It keeps the row matches and column positions, then checks each candidate against the original cell text. A single leading star on a valid amount is removed. A minus or en dash immediately following the star keeps its negative sign. A literal `Z` becomes `0`. A literal `N` or `X` leaves its own slot empty. Other tokens retain their original interpretation.
+
+The [symbol checks](../tests/test_benchmark_granite_census.py) require a directly matched row in printed order, complete leading slots and a single closed table on that image. They skip ambiguous or qualified years, linked cells and detected column conflicts. No year labels are rewritten. The checks cannot establish whether a decoder put a figure in the right slot.
+
+The command writes scorer entries under `predictions/` and evidence under `alignment/`. Each `symbol_changes` record contains the coordinate, raw token, original value and replacement (`null` for omission). The alignment records include both adapter hashes. This is a retrospective experiment on a previously examined test family. The published results still use revision 6 alone.
 
 ### Rows
 
