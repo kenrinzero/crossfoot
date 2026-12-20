@@ -36,7 +36,7 @@ uv run --locked --group benchmark pytest
 
 ## Model input
 
-`benchmark/text.py` writes the model-facing text for every exporter (`export`, `pilot`, `fec`, `html_export`).
+`benchmark/text.py` writes the model-facing text for every exporter (`export`, `pilot`, `fec`, `fec_tables`, `html_export`).
 
 - **Instruction.** Every unit gets the same lead sentence, `Transcribe the table shown in the images.`, then its part note if it has one, then its family's output-format sentences. The instruction never names the table, title or period, and no text is copied into it from a unit's `source` fields or `unit_note`.
 - **Part notes.** A unit whose images, row labels and column labels equal another unit's gets a short note that uses the words printed on the page, such as `Transcribe only the columns under the heading 2022.` Only the Census A-1, A-6 and B-1 year column groups have one.
@@ -138,6 +138,33 @@ uv run --locked --group benchmark --group baseline python -m benchmark.export DE
 
 `DEST` must be new. Each unit gets `inputs/<table_id>/` (PNGs and `input.json`) and `references/<table_id>.cells.json`; `manifest.json` records the layout, source ledger row, regions (`mode`, `source_boxes`, `row_boxes_pt`, image hashes), `failed_units` and `indistinguishable_units` (see Model input). `--keep-going` records a failed unit and continues; the exit status is then 1, as it is when any units cannot be told apart. Inspect each image: the column headers, the section heading and every requested row must be visible and uncut.
 
+## Single-page FEC tables
+
+Use `benchmark.fec_tables` for the seven held-out tables on PDF pages 1–6. The first command writes all seven bundles into a new directory. The second writes a single bundle directly to its destination.
+
+```console
+uv run --locked --group benchmark python -m benchmark.fec_tables scratchpad/fec-tables --all
+uv run --locked --group benchmark python -m benchmark.fec_tables scratchpad/fec-3b --unit fec/2024-presidential-general-popular-block-3b
+```
+
+Each ID starts with `fec/2024-presidential-general-` and ends with the folder name below. Each input contains one full page at 150 dpi. Its JSON lists only the requested row and column labels. Source column numbers start at 1 after the STATE stub.
+
+| Folder | PDF page | Requested source columns | Figures | Printed blanks |
+| --- | ---: | --- | ---: | ---: |
+| `electoral` | 1 | 1–3 and the line below the table | 108 | 49 |
+| `popular-block-1` | 2 | 1–5 | 75 | 190 |
+| `popular-block-2` | 3 | 1–6 | 107 | 211 |
+| `popular-block-3a` | 4 | 1–3 | 63 | 96 |
+| `popular-block-3b` | 4 | 4–6 | 78 | 81 |
+| `popular-block-4` | 5 | 1–5 | 79 | 186 |
+| `popular-block-5` | 6 | 1–5 | 125 | 140 |
+
+The exporter checks the printed headings and row order before comparing every requested figure and blank to the reference. It keeps rows with only a state label, distinguishes a printed zero percentage from a blank, and assigns the electoral threshold sentence to column 1 of the last row. That sentence has no candidate cells. Each `source-audit.json` records the printed column positions, row boxes and audit counts. A mismatch stops the export before it creates the destination.
+
+**Page 4 and alignment.** Blocks 3a and 3b share the image. Each uses local columns 1–3 under different headings. An extractor must select the requested headings before assigning values. On 20 state rows, exactly three figures span both halves. Given those printed slots, the frozen adapter's [complete-row rule](#columns) would assign all three figures to either half. This is a placement check on the source layout. No model predictions were used.
+
+The single-page command leaves the four composites, the published dataset build and the frozen scores unchanged. Any evaluation of these seven inputs needs its own baseline record.
+
 ## FEC popular-vote composites
 
 The FEC exporter writes five full-page images from the held-out 2024 presidential general election results. Pages 2 through 6 repeat the state rows under different candidate headings. Choose composite part `a`, `b`, `c` or `d`.
@@ -235,12 +262,12 @@ One command builds the Hugging Face dataset in a local folder. It uploads nothin
 uv run --locked --group benchmark --group baseline python -m benchmark.dataset scratchpad/hub-dataset
 ```
 
-The command first checks that `reconcile.py`, `schema/`, `tables/` and `sources/` equal the pinned corpus commit and stops if they do not. It then exports the page images of every unit through the exporters above into `scratchpad/hub-dataset/bundles/`, builds one record per unit (661) and one record per baseline prediction (336), runs the acceptance checks and writes:
+The command first checks that `reconcile.py`, `schema/`, `tables/` and `sources/` equal the pinned corpus commit and stops if they do not. It then writes the published edition's bundles to `scratchpad/hub-dataset/bundles/`, builds one record per unit (661) and one record per baseline prediction (336), runs the acceptance checks and writes:
 
 - `repo/`, the folder that would be uploaded: `README.md` (the Dataset Card), `data/<split>-00000-of-00001.parquet` for `development`, `validation` and `test`, `predictions/granite-docling-258m/<split>-00000-of-00001.parquet` for `validation` and `test`, and `manifest.json` (commits, package versions, every unit with the SHA-256 of its source, images and unit file, and every file's SHA-256);
 - `checks.json`, the full report of the checks. If a check fails, the command stops with the problems and writes no `repo/`.
 
-The export needs the pinned browser for the 19 HTML units (see [HTML units](#html-units-sec-10-k-and-bls-cpi)). Four units fail to export and seven FEC units have no exporter, as expected: their records are kept without images. The export takes about three minutes; everything after it takes about ten seconds. The output folder must not hold a `repo/` folder. The files of `repo/` are written into `.repo-incomplete/` first and renamed at the end, so a stopped run leaves no half-written `repo/`. Building twice from the same checkout gives the same bytes.
+The export needs the pinned browser for the 19 HTML units (see [HTML units](#html-units-sec-10-k-and-bls-cpi)). The published edition preserves four export failures and excludes the seven [single-page FEC tables](#single-page-fec-tables) from image generation. All eleven records retain their original missing-image status. The export takes about three minutes; everything after it takes about ten seconds. The output folder must not hold a `repo/` folder. The files of `repo/` are written into `.repo-incomplete/` first and renamed at the end, so a stopped run leaves no half-written `repo/`. Building twice from the same checkout gives the same bytes.
 
 To rebuild only the later stages from the images already exported, remove `repo/` and name `--reuse-bundles`:
 

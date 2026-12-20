@@ -3,7 +3,7 @@ from collections import defaultdict
 
 import pytest
 
-from benchmark import export, text
+from benchmark import export, fec_tables, text
 from benchmark.html_export import HTML_FAMILIES, make_instruction
 from benchmark.regions import PILOT_UNITS
 from tools.sourcecheck import ROOT
@@ -28,6 +28,8 @@ UNITS = corpus()
 
 def unit_instruction(unit):
     family = unit["table_id"].split("/", 1)[0]
+    if unit["table_id"] in fec_tables.PAGES:
+        return fec_tables.input_document(unit, ["p.png"])["instruction"]
     if family in HTML_FAMILIES:
         return make_instruction(unit, family)
     return text.instruction(unit["table_id"], TAILS[family])
@@ -57,6 +59,8 @@ def test_instruction_carries_no_build_wording():
 def test_instruction_is_lead_optional_note_and_family_tail():
     for table_id, unit in UNITS.items():
         tail = TAILS[table_id.split("/", 1)[0]]
+        if table_id in fec_tables.PAGES:
+            tail = fec_tables.ELECTORAL_TAIL if table_id == fec_tables.ELECTORAL else fec_tables.POPULAR_TAIL
         note = text.PART_NOTES.get(table_id)
         expected = f"{text.LEAD} {note} {tail}" if note else f"{text.LEAD} {tail}"
         assert unit_instruction(unit) == expected, table_id
@@ -203,6 +207,14 @@ def test_lead_and_tails_are_pinned():
     assert text.FEC_TAIL == (
         "Join the five printed blocks by state and column heading. "
         "Return vote counts at the requested row and column indices. Leave empty cells blank.")
+    assert fec_tables.ELECTORAL_TAIL == (
+        "Return electoral votes at the requested row and column indices. "
+        "Put the number on the line below the table in the first column of the last row. "
+        "Leave empty cells blank.")
+    assert fec_tables.POPULAR_TAIL == (
+        "Use only the requested column headings. Return numbers at the requested row and column indices. "
+        "Remove thousands separators. Keep percentages as printed without the percent sign. "
+        "Leave empty cells blank.")
     assert text.SEC_TAIL == (
         "Return each number at its requested row and column index. "
         "Remove dollar signs and thousands separators, write parenthesized amounts as negatives, "
