@@ -1,6 +1,7 @@
 """Synthetic OTSL cases for the Granite-Docling alignment adapter."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -348,6 +349,40 @@ def test_two_equally_good_decoded_rows_leave_the_requested_row_empty(tmp_path):
     rows.insert(2, body("Gamma", ["9", "9"]))
     pred, diag = run_case(tmp_path, unit, rows, HEADER_ABC)
     assert pred[2, 1] == "3" and pred[4, 1] == "5" and diag["ambiguous_rows"] == []
+
+
+@pytest.mark.parametrize("omitted, expected_other", [
+    ((), (7, 10)),
+    ((7,), (10,)),
+    ((10,), (7,)),
+    ((7, 8, 3, 9), ()),
+    ((8, 3, 9, 10), ()),
+])
+def test_transportation_other_rows_need_context(tmp_path, omitted, expected_other):
+    # August Table 5, pp. 16–17. Use the actual labels and printed order, with
+    # synthetic values that identify the source row independently of its label.
+    path = "tables/treasury-mts/2026-08-outlays-transportation-departmental.cells.json"
+    unit = plain_spec([], 2)
+    unit["rows"] = json.loads((Path(__file__).resolve().parents[1] / path).read_bytes())["rows"]
+    labels = {r["index"]: r["label"] for r in unit["rows"]}
+    printed = {"p16": [4], "p17": [1, 2, 5, 6, 7, 8, 3, 9, 10, 11, 12, 13, 14]}
+    unit["images"] = [f"{page}.png" for page in printed]
+    pages = {}
+    for page, indices in printed.items():
+        rows = [body(labels[i], [str(i), str(100 + i)]) for i in indices if i not in omitted]
+        pages[page] = HEADER_ABC + "".join(rows)
+    pred, diag = run_case(tmp_path, unit, [], pages=pages)
+
+    # Losing one Other is safe while the intervening rows remain. Losing
+    # those rows too leaves one candidate for two equally good targets.
+    assert {key: value for key, value in pred.items() if key[0] in (7, 10)} == {
+        (i, col): str(i + offset) for i in expected_other for col, offset in ((1, 0), (2, 100))
+    }
+    if not expected_other:
+        conflict, = diag["ambiguous_rows"]
+        assert {conflict["row_index"], *conflict["equal_requested_rows"]} == {7, 10}
+    else:
+        assert not diag["ambiguous_rows"]
 
 
 def test_two_requested_rows_for_one_decoded_row_leave_both_empty(tmp_path):

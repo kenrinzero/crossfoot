@@ -84,6 +84,31 @@ def test_rows_separated_by_other_units_rows_are_split_with_their_headings():
     assert found[14][0] == "section"
 
 
+@pytest.mark.parametrize("month", export.SPLITS["development"])
+def test_other_rows_keep_their_relative_order(month):
+    repeated, reordered = [], []
+    for path in sorted((ROOT / "tables/treasury-mts").glob(f"{month}-outlays-*.cells.json")):
+        rows = json.loads(path.read_bytes())["rows"]
+        other = [r["index"] for r in rows if r["label"] == "Other"]
+        if len(other) < 2:
+            continue
+        table_id = f"treasury-mts/{path.name.removesuffix('.cells.json')}"
+        ctx = context(table_id)
+        positions = [(page, lines[0].pos, index)
+                     for page, found in ctx.located.items() for index, lines in found.items()]
+        printed = [index for _, _, index in sorted(positions)]
+        assert [index for index in printed if index in other] == other, table_id
+        if table_id == "treasury-mts/2026-08-outlays-transportation-departmental":
+            # Printed sequence used by test_transportation_other_rows_need_context.
+            assert set(ctx.located) == {16, 17} and set(ctx.located[16]) == {4}
+            assert printed == [4, 1, 2, 5, 6, 7, 8, 3, 9, 10, 11, 12, 13, 14]
+        repeated.append(table_id)
+        if printed != [r["index"] for r in rows]:
+            reordered.append(table_id)
+    assert len(repeated) == 5
+    assert reordered == [f"treasury-mts/{month}-outlays-transportation-departmental"]
+
+
 def test_rows_with_equal_values_are_told_apart_by_printed_label():
     # Both totals print the same figures; only the printed labels separate them.
     for month in ("05", "06", "07", "08"):
