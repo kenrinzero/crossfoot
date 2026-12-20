@@ -105,6 +105,30 @@ def test_held_out_ids_are_refused_before_any_file_is_read(tmp_path, monkeypatch)
     assert export.check_split("treasury-mts/2026-09-guard-probe", split="held-out") == "2026-09"
 
 
+@pytest.mark.parametrize("month", ["202605", "202606", "202607", "202608", "202609", "202610"])
+def test_ledger_source_treasury_statements(month):
+    # October uses a Markdown link. The earlier statements use bare addresses.
+    path = f"sources/treasury-mts/mts-{month}.pdf"
+    assert core.ledger_source(path) == {
+        "path": path,
+        "url": f"https://fiscaldata.treasury.gov/static-data/published-reports/mts/MonthlyTreasuryStatement_{month}.pdf",
+        "sha256": hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
+    }
+
+
+def test_ledger_source_rejects_broken_markdown_link(tmp_path, monkeypatch):
+    monkeypatch.setattr(core, "ROOT", tmp_path)
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources/report.pdf").write_bytes(b"pdf")
+    digest = hashlib.sha256(b"pdf").hexdigest()
+    (tmp_path / "sources/SOURCES.md").write_text(
+        f"| `sources/report.pdf` | 3 | [Report title](https://example.org/report.pdf | `{digest}` |\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="sources/report.pdf"):
+        core.ledger_source("sources/report.pdf")
+
+
 def test_label_line_must_be_unique_in_its_window():
     def line(pos, text):
         return sourcecheck.Line(34, pos, text, Counter(), [], (0, pos, 10, pos + 5))

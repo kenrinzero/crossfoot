@@ -478,4 +478,14 @@ def ledger_source(path: str) -> dict:
     sha = hashlib.sha256(data).hexdigest()
     if len(data) != int(size) or sha != digest.strip(" `"):
         raise ValueError(f"Source differs from ledger: {path}")
-    return {"path": path, "url": "https://" + origin.split()[0], "sha256": sha}
+
+    # The origin starts with either a bare address or a Markdown link.
+    origin = origin.strip()
+    if origin.startswith("["):
+        link = re.match(r"\[[^]]+\]\((https://[^\s()]+)\)", origin)
+        if not link:
+            raise ValueError(f"Invalid source link in ledger: {path}")
+        url = link.group(1)
+    else:
+        url = "https://" + origin.split()[0]
+    return {"path": path, "url": url, "sha256": sha}
