@@ -161,7 +161,7 @@ Each ID starts with `fec/2024-presidential-general-` and ends with the folder na
 
 The exporter checks the printed headings and row order before comparing every requested figure and blank to the reference. It keeps rows with only a state label, distinguishes a printed zero percentage from a blank, and assigns the electoral threshold sentence to column 1 of the last row. That sentence has no candidate cells. Each `source-audit.json` records the printed column positions, row boxes and audit counts. A mismatch stops the export before it creates the destination.
 
-**Page 4 and alignment.** Blocks 3a and 3b share the image. Each uses local columns 1–3 under different headings. An extractor must select the requested headings before assigning values. On 20 state rows, exactly three figures span both halves. Given those printed slots, the frozen adapter's [complete-row rule](#columns) would assign all three figures to either half. This is a placement check on the source layout. No model predictions were used.
+**Page 4 and alignment.** Blocks 3a and 3b share the image. Each uses local columns 1–3 under different headings. An extractor must select the requested headings before assigning values. On 20 state rows, exactly three figures span both halves. Given those printed slots, the frozen adapter's [complete-row rule](#columns) would assign all three figures to either half. This is a placement check on the source layout. No model predictions were used. See the [opt-in adapter for column subsets](#opt-in-adapter-for-column-subsets) for separate runs.
 
 The single-page command leaves the four composites, the published dataset build and the frozen scores unchanged. Any evaluation of these seven inputs needs its own baseline record.
 
@@ -196,6 +196,22 @@ uv run --locked --group baseline python -m benchmark.granite_adapter --inputs BU
 `RUN/predictions/<table_id>.json` holds the entries for the scorer. `RUN/alignment/<table_id>.json` records the adapter revision (6), the decoded tables with the column run found from their headings, and, for each matched row, the decoded label, its similarity, the kind of label evidence, the matching pass, the decoded slots and the placement rule. Requested rows left empty because the evidence was ambiguous are listed with the competing rows. The `baseline` dependency group pins `docling-core==2.109.0`, which parses the OTSL markup.
 
 Where two positions fit a figure equally well the adapter leaves the position empty and records why, because a wrong figure costs more than a missing one. It does not otherwise prove that a placement is right: the rules below can still place a figure wrongly, as the known limits at the end of this section describe.
+
+### Opt-in adapter for column subsets
+
+Use `benchmark.granite_subset` when one image shows a single flat table and the request covers a consecutive subset of its columns. For example, after exporting [the FEC tables](#single-page-fec-tables), blocks 3a and 3b can be aligned together. Supply a directory of independently obtained OTSL text files named after the image stems, with a `.txt` extension. Choose a new output directory.
+
+```console
+uv run --locked --group baseline python -m benchmark.granite_subset --inputs scratchpad/fec-tables/popular-block-3a/inputs scratchpad/fec-tables/popular-block-3b/inputs --raw-dir RAW --bundle NEW_RUN
+```
+
+The command reads only the model-facing JSON and raw text. It writes scorer entries under `predictions/` and placement evidence under `alignment/`. Each record of the alignment names revision `subset-1` and includes hashes for the input, raw text and both adapter modules. The published baseline continues to use revision 6.
+
+The subset adapter selects columns by heading before placing any values. The one heading row must name all data columns distinctly. Each requested heading must match exactly after ignoring case and whitespace differences. For example, if the request selects columns 4–6 and a row has numbers only in slots 2, 5 and 6, only slots 5 and 6 survive. They take the second and third requested indices.
+
+The adapter checks the original count of cell tags because the parser pads short rows. It skips rows with missing slots, merged cells or conflicting row labels. A new header ends the usable grid. An ambiguous table or header produces an empty list with a reason, while an unparseable response produces `null`. In a row named Percentage, a numeric value loses its trailing percent sign and keeps its printed scale.
+
+This mode depends on the decoded positions. An output that moves a number while retaining the same number of slots can still put it in the wrong column. The [synthetic tests](../tests/test_benchmark_granite_subset.py) exercise every six-column presence pattern on both halves without model output.
 
 ### Rows
 
